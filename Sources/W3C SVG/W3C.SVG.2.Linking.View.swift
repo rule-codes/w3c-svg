@@ -11,12 +11,12 @@ extension W3C.SVG.`2`.Linking {
 
         public let viewBox: W3C.SVG.`2`.Types.ViewBox?
 
-        public let preserveAspectRatio: String?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
 
         public init(
             id: String? = nil,
             viewBox: W3C.SVG.`2`.Types.ViewBox? = nil,
-            preserveAspectRatio: String? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.id = id
             self.viewBox = viewBox

@@ -15,7 +15,7 @@ extension W3C.SVG.`2`.Embedded {
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        public let preserveAspectRatio: String?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
 
         public init(
             x: W3C.SVG.`2`.X? = nil,
@@ -23,7 +23,7 @@ extension W3C.SVG.`2`.Embedded {
             width: W3C.SVG.`2`.Width? = nil,
             height: W3C.SVG.`2`.Height? = nil,
             href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            preserveAspectRatio: String? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.x = x
             self.y = y

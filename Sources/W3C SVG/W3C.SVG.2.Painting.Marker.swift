@@ -20,7 +20,7 @@ extension W3C.SVG.`2`.Painting {
 
         public let markerUnits: Units?
 
-        public let preserveAspectRatio: String?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
 
         public init(
             id: String? = nil,
@@ -31,7 +31,7 @@ extension W3C.SVG.`2`.Painting {
             markerHeight: W3C.SVG.`2`.Height? = nil,
             orient: String? = nil,
             markerUnits: Units? = nil,
-            preserveAspectRatio: String? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.id = id
             self.viewBox = viewBox

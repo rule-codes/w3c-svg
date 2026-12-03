@@ -1,0 +1,35 @@
+public import W3C
+
+extension W3C.SVG.`2`.Filters {
+
+    /// Moves the image (the `feOffset` primitive).
+    public struct Offset: SVGElementType, Sendable, Equatable {
+
+        public let `in`: Input?
+
+        public let dx: Double?
+
+        public let dy: Double?
+
+        public let result: String?
+
+        public init(
+            `in`: Input? = nil,
+            dx: Double? = nil,
+            dy: Double? = nil,
+            result: String? = nil
+        ) {
+            self.in = `in`
+            self.dx = dx
+            self.dy = dy
+            self.result = result
+        }
+    }
+}
+
+extension W3C.SVG.`2`.Filters.Offset {
+
+    public static let tagName = "feOffset"
+
+    public static let isSelfClosing = false
+}

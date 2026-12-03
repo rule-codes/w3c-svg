@@ -25,7 +25,7 @@ extension W3C.SVG.`2`.Paint {
 
         public let patternTransform: W3C.SVG.`2`.Types.Transform.List?
 
-        public let preserveAspectRatio: String?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
 
         public init(
             id: String? = nil,
@@ -38,7 +38,7 @@ extension W3C.SVG.`2`.Paint {
             patternUnits: Units? = nil,
             patternContentUnits: Units? = nil,
             patternTransform: W3C.SVG.`2`.Types.Transform.List? = nil,
-            preserveAspectRatio: String? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.id = id
             self.x = x

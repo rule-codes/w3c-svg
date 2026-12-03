@@ -20,7 +20,7 @@ extension W3C.SVG.`2`.Document {
 
         public let refY: W3C.SVG.`2`.Y?
 
-        public let preserveAspectRatio: String?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
 
         public init(
             id: String? = nil,
@@ -31,7 +31,7 @@ extension W3C.SVG.`2`.Document {
             viewBox: W3C.SVG.`2`.Types.ViewBox? = nil,
             refX: W3C.SVG.`2`.X? = nil,
             refY: W3C.SVG.`2`.Y? = nil,
-            preserveAspectRatio: String? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.id = id
             self.x = x

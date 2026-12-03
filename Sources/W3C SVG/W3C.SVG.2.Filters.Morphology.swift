@@ -1,0 +1,35 @@
+public import W3C
+
+extension W3C.SVG.`2`.Filters {
+
+    /// Thins or fattens the image (the `feMorphology` primitive).
+    public struct Morphology: SVGElementType, Sendable, Equatable {
+
+        public let `in`: Input?
+
+        public let `operator`: Operator?
+
+        public let radius: NumberOptionalNumber?
+
+        public let result: String?
+
+        public init(
+            `in`: Input? = nil,
+            `operator`: Operator? = nil,
+            radius: NumberOptionalNumber? = nil,
+            result: String? = nil
+        ) {
+            self.in = `in`
+            self.operator = `operator`
+            self.radius = radius
+            self.result = result
+        }
+    }
+}
+
+extension W3C.SVG.`2`.Filters.Morphology {
+
+    public static let tagName = "feMorphology"
+
+    public static let isSelfClosing = false
+}

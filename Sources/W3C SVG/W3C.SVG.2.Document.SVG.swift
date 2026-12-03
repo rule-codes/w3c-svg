@@ -14,18 +14,22 @@ extension W3C.SVG.`2`.Document {
 
         public let viewBox: W3C.SVG.`2`.Types.ViewBox?
 
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
+
         public init(
             x: W3C.SVG.`2`.Types.Length? = nil,
             y: W3C.SVG.`2`.Types.Length? = nil,
             width: W3C.SVG.`2`.Types.Length? = nil,
             height: W3C.SVG.`2`.Types.Length? = nil,
-            viewBox: W3C.SVG.`2`.Types.ViewBox? = nil
+            viewBox: W3C.SVG.`2`.Types.ViewBox? = nil,
+            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
         ) {
             self.x = x
             self.y = y
             self.width = width
             self.height = height
             self.viewBox = viewBox
+            self.preserveAspectRatio = preserveAspectRatio
         }
     }
 }
