@@ -12,7 +12,7 @@ extension W3C.SVG.`2`.Types.Length {
 
 extension W3C.SVG.`2`.Types.Length.Parse {
 
-    public typealias Error = __W3C_SVG2TypesLengthParseError
+    public typealias Error = __W3CSVG2TypesLengthParseError
 }
 
 extension W3C.SVG.`2`.Types.Length.Parse: Parsing {

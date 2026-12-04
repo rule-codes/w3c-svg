@@ -11,7 +11,7 @@ extension W3C.SVG.`2`.Types.View.Box {
 }
 
 extension W3C.SVG.`2`.Types.View.Box.Parse {
-    public typealias Error = __W3C_SVG2TypesViewBoxParseError
+    public typealias Error = __W3CSVG2TypesViewBoxParseError
 
 }
 

@@ -12,7 +12,7 @@ extension W3C.SVG.`2`.Parse {
 
 extension W3C.SVG.`2`.Parse.Number {
     public typealias Output = Double
-    public typealias Error = __W3C_SVG2ParseNumberError
+    public typealias Error = __W3CSVG2ParseNumberError
 }
 
 extension W3C.SVG.`2`.Parse.Number: Parsing {
