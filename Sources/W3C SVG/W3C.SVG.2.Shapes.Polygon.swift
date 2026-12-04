@@ -19,7 +19,7 @@ extension W3C.SVG.`2`.Polygon {
     }
 }
 
-extension W3C.SVG.`2`.Polygon: SVGElementType {
+extension W3C.SVG.`2`.Polygon: W3C.SVG.Element {
 
     public static let tagName = "polygon"
 

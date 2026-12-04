@@ -34,7 +34,7 @@ extension W3C.SVG.`2`.Ellipse {
     }
 }
 
-extension W3C.SVG.`2`.Ellipse: SVGElementType {
+extension W3C.SVG.`2`.Ellipse: W3C.SVG.Element {
 
     public static let tagName = "ellipse"
 

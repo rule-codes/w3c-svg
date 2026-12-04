@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// Thins or fattens the image (the `feMorphology` primitive).
-    public struct Morphology: SVGElementType, Sendable, Equatable {
+    public struct Morphology: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

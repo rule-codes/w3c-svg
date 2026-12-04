@@ -4,7 +4,7 @@ public import W3C
 extension W3C.SVG.`2`.Scripting {
 
     /// A script held inside the drawing or loaded from `href` (SVG 2, section 15.2, the `script` element).
-    public struct Script: SVGElementType, Sendable, Equatable {
+    public struct Script: W3C.SVG.Element, Sendable, Equatable {
 
         /// The script text, used when there is no `href`.
         public let content: String?

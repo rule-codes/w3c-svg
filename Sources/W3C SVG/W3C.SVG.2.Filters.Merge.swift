@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// Layers its `feMergeNode` children's inputs on top of each other, the first at the bottom (the `feMerge` primitive).
-    public struct Merge: SVGElementType, Sendable, Equatable {
+    public struct Merge: W3C.SVG.Element, Sendable, Equatable {
 
         public let result: String?
 

@@ -26,7 +26,7 @@ extension W3C.SVG.`2`.Circle {
     }
 }
 
-extension W3C.SVG.`2`.Circle: SVGElementType {
+extension W3C.SVG.`2`.Circle: W3C.SVG.Element {
 
     public static let tagName = "circle"
 

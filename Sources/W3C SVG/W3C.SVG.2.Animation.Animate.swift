@@ -4,7 +4,7 @@ public import W3C
 extension W3C.SVG.`2`.Animation {
 
     /// Changes one attribute or property of its parent element over time (the `animate` element).
-    public struct Animate: SVGElementType, Sendable, Equatable {
+    public struct Animate: W3C.SVG.Element, Sendable, Equatable {
 
         /// The attribute or property animated.
         public let attributeName: String?
@@ -30,8 +30,8 @@ extension W3C.SVG.`2`.Animation {
             fill: Fill? = nil,
             calcMode: CalcMode? = nil,
             values: String? = nil,
-            keyTimes: KeyTimes? = nil,
-            keySplines: KeySplines? = nil,
+            keyTimes: Times? = nil,
+            keySplines: Splines? = nil,
             from: String? = nil,
             to: String? = nil,
             by: String? = nil,

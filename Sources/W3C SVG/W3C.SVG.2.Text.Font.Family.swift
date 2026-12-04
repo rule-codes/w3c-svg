@@ -26,17 +26,7 @@ extension W3C.SVG.`2`.Text.Font.Family {
     public var description: String {
         switch self {
         case .named(let name):
-            // A name that is one CSS identifier is written bare; any other name,
-            // and a name that would read as a keyword, is quoted.
-            let keywords: Set<String> = [
-                "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",
-                "inherit", "initial", "unset", "default",
-            ]
-            let isIdentifier =
-                name.first?.isLetter == true
-                && name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" }
-                && !keywords.contains(name.lowercased())
-            guard isIdentifier else {
+            guard Self.isBare(name) else {
                 return "'" + name.replacing("'", with: "\\'") + "'"
             }
             return name
@@ -65,5 +55,20 @@ extension W3C.SVG.`2`.Text.Font.Family {
 extension W3C.SVG.`2`.Text.Font.Family: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self = .named(value)
+    }
+}
+
+extension W3C.SVG.`2`.Text.Font.Family {
+
+    /// Whether `name` is written bare: it is one CSS identifier and does not read as a keyword.
+    /// Any other name is quoted.
+    private static func isBare(_ name: String) -> Bool {
+        let keywords: Set<String> = [
+            "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",
+            "inherit", "initial", "unset", "default",
+        ]
+        return name.first?.isLetter == true
+            && name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" }
+            && !keywords.contains(name.lowercased())
     }
 }

@@ -38,6 +38,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
     ],
     targets: [
         .target(
@@ -51,6 +53,8 @@ let package = Package(
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .testTarget(

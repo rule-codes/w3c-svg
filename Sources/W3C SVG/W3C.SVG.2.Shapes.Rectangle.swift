@@ -14,7 +14,7 @@ extension W3C.SVG.`2`.Rectangle {
     public var y: W3C.SVG.`2`.Y { lly }
 }
 
-extension W3C.SVG.`2`.Rectangle: SVGElementType {
+extension W3C.SVG.`2`.Rectangle: W3C.SVG.Element {
 
     public static let tagName = "rect"
 

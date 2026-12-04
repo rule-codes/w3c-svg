@@ -5,19 +5,10 @@ public import W3C
 
 extension Geometry.Ball where N == 2, Scalar == Double, Space == W3C.SVG.Space {
 
-    public var svg: SVGContext { SVGContext(self) }
-
-    public struct SVGContext {
-
-        public let circle: Geometry<Double, W3C.SVG.Space>.Circle
-
-        public init(_ circle: Geometry<Double, W3C.SVG.Space>.Circle) {
-            self.circle = circle
-        }
-    }
+    public var svg: W3C.SVG.Context.Circle { W3C.SVG.Context.Circle(self) }
 }
 
-extension Geometry.Ball.SVGContext where N == 2, Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Circle {
 
     public var element: W3C.SVG.`2`.Shapes.Circle? {
         guard circle.radius.underlying >= 0 else { return nil }
@@ -31,11 +22,10 @@ extension Geometry.Ball.SVGContext where N == 2, Scalar == Double, Space == W3C.
 
 extension Geometry.Orthotope where N == 2, Scalar == Double, Space == W3C.SVG.Space {
 
-    public var svg: SVGContext { SVGContext(self) }
-
+    public var svg: W3C.SVG.Context.Rectangle { W3C.SVG.Context.Rectangle(self) }
 }
 
-extension Geometry.Orthotope.SVGContext where N == 2, Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Rectangle {
 
     public var element: W3C.SVG.`2`.Shapes.Rectangle? {
         guard rectangle.width.underlying >= 0, rectangle.height.underlying >= 0 else {
@@ -52,11 +42,10 @@ extension Geometry.Orthotope.SVGContext where N == 2, Scalar == Double, Space ==
 
 extension Geometry.Ellipse where Scalar == Double, Space == W3C.SVG.Space {
 
-    public var svg: SVGContext { SVGContext(self) }
-
+    public var svg: W3C.SVG.Context.Ellipse { W3C.SVG.Context.Ellipse(self) }
 }
 
-extension Geometry.Ellipse.SVGContext where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Ellipse {
 
     /// The `<ellipse>` element, or `nil` when the ellipse has a negative axis or is rotated:
     /// `<ellipse>` has no rotation, so `rx` and `ry` lie along the x and y axes.
@@ -72,12 +61,6 @@ extension Geometry.Ellipse.SVGContext where Scalar == Double, Space == W3C.SVG.S
             ry: Geometry<Double, W3C.SVG.Space>.Height(ellipse.semiMinor.underlying)
         )
     }
-}
-
-extension W3C.SVG {
-}
-
-extension W3C.SVG.Context {
 }
 
 extension Segment::Segment where Point == Geometry<Double, W3C.SVG.Space>.Point<2> {
@@ -98,11 +81,10 @@ extension W3C.SVG.Context.Segment {
 
 extension Geometry.Polygon where Scalar == Double, Space == W3C.SVG.Space {
 
-    public var svg: SVGContext { SVGContext(self) }
-
+    public var svg: W3C.SVG.Context.Polygon { W3C.SVG.Context.Polygon(self) }
 }
 
-extension Geometry.Polygon.SVGContext where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Polygon {
 
     public var element: W3C.SVG.`2`.Shapes.Polygon {
         let coordinates = polygon.vertices.map { ($0.x, $0.y) }
@@ -112,11 +94,10 @@ extension Geometry.Polygon.SVGContext where Scalar == Double, Space == W3C.SVG.S
 
 extension Geometry.Path where Scalar == Double, Space == W3C.SVG.Space {
 
-    public var svg: SVGContext { SVGContext(self) }
-
+    public var svg: W3C.SVG.Context.Path { W3C.SVG.Context.Path(self) }
 }
 
-extension Geometry.Path.SVGContext where Scalar == Double, Space == W3C.SVG.Space {
+extension W3C.SVG.Context.Path {
 
     public var element: W3C.SVG.`2`.Paths.Path {
         W3C.SVG.`2`.Paths.Path(geometry: path)

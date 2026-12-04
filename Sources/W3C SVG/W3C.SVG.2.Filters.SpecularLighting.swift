@@ -5,7 +5,7 @@ extension W3C.SVG.`2`.Filters {
     /// Lights the image's alpha channel as a shiny surface, with one light source child (the `feSpecularLighting` primitive).
     ///
     /// The light's colour is the `lighting-color` property.
-    public struct SpecularLighting: SVGElementType, Sendable, Equatable {
+    public struct SpecularLighting: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

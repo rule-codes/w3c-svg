@@ -4,9 +4,9 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths {
 
-    public struct Path: SVGElementType, Sendable, Equatable {
+    public struct Path: W3C.SVG.Element, Sendable, Equatable {
 
-        public var geometry: W3C.SVG.`2`.PathGeometry<W3C.SVG.Space> {
+        public var geometry: W3C.SVG.`2`.Path {
             didSet {
                 _originalPathData = nil
             }
@@ -32,7 +32,7 @@ extension W3C.SVG.`2`.Paths {
         }
 
         public init(
-            geometry: W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>,
+            geometry: W3C.SVG.`2`.Path,
             fillRule: W3C.SVG.`2`.Painting.FillRule? = nil
         ) {
             self.geometry = geometry

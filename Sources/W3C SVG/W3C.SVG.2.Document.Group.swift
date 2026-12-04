@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Document {
 
-    public struct Group: SVGElementType, Sendable, Equatable {
+    public struct Group: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

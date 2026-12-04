@@ -5,7 +5,7 @@ extension W3C.SVG.`2`.Styling {
     /// A style sheet held inside the drawing (SVG 2, section 6.3, the `style` element).
     ///
     /// Its rules apply to the whole document, as a `style` element in HTML does.
-    public struct Style: SVGElementType, Sendable, Equatable {
+    public struct Style: W3C.SVG.Element, Sendable, Equatable {
 
         /// The style sheet text, CSS unless `type` names another language.
         public let content: String

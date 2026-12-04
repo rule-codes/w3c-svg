@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Paint {
 
-    public struct Pattern: SVGElementType, Sendable, Equatable {
+    public struct Pattern: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 
@@ -15,7 +15,7 @@ extension W3C.SVG.`2`.Paint {
 
         public let height: W3C.SVG.`2`.Height?
 
-        public let viewBox: W3C.SVG.`2`.Types.ViewBox?
+        public let viewBox: W3C.SVG.`2`.Types.View.Box?
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 
@@ -25,7 +25,7 @@ extension W3C.SVG.`2`.Paint {
 
         public let patternTransform: W3C.SVG.`2`.Types.Transform.List?
 
-        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.Fit?
 
         public init(
             id: String? = nil,
@@ -33,12 +33,12 @@ extension W3C.SVG.`2`.Paint {
             y: W3C.SVG.`2`.Y? = nil,
             width: W3C.SVG.`2`.Width? = nil,
             height: W3C.SVG.`2`.Height? = nil,
-            viewBox: W3C.SVG.`2`.Types.ViewBox? = nil,
+            viewBox: W3C.SVG.`2`.Types.View.Box? = nil,
             href: IETF.RFC.`3987`.IRI.Reference? = nil,
             patternUnits: Units? = nil,
             patternContentUnits: Units? = nil,
             patternTransform: W3C.SVG.`2`.Types.Transform.List? = nil,
-            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.Fit? = nil
         ) {
             self.id = id
             self.x = x

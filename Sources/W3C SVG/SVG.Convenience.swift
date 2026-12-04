@@ -54,7 +54,7 @@ extension W3C.SVG.`2`.Ellipse {
     }
 }
 
-extension W3C.SVG.`2`.Line {
+extension W3C.SVG.`2`.SVGGeometry.Line.Segment {
 
     public func stroked(_ stroke: W3C.SVG.`2`.Styled.Stroke) -> W3C.SVG.`2`.Styled.Line {
         W3C.SVG.`2`.Styled.Line(geometry: self, stroke: stroke)

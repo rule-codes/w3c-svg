@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Embedded {
 
-    public struct ForeignObject: SVGElementType, Sendable, Equatable {
+    public struct ForeignObject: W3C.SVG.Element, Sendable, Equatable {
 
         public let x: W3C.SVG.`2`.X?
 

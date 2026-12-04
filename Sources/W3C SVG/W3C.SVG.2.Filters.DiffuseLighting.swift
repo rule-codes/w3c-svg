@@ -5,7 +5,7 @@ extension W3C.SVG.`2`.Filters {
     /// Lights the image's alpha channel as a surface, with one light source child (the `feDiffuseLighting` primitive).
     ///
     /// The light's colour is the `lighting-color` property.
-    public struct DiffuseLighting: SVGElementType, Sendable, Equatable {
+    public struct DiffuseLighting: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

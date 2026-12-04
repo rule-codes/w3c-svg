@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Rendering {
     /// Whether and how an element is laid out (SVG 2, section 3.7, the `display` property).
-    /// 
+    ///
     /// In SVG every value but `none` renders the element; `none` removes it and its children.
     public enum Display: String, Sendable, Equatable {
 

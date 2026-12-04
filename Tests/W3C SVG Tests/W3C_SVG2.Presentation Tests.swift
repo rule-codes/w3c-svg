@@ -3,7 +3,7 @@ import Testing
 @testable import W3C_SVG
 
 @Suite
-struct `W3C.SVG.2 presentation value Tests` {
+struct `W3C.SVG.2 Tests` {
     typealias Dashes = W3C.SVG.`2`.Painting.Line.Dashes
     typealias Font = W3C.SVG.`2`.Text.Font
 

@@ -10,7 +10,7 @@ extension W3C.SVG.`2`.Paths.Path {
 
 extension W3C.SVG.`2`.Paths.Path.Serializer {
 
-    public static func serialize(_ path: W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>) -> String {
+    public static func serialize(_ path: W3C.SVG.`2`.Path) -> String {
         var parts: [String] = []
 
         for subpath in path.subpaths {
@@ -32,7 +32,7 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
     }
 
     private static func serializeSegment(
-        _ segment: W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>.Segment
+        _ segment: W3C.SVG.`2`.Path.Segment
     ) -> String {
         switch segment {
         case .line(let line):

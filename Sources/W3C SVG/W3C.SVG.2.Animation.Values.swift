@@ -12,9 +12,9 @@ extension W3C.SVG.`2`.Animation {
         /// The values in turn, separated by semicolons.
         public let values: String?
 
-        public let keyTimes: KeyTimes?
+        public let keyTimes: Times?
 
-        public let keySplines: KeySplines?
+        public let keySplines: Splines?
 
         public let from: String?
 
@@ -29,8 +29,8 @@ extension W3C.SVG.`2`.Animation {
         public init(
             calcMode: CalcMode? = nil,
             values: String? = nil,
-            keyTimes: KeyTimes? = nil,
-            keySplines: KeySplines? = nil,
+            keyTimes: Times? = nil,
+            keySplines: Splines? = nil,
             from: String? = nil,
             to: String? = nil,
             by: String? = nil,

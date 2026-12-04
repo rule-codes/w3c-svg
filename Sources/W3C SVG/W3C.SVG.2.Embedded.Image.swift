@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Embedded {
 
-    public struct Image: SVGElementType, Sendable, Equatable {
+    public struct Image: W3C.SVG.Element, Sendable, Equatable {
 
         public let x: W3C.SVG.`2`.X?
 
@@ -15,7 +15,7 @@ extension W3C.SVG.`2`.Embedded {
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.Fit?
 
         public init(
             x: W3C.SVG.`2`.X? = nil,
@@ -23,7 +23,7 @@ extension W3C.SVG.`2`.Embedded {
             width: W3C.SVG.`2`.Width? = nil,
             height: W3C.SVG.`2`.Height? = nil,
             href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.Fit? = nil
         ) {
             self.x = x
             self.y = y

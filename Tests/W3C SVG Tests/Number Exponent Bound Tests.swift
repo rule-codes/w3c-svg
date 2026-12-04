@@ -32,7 +32,7 @@ extension ByteSlice: Collection.`Protocol` {
     var endIndex: Index::Index<UInt8> { Index::Index<UInt8>(_unchecked: Ordinal::Ordinal(UInt(end))) }
 
     subscript(_ position: Index::Index<UInt8>) -> UInt8 {
-        bytes[Int(bitPattern: position.underlying.rawValue)]
+        bytes[Int(bitPattern: position)]
     }
 
     func index(after i: Index::Index<UInt8>) -> Index::Index<UInt8> {
@@ -49,8 +49,8 @@ extension ByteSlice: Collection.Slice.`Protocol` {
     subscript(bounds: Range<Index::Index<UInt8>>) -> Self {
         Self(
             bytes: bytes,
-            start: Int(bitPattern: bounds.lowerBound.underlying.rawValue),
-            end: Int(bitPattern: bounds.upperBound.underlying.rawValue)
+            start: Int(bitPattern: bounds.lowerBound),
+            end: Int(bitPattern: bounds.upperBound)
         )
     }
 }

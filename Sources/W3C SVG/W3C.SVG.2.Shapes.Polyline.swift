@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Shapes {
 
-    public struct Polyline: SVGElementType, Sendable, Equatable {
+    public struct Polyline: W3C.SVG.Element, Sendable, Equatable {
 
         public let points: String?
 

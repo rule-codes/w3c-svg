@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// A filter: primitives applied in turn to the element that refers to it by `filter="url(#id)"` (Filter Effects 1, section 6, the `filter` element).
-    public struct Filter: SVGElementType, Sendable, Equatable {
+    public struct Filter: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

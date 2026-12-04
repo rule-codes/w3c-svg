@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// A light at one point, for the lighting primitives (the `fePointLight` element).
-    public struct PointLight: SVGElementType, Sendable, Equatable {
+    public struct PointLight: W3C.SVG.Element, Sendable, Equatable {
 
         public let x: Double?
 

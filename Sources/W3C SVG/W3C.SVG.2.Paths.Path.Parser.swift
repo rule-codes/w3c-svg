@@ -25,7 +25,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
     /// well-formed path data, so truncated data is never mistaken for complete data.
     public static func parse(
         _ pathData: String
-    ) throws(Error) -> W3C.SVG.`2`.PathGeometry<W3C.SVG.Space> {
+    ) throws(W3C.SVG.`2`.Paths.Path.Parser.Error) -> W3C.SVG.`2`.Path {
         convertToGeometry(try parseToCommands(pathData))
     }
 
@@ -35,7 +35,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
     /// well-formed path data.
     public static func parseToCommands(
         _ pathData: String
-    ) throws(Error) -> [W3C.SVG.`2`.Paths.Path.Command] {
+    ) throws(W3C.SVG.`2`.Paths.Path.Parser.Error) -> [W3C.SVG.`2`.Paths.Path.Command] {
         var parser = Self(pathData)
         let result = parser.parseCommands()
         if let error = result.error { throw error }
@@ -44,28 +44,25 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
     /// The geometry of the commands before the first error, as SVG 2 renders path data
     /// up to the first error.
-    static func parsePrefix(_ pathData: String) -> W3C.SVG.`2`.PathGeometry<W3C.SVG.Space> {
+    static func parsePrefix(_ pathData: String) -> W3C.SVG.`2`.Path {
         var parser = Self(pathData)
         return convertToGeometry(parser.parseCommands().commands)
     }
 
     private static func convertToGeometry(
         _ commands: [W3C.SVG.`2`.Paths.Path.Command]
-    ) -> W3C.SVG.`2`.PathGeometry<W3C.SVG.Space> {
-        typealias Point = W3C.SVG.`2`.Point
-        typealias Segment = W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>.Segment
-        typealias Subpath = W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>.Subpath
+    ) -> W3C.SVG.`2`.Path {
 
-        var subpaths: [Subpath] = []
-        var currentSegments: [Segment] = []
-        var currentPoint: Point = .init(x: .init(0), y: .init(0))
-        var subpathStart: Point = currentPoint
-        var lastControlPoint: Point?
+        var subpaths: [W3C.SVG.`2`.Path.Subpath] = []
+        var currentSegments: [W3C.SVG.`2`.Path.Segment] = []
+        var currentPoint: W3C.SVG.`2`.Point = .init(x: .init(0), y: .init(0))
+        var subpathStart: W3C.SVG.`2`.Point = currentPoint
+        var lastControlPoint: W3C.SVG.`2`.Point?
 
         func finishSubpath(closed: Bool) {
             guard !currentSegments.isEmpty || closed else { return }
             subpaths.append(
-                Subpath(
+                W3C.SVG.`2`.Path.Subpath(
                     startPoint: subpathStart,
                     segments: currentSegments,
                     isClosed: closed
@@ -89,13 +86,13 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 lastControlPoint = nil
 
             case .horizontalLineTo(let x):
-                let point = Point(x: x, y: currentPoint.y)
+                let point = W3C.SVG.`2`.Point(x: x, y: currentPoint.y)
                 currentSegments.append(.line(.init(start: currentPoint, end: point)))
                 currentPoint = point
                 lastControlPoint = nil
 
             case .verticalLineTo(let y):
-                let point = Point(x: currentPoint.x, y: y)
+                let point = W3C.SVG.`2`.Point(x: currentPoint.x, y: y)
                 currentSegments.append(.line(.init(start: currentPoint, end: point)))
                 currentPoint = point
                 lastControlPoint = nil
@@ -112,7 +109,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
             case .smoothCubicBezier(let control2, let end):
 
-                let control1: Point
+                let control1: W3C.SVG.`2`.Point
                 if let last = lastControlPoint {
                     let displacement = W3C.SVG.`2`.Point.cartesian.displacement(from: last, to: currentPoint)
                     control1 = currentPoint.translated(by: displacement, using: W3C.SVG.`2`.Point.cartesian)
@@ -141,7 +138,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
             case .smoothQuadraticBezier(let end):
 
-                let control: Point
+                let control: W3C.SVG.`2`.Point
                 if let last = lastControlPoint {
                     let displacement = W3C.SVG.`2`.Point.cartesian.displacement(from: last, to: currentPoint)
                     control = currentPoint.translated(by: displacement, using: W3C.SVG.`2`.Point.cartesian)
@@ -159,7 +156,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
             case .arc(let arcCmd):
 
-                currentSegments.append(Segment(svgArc: arcCmd, from: currentPoint))
+                currentSegments.append(W3C.SVG.`2`.Path.Segment(svgArc: arcCmd, from: currentPoint))
                 currentPoint = arcCmd.end
                 lastControlPoint = nil
 
@@ -172,15 +169,15 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
         finishSubpath(closed: false)
 
-        return W3C.SVG.`2`.PathGeometry<W3C.SVG.Space>(subpaths: subpaths)
+        return W3C.SVG.`2`.Path(subpaths: subpaths)
     }
 
-    private mutating func failure() -> Error {
+    private mutating func failure() -> W3C.SVG.`2`.Paths.Path.Parser.Error {
         skipWhitespaceAndCommas()
-        return Error(offset: input.utf8.distance(from: input.startIndex, to: index))
+        return W3C.SVG.`2`.Paths.Path.Parser.Error(offset: input.utf8.distance(from: input.startIndex, to: index))
     }
 
-    private mutating func parseCommands() -> (commands: [W3C.SVG.`2`.Paths.Path.Command], error: Error?) {
+    private mutating func parseCommands() -> (commands: [W3C.SVG.`2`.Paths.Path.Command], error: W3C.SVG.`2`.Paths.Path.Parser.Error?) {
         var commands: [W3C.SVG.`2`.Paths.Path.Command] = []
 
         while true {

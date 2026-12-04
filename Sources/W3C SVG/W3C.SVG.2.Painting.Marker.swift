@@ -2,11 +2,11 @@ public import W3C
 
 extension W3C.SVG.`2`.Painting {
 
-    public struct Marker: SVGElementType, Sendable, Equatable {
+    public struct Marker: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 
-        public let viewBox: W3C.SVG.`2`.Types.ViewBox?
+        public let viewBox: W3C.SVG.`2`.Types.View.Box?
 
         public let refX: W3C.SVG.`2`.X?
 
@@ -20,18 +20,18 @@ extension W3C.SVG.`2`.Painting {
 
         public let markerUnits: Units?
 
-        public let preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio?
+        public let preserveAspectRatio: W3C.SVG.`2`.Types.Fit?
 
         public init(
             id: String? = nil,
-            viewBox: W3C.SVG.`2`.Types.ViewBox? = nil,
+            viewBox: W3C.SVG.`2`.Types.View.Box? = nil,
             refX: W3C.SVG.`2`.X? = nil,
             refY: W3C.SVG.`2`.Y? = nil,
             markerWidth: W3C.SVG.`2`.Width? = nil,
             markerHeight: W3C.SVG.`2`.Height? = nil,
             orient: String? = nil,
             markerUnits: Units? = nil,
-            preserveAspectRatio: W3C.SVG.`2`.Types.PreserveAspectRatio? = nil
+            preserveAspectRatio: W3C.SVG.`2`.Types.Fit? = nil
         ) {
             self.id = id
             self.viewBox = viewBox

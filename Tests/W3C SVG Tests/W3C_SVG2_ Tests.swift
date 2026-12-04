@@ -14,36 +14,36 @@ extension `W3C_SVG2_ Tests`.`W3C SVG2 - Basic Functionality` {
     @Suite
     struct `Paint - Gradient Units and Spread Methods` {
         @Test
-        func `LinearGradient GradientUnits`() {
-            let userSpace = W3C.SVG.`2`.Paint.LinearGradient.Units.userSpaceOnUse
-            let objectBBox = W3C.SVG.`2`.Paint.LinearGradient.Units.objectBoundingBox
+        func `Gradient.Linear GradientUnits`() {
+            let userSpace = W3C.SVG.`2`.Paint.Gradient.Units.userSpaceOnUse
+            let objectBBox = W3C.SVG.`2`.Paint.Gradient.Units.objectBoundingBox
             #expect(userSpace.rawValue == "userSpaceOnUse")
             #expect(objectBBox.rawValue == "objectBoundingBox")
         }
 
         @Test
-        func `LinearGradient SpreadMethod`() {
-            let pad = W3C.SVG.`2`.Paint.LinearGradient.Spread.pad
-            let reflect = W3C.SVG.`2`.Paint.LinearGradient.Spread.reflect
-            let repeatSpread = W3C.SVG.`2`.Paint.LinearGradient.Spread.repeat
+        func `Gradient.Linear SpreadMethod`() {
+            let pad = W3C.SVG.`2`.Paint.Gradient.Spread.pad
+            let reflect = W3C.SVG.`2`.Paint.Gradient.Spread.reflect
+            let repeatSpread = W3C.SVG.`2`.Paint.Gradient.Spread.repeat
             #expect(pad.rawValue == "pad")
             #expect(reflect.rawValue == "reflect")
             #expect(repeatSpread.rawValue == "repeat")
         }
 
         @Test
-        func `RadialGradient GradientUnits`() {
-            let userSpace = W3C.SVG.`2`.Paint.RadialGradient.Units.userSpaceOnUse
-            let objectBBox = W3C.SVG.`2`.Paint.RadialGradient.Units.objectBoundingBox
+        func `Gradient.Radial GradientUnits`() {
+            let userSpace = W3C.SVG.`2`.Paint.Gradient.Units.userSpaceOnUse
+            let objectBBox = W3C.SVG.`2`.Paint.Gradient.Units.objectBoundingBox
             #expect(userSpace.rawValue == "userSpaceOnUse")
             #expect(objectBBox.rawValue == "objectBoundingBox")
         }
 
         @Test
-        func `RadialGradient SpreadMethod`() {
-            let pad = W3C.SVG.`2`.Paint.RadialGradient.Spread.pad
-            let reflect = W3C.SVG.`2`.Paint.RadialGradient.Spread.reflect
-            let repeatSpread = W3C.SVG.`2`.Paint.RadialGradient.Spread.repeat
+        func `Gradient.Radial SpreadMethod`() {
+            let pad = W3C.SVG.`2`.Paint.Gradient.Spread.pad
+            let reflect = W3C.SVG.`2`.Paint.Gradient.Spread.reflect
+            let repeatSpread = W3C.SVG.`2`.Paint.Gradient.Spread.repeat
             #expect(pad.rawValue == "pad")
             #expect(reflect.rawValue == "reflect")
             #expect(repeatSpread.rawValue == "repeat")
@@ -69,7 +69,7 @@ extension `W3C.SVG.2.Document.SVG Tests` {
             let svg = W3C.SVG.`2`.Document.SVG(
                 width: .number(100),
                 height: .number(100),
-                viewBox: W3C.SVG.`2`.Types.ViewBox(width: 100, height: 100)
+                viewBox: W3C.SVG.`2`.Types.View.Box(width: 100, height: 100)
             )
             #expect(svg.width == .number(100))
             #expect(svg.height == .number(100))
@@ -169,20 +169,20 @@ extension `W3C.SVG.2.Types.Transform Tests` {
     }
 }
 
-enum `W3C.SVG.2.Types.ViewBox Tests` {}
+enum `W3C.SVG.2.Types.View.Box Tests` {}
 
-extension `W3C.SVG.2.Types.ViewBox Tests` {
+extension `W3C.SVG.2.Types.View.Box Tests` {
     @Suite
     struct Test {
         @Test
-        func `ViewBox creation`() {
-            let vb = W3C.SVG.`2`.Types.ViewBox(width: 100, height: 200)
+        func `View.Box creation`() {
+            let vb = W3C.SVG.`2`.Types.View.Box(width: 100, height: 200)
             #expect(vb.description == "0 0 100 200")
         }
 
         @Test
-        func `ViewBox with offset`() {
-            let vb = W3C.SVG.`2`.Types.ViewBox(minX: 10, minY: 20, width: 100, height: 200)
+        func `View.Box with offset`() {
+            let vb = W3C.SVG.`2`.Types.View.Box(minX: 10, minY: 20, width: 100, height: 200)
             #expect(vb.description == "10 20 100 200")
         }
     }
@@ -339,7 +339,7 @@ extension `W3C.SVG.2.Document.Symbol Tests` {
         func `Symbol creation`() {
             let symbol = W3C.SVG.`2`.Document.Symbol(
                 id: "icon",
-                viewBox: W3C.SVG.`2`.Types.ViewBox(width: 24, height: 24)
+                viewBox: W3C.SVG.`2`.Types.View.Box(width: 24, height: 24)
             )
             #expect(symbol.id == "icon")
             #expect(symbol.viewBox?.description == "0 0 24 24")
@@ -400,14 +400,14 @@ extension `W3C.SVG.2.Document.Use Tests` {
     }
 }
 
-enum `W3C.SVG.2.Paint.LinearGradient Tests` {}
+enum `W3C.SVG.2.Paint.Gradient.Linear Tests` {}
 
-extension `W3C.SVG.2.Paint.LinearGradient Tests` {
+extension `W3C.SVG.2.Paint.Gradient.Linear Tests` {
     @Suite
     struct Test {
         @Test
-        func `LinearGradient creation`() {
-            let gradient = W3C.SVG.`2`.Paint.LinearGradient(
+        func `Gradient.Linear creation`() {
+            let gradient = W3C.SVG.`2`.Paint.Gradient.Linear(
                 id: "myGradient",
                 x1: .percentage(0),
                 y1: .percentage(0),
@@ -422,13 +422,13 @@ extension `W3C.SVG.2.Paint.LinearGradient Tests` {
         }
 
         @Test
-        func `LinearGradient tag name`() {
-            #expect(W3C.SVG.`2`.Paint.LinearGradient.tagName == "linearGradient")
+        func `Gradient.Linear tag name`() {
+            #expect(W3C.SVG.`2`.Paint.Gradient.Linear.tagName == "linearGradient")
         }
 
         @Test
-        func `LinearGradient with href`() throws {
-            let gradient = W3C.SVG.`2`.Paint.LinearGradient(
+        func `Gradient.Linear with href`() throws {
+            let gradient = W3C.SVG.`2`.Paint.Gradient.Linear(
                 id: "gradient2",
                 href: try IETF.RFC.`3987`.IRI.Reference("#gradient1")
             )
@@ -437,14 +437,14 @@ extension `W3C.SVG.2.Paint.LinearGradient Tests` {
     }
 }
 
-enum `W3C.SVG.2.Paint.RadialGradient Tests` {}
+enum `W3C.SVG.2.Paint.Gradient.Radial Tests` {}
 
-extension `W3C.SVG.2.Paint.RadialGradient Tests` {
+extension `W3C.SVG.2.Paint.Gradient.Radial Tests` {
     @Suite
     struct Test {
         @Test
-        func `RadialGradient creation`() {
-            let gradient = W3C.SVG.`2`.Paint.RadialGradient(
+        func `Gradient.Radial creation`() {
+            let gradient = W3C.SVG.`2`.Paint.Gradient.Radial(
                 id: "radialGrad",
                 cx: .percentage(50),
                 cy: .percentage(50),
@@ -457,13 +457,13 @@ extension `W3C.SVG.2.Paint.RadialGradient Tests` {
         }
 
         @Test
-        func `RadialGradient tag name`() {
-            #expect(W3C.SVG.`2`.Paint.RadialGradient.tagName == "radialGradient")
+        func `Gradient.Radial tag name`() {
+            #expect(W3C.SVG.`2`.Paint.Gradient.Radial.tagName == "radialGradient")
         }
 
         @Test
-        func `RadialGradient with focal point`() {
-            let gradient = W3C.SVG.`2`.Paint.RadialGradient(
+        func `Gradient.Radial with focal point`() {
+            let gradient = W3C.SVG.`2`.Paint.Gradient.Radial(
                 id: "radial",
                 cx: .percentage(50),
                 cy: .percentage(50),
@@ -535,7 +535,7 @@ extension `W3C.SVG.2.Paint.Pattern Tests` {
                 id: "pattern",
                 width: 20,
                 height: 20,
-                viewBox: W3C.SVG.`2`.Types.ViewBox(width: 10, height: 10)
+                viewBox: W3C.SVG.`2`.Types.View.Box(width: 10, height: 10)
             )
             #expect(pattern.viewBox?.description == "0 0 10 10")
         }
@@ -611,26 +611,26 @@ extension `W3C.SVG.2.Painting.FillRule Tests` {
     }
 }
 
-enum `W3C.SVG.2.Painting.ClipPath Tests` {}
+enum `W3C.SVG.2.Painting.Clip Tests` {}
 
-extension `W3C.SVG.2.Painting.ClipPath Tests` {
+extension `W3C.SVG.2.Painting.Clip Tests` {
     @Suite
     struct Test {
         @Test
-        func `ClipPath creation`() {
-            let clipPath = W3C.SVG.`2`.Painting.ClipPath(id: "myClip")
+        func `Clip creation`() {
+            let clipPath = W3C.SVG.`2`.Painting.Clip(id: "myClip")
             #expect(clipPath.id == "myClip")
         }
 
         @Test
-        func `ClipPath tag name`() {
-            #expect(W3C.SVG.`2`.Painting.ClipPath.tagName == "clipPath")
+        func `Clip tag name`() {
+            #expect(W3C.SVG.`2`.Painting.Clip.tagName == "clipPath")
         }
 
         @Test
-        func `ClipPath units`() {
-            let userSpace = W3C.SVG.`2`.Painting.ClipPath.Units.userSpaceOnUse
-            let objectBBox = W3C.SVG.`2`.Painting.ClipPath.Units.objectBoundingBox
+        func `Clip units`() {
+            let userSpace = W3C.SVG.`2`.Painting.Clip.Units.userSpaceOnUse
+            let objectBBox = W3C.SVG.`2`.Painting.Clip.Units.objectBoundingBox
             #expect(userSpace.rawValue == "userSpaceOnUse")
             #expect(objectBBox.rawValue == "objectBoundingBox")
         }
@@ -682,7 +682,7 @@ extension `W3C.SVG.2.Painting.Marker Tests` {
         func `Marker creation`() {
             let marker = W3C.SVG.`2`.Painting.Marker(
                 id: "arrow",
-                viewBox: W3C.SVG.`2`.Types.ViewBox(width: 10, height: 10),
+                viewBox: W3C.SVG.`2`.Types.View.Box(width: 10, height: 10),
                 refX: 5,
                 refY: 5,
                 markerWidth: 6,
@@ -788,16 +788,16 @@ extension `W3C.SVG.2.Text.TSpan Tests` {
     }
 }
 
-enum `W3C.SVG.2.Types.ViewBox.Parse Tests` {}
+enum `W3C.SVG.2.Types.View.Box.Parse Tests` {}
 
-extension `W3C.SVG.2.Types.ViewBox.Parse Tests` {
+extension `W3C.SVG.2.Types.View.Box.Parse Tests` {
     @Suite
     struct `View box values` {
         private static func parse(
             _ text: String
-        ) throws(W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>.Failure) -> W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>.Output {
+        ) throws(W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>.Failure) -> W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>.Output {
             var input = ByteSlice(text)
-            return try W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>().parse(&input)
+            return try W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>().parse(&input)
         }
 
         @Test
@@ -807,17 +807,17 @@ extension `W3C.SVG.2.Types.ViewBox.Parse Tests` {
 
         @Test
         func `a negative width or height is refused`() {
-            #expect(throws: W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>.Error.negativeSize) {
+            #expect(throws: W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>.Error.negativeSize) {
                 try Self.parse("0 0 -100 50")
             }
-            #expect(throws: W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>.Error.negativeSize) {
+            #expect(throws: W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>.Error.negativeSize) {
                 try Self.parse("0 0 100 -50")
             }
         }
 
         @Test
         func `fewer than four numbers is refused`() {
-            #expect(throws: W3C.SVG.`2`.Types.ViewBox.Parse<ByteSlice>.Error.expectedFourNumbers) {
+            #expect(throws: W3C.SVG.`2`.Types.View.Box.Parse<ByteSlice>.Error.expectedFourNumbers) {
                 try Self.parse("0 0 100")
             }
         }

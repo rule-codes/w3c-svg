@@ -4,7 +4,7 @@ public import W3C
 extension W3C.SVG.`2`.Animation {
 
     /// Sets one attribute or property of its parent element to a value for a time (the `set` element).
-    public struct Set: SVGElementType, Sendable, Equatable {
+    public struct Set: W3C.SVG.Element, Sendable, Equatable {
 
         public let attributeName: String?
 

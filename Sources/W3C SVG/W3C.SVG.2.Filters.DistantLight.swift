@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// A light infinitely far away, for the lighting primitives (the `feDistantLight` element).
-    public struct DistantLight: SVGElementType, Sendable, Equatable {
+    public struct DistantLight: W3C.SVG.Element, Sendable, Equatable {
 
         /// The direction of the light in the xy plane, in degrees clockwise from the x axis.
         public let azimuth: Double?

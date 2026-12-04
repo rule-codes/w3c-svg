@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// A blurred, offset shadow under the image (the `feDropShadow` primitive).
-    public struct DropShadow: SVGElementType, Sendable, Equatable {
+    public struct DropShadow: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Linking {
 
-    public struct Anchor: SVGElementType, Sendable, Equatable {
+    public struct Anchor: W3C.SVG.Element, Sendable, Equatable {
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 

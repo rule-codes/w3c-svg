@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// Moves the image (the `feOffset` primitive).
-    public struct Offset: SVGElementType, Sendable, Equatable {
+    public struct Offset: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

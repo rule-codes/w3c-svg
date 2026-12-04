@@ -2,26 +2,25 @@ import Testing
 
 @testable import W3C_SVG
 
-@Suite
-struct `W3C.SVG.2 style, script, view and textPath Tests` {
+extension `W3C.SVG.2 Tests` {
 
     @Test
     func `the elements carry the tag names SVG 2 gives them`() {
         #expect(W3C.SVG.`2`.Styling.Style.tagName == "style")
         #expect(W3C.SVG.`2`.Scripting.Script.tagName == "script")
         #expect(W3C.SVG.`2`.Linking.View.tagName == "view")
-        #expect(W3C.SVG.`2`.Text.TextPath.tagName == "textPath")
+        #expect(W3C.SVG.`2`.Text.Path.tagName == "textPath")
     }
 
     @Test
     func `the textPath keywords are the attribute values SVG 2 gives them`() {
-        #expect(W3C.SVG.`2`.Text.TextPath.Method.stretch.rawValue == "stretch")
-        #expect(W3C.SVG.`2`.Text.TextPath.Spacing.exact.rawValue == "exact")
-        #expect(W3C.SVG.`2`.Text.TextPath.Side.right.rawValue == "right")
+        #expect(W3C.SVG.`2`.Text.Path.Method.stretch.rawValue == "stretch")
+        #expect(W3C.SVG.`2`.Text.Path.Spacing.exact.rawValue == "exact")
+        #expect(W3C.SVG.`2`.Text.Path.Side.right.rawValue == "right")
     }
 }
 
-extension `W3C.SVG.2 style, script, view and textPath Tests` {
+extension `W3C.SVG.2 Tests` {
 
     @Test
     func `vector-effect keywords are hyphenated as the property values`() {

@@ -1,9 +1,10 @@
+public import Ordinal
 public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
     /// Combines each pixel with its neighbours by a matrix, for effects such as sharpening and embossing (the `feConvolveMatrix` primitive).
-    public struct ConvolveMatrix: SVGElementType, Sendable, Equatable {
+    public struct ConvolveMatrix: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 
@@ -15,9 +16,9 @@ extension W3C.SVG.`2`.Filters {
 
         public let bias: Double?
 
-        public let targetX: Int?
+        public let targetX: Ordinal?
 
-        public let targetY: Int?
+        public let targetY: Ordinal?
 
         public let edgeMode: EdgeMode?
 
@@ -31,8 +32,8 @@ extension W3C.SVG.`2`.Filters {
             kernelMatrix: W3C.SVG.`2`.Types.NumberList? = nil,
             divisor: Double? = nil,
             bias: Double? = nil,
-            targetX: Int? = nil,
-            targetY: Int? = nil,
+            targetX: Ordinal? = nil,
+            targetY: Ordinal? = nil,
             edgeMode: EdgeMode? = nil,
             preserveAlpha: Bool? = nil,
             result: String? = nil

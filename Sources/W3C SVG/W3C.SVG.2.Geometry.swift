@@ -14,17 +14,11 @@ extension W3C.SVG.`2` {
 
     public typealias Ellipse = SVGGeometry.Ellipse
 
-    public typealias Line = SVGGeometry.Line.Segment
-
     public typealias Polygon = SVGGeometry.Polygon
 
     public typealias Path = SVGGeometry.Path
 
-    public typealias Arc = SVGGeometry.Arc
-
     public typealias Bezier = SVGGeometry.Bezier
-
-    public typealias Triangle = SVGGeometry.Triangle
 }
 
 extension W3C.SVG.`2` {
@@ -54,12 +48,4 @@ extension W3C.SVG.`2` {
 
     /// Homogeneous column-vector matrix; Space remains part of the type.
     public typealias Transform = Linear<Double, W3C.SVG.Space>.Matrix<3, 3>
-}
-
-extension W3C.SVG.`2` {
-
-    @available(*, deprecated, renamed: "SVGGeometry")
-    public typealias SVGSpace = SVGGeometry
-
-    public typealias PathGeometry<Space> = Geometry<Double, Space>.Path
 }

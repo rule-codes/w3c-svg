@@ -14,15 +14,6 @@ extension W3C.SVG.`2`.Text {
 
 extension W3C.SVG.`2`.Text.Decoration {
 
-    public enum Line: String, Sendable, Equatable {
-
-        case underline
-
-        case overline
-
-        case lineThrough = "line-through"
-    }
-
     public static let none = Self()
 
     public static let underline = Self(.underline)

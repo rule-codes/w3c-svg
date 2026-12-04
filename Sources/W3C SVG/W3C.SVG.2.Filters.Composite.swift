@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.`2`.Filters {
 
     /// Combines two images by a Porter-Duff operation (the `feComposite` primitive).
-    public struct Composite: SVGElementType, Sendable, Equatable {
+    public struct Composite: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

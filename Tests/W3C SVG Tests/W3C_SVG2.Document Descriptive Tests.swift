@@ -3,7 +3,7 @@ import Testing
 @testable import W3C_SVG
 
 @Suite
-struct `W3C.SVG.2.Document descriptive element Tests` {
+struct `W3C.SVG.2.Document Tests` {
 
     @Test
     func `title, desc and metadata carry the tag names SVG 2 gives them`() {
