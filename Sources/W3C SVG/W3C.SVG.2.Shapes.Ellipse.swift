@@ -14,10 +14,10 @@ extension W3C.SVG.`2`.Ellipse {
     public var cy: W3C.SVG.`2`.Y { center.y }
 
     @inlinable
-    public var rx: W3C.SVG.`2`.Width { W3C.SVG.`2`.Width.quantized(semiMajor.underlying) }
+    public var rx: W3C.SVG.`2`.Width { W3C.SVG.`2`.Width.quantized(semiaxes.major.underlying) }
 
     @inlinable
-    public var ry: W3C.SVG.`2`.Height { W3C.SVG.`2`.Height.quantized(semiMinor.underlying) }
+    public var ry: W3C.SVG.`2`.Height { W3C.SVG.`2`.Height.quantized(semiaxes.minor.underlying) }
 
     @inlinable
     public init(
@@ -28,8 +28,7 @@ extension W3C.SVG.`2`.Ellipse {
     ) {
         self.init(
             center: .init(x: cx, y: cy),
-            semiMajor: .quantized(rx.underlying),
-            semiMinor: .quantized(ry.underlying)
+            semiaxes: .init(major: .quantized(rx.underlying), minor: .quantized(ry.underlying))
         )
     }
 }

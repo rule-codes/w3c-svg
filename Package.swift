@@ -52,7 +52,7 @@ let package = Package(
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Numeric", package: "numeric"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
             ]
@@ -61,7 +61,7 @@ let package = Package(
             name: "W3C SVG Tests",
             dependencies: [
                 .target(name: "W3C SVG"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
     ],

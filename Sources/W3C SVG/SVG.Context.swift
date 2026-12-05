@@ -50,15 +50,15 @@ extension W3C.SVG.Context.Ellipse {
     /// The `<ellipse>` element, or `nil` when the ellipse has a negative axis or is rotated:
     /// `<ellipse>` has no rotation, so `rx` and `ry` lie along the x and y axes.
     public var element: W3C.SVG.`2`.Shapes.Ellipse? {
-        guard ellipse.semiMajor.underlying >= 0, ellipse.semiMinor.underlying >= 0 else {
+        guard ellipse.semiaxes.major.underlying >= 0, ellipse.semiaxes.minor.underlying >= 0 else {
             return nil
         }
         guard ellipse.rotation.underlying == 0 else { return nil }
         return W3C.SVG.`2`.Shapes.Ellipse(
             cx: ellipse.center.x,
             cy: ellipse.center.y,
-            rx: Geometry<Double, W3C.SVG.Space>.Width.quantized(ellipse.semiMajor.underlying),
-            ry: Geometry<Double, W3C.SVG.Space>.Height.quantized(ellipse.semiMinor.underlying)
+            rx: Geometry<Double, W3C.SVG.Space>.Width.quantized(ellipse.semiaxes.major.underlying),
+            ry: Geometry<Double, W3C.SVG.Space>.Height.quantized(ellipse.semiaxes.minor.underlying)
         )
     }
 }

@@ -15,8 +15,8 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
 
         for subpath in path.subpaths {
 
-            let startX = subpath.startPoint.x.formatted(Formatter.Number())
-            let startY = subpath.startPoint.y.formatted(Formatter.Number())
+            let startX = subpath.start.x.formatted(Formatter.Number())
+            let startY = subpath.start.y.formatted(Formatter.Number())
             parts.append("M\(startX),\(startY)")
 
             for segment in subpath.segments {
@@ -58,7 +58,7 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
         _ arc: W3C.SVG.`2`.Ellipse.Arc
     ) -> String {
 
-        let endPoint = arc.endPoint
+        let endPoint = arc.point(at: 1)
 
         let rotationDegrees = arc.rotation.underlying * 180 / .pi
 
@@ -66,8 +66,8 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
         let largeArcFlag = abs(sweepRaw) > .pi
         let sweepFlag = sweepRaw > 0
 
-        let rx = arc.semiMajor.formatted(Formatter.Number())
-        let ry = arc.semiMinor.formatted(Formatter.Number())
+        let rx = arc.semiaxes.major.formatted(Formatter.Number())
+        let ry = arc.semiaxes.minor.formatted(Formatter.Number())
         let rot = rotationDegrees.formatted(Formatter.Number())
         let large = largeArcFlag ? "1" : "0"
         let sweep = sweepFlag ? "1" : "0"

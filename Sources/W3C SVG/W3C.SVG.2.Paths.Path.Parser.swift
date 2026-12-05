@@ -63,7 +63,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
             guard !currentSegments.isEmpty || closed else { return }
             subpaths.append(
                 W3C.SVG.`2`.Path.Subpath(
-                    startPoint: subpathStart,
+                    start: subpathStart,
                     segments: currentSegments,
                     isClosed: closed
                 )
@@ -99,7 +99,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
             case .cubicBezier(let bezier):
                 currentSegments.append(.bezier(bezier))
-                if let end = bezier.endPoint {
+                if let end = bezier.end {
                     currentPoint = end
                 }
 
