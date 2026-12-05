@@ -18,9 +18,9 @@ extension W3C.SVG.`2`.Circle {
 
     @inlinable
     public init(
-        cx: W3C.SVG.`2`.X = .init(0),
-        cy: W3C.SVG.`2`.Y = .init(0),
-        r: W3C.SVG.`2`.Radius = .init(0)
+        cx: W3C.SVG.`2`.X = .quantized(0),
+        cy: W3C.SVG.`2`.Y = .quantized(0),
+        r: W3C.SVG.`2`.Radius = .quantized(0)
     ) {
         self.init(center: .init(x: cx, y: cy), radius: r)
     }

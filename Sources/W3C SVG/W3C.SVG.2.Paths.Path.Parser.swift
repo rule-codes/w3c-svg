@@ -6,8 +6,8 @@ extension W3C.SVG.`2`.Paths.Path {
     public struct Parser {
         private var input: String
         private var index: String.Index
-        private var currentPoint: W3C.SVG.`2`.Point = .init(x: .init(0), y: .init(0))
-        private var startPoint: W3C.SVG.`2`.Point = .init(x: .init(0), y: .init(0))
+        private var currentPoint: W3C.SVG.`2`.Point = .init(x: .quantized(0), y: .quantized(0))
+        private var startPoint: W3C.SVG.`2`.Point = .init(x: .quantized(0), y: .quantized(0))
         private var lastControlPoint: W3C.SVG.`2`.Point?
 
         private init(_ input: String) {
@@ -55,7 +55,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
         var subpaths: [W3C.SVG.`2`.Path.Subpath] = []
         var currentSegments: [W3C.SVG.`2`.Path.Segment] = []
-        var currentPoint: W3C.SVG.`2`.Point = .init(x: .init(0), y: .init(0))
+        var currentPoint: W3C.SVG.`2`.Point = .init(x: .quantized(0), y: .quantized(0))
         var subpathStart: W3C.SVG.`2`.Point = currentPoint
         var lastControlPoint: W3C.SVG.`2`.Point?
 
@@ -289,8 +289,8 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         while let x = parseNumber() {
             let newX: W3C.SVG.`2`.X =
                 isRelative
-                ? currentPoint.x + W3C.SVG.`2`.Dx(x)
-                : W3C.SVG.`2`.X(x)
+                ? currentPoint.x + W3C.SVG.`2`.Dx.quantized(x)
+                : W3C.SVG.`2`.X.quantized(x)
             commands.append(.horizontalLineTo(x: newX))
             currentPoint = W3C.SVG.`2`.Point(x: newX, y: currentPoint.y)
             lastControlPoint = nil
@@ -307,8 +307,8 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         while let y = parseNumber() {
             let newY: W3C.SVG.`2`.Y =
                 isRelative
-                ? currentPoint.y + W3C.SVG.`2`.Dy(y)
-                : W3C.SVG.`2`.Y(y)
+                ? currentPoint.y + W3C.SVG.`2`.Dy.quantized(y)
+                : W3C.SVG.`2`.Y.quantized(y)
             commands.append(.verticalLineTo(y: newY))
             currentPoint = W3C.SVG.`2`.Point(x: currentPoint.x, y: newY)
             lastControlPoint = nil
@@ -433,7 +433,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
             let arcCmd = W3C.SVG.`2`.Paths.Path.Command.Arc(
                 rx: rx,
                 ry: ry,
-                xAxisRotation: Degree(_unchecked: rotation),
+                xAxisRotation: Angle.Degree.Value(_unchecked: rotation),
                 largeArcFlag: largeArc,
                 sweepFlag: sweep,
                 end: end
@@ -451,8 +451,8 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         guard let x = parseNumber(), let y = parseNumber() else { return nil }
         guard isRelative else {
             return W3C.SVG.`2`.Point(
-                x: W3C.SVG.`2`.X(x),
-                y: W3C.SVG.`2`.Y(y)
+                x: W3C.SVG.`2`.X.quantized(x),
+                y: W3C.SVG.`2`.Y.quantized(y)
             )
         }
 

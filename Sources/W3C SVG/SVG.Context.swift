@@ -57,8 +57,8 @@ extension W3C.SVG.Context.Ellipse {
         return W3C.SVG.`2`.Shapes.Ellipse(
             cx: ellipse.center.x,
             cy: ellipse.center.y,
-            rx: Geometry<Double, W3C.SVG.Space>.Width(ellipse.semiMajor.underlying),
-            ry: Geometry<Double, W3C.SVG.Space>.Height(ellipse.semiMinor.underlying)
+            rx: Geometry<Double, W3C.SVG.Space>.Width.quantized(ellipse.semiMajor.underlying),
+            ry: Geometry<Double, W3C.SVG.Space>.Height.quantized(ellipse.semiMinor.underlying)
         )
     }
 }

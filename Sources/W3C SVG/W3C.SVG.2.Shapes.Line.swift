@@ -27,10 +27,10 @@ extension W3C.SVG.`2`.Shapes.Line {
     public var y2: W3C.SVG.`2`.Y { segment.end.y }
 
     public init(
-        x1: W3C.SVG.`2`.X = .init(0),
-        y1: W3C.SVG.`2`.Y = .init(0),
-        x2: W3C.SVG.`2`.X = .init(0),
-        y2: W3C.SVG.`2`.Y = .init(0)
+        x1: W3C.SVG.`2`.X = .quantized(0),
+        y1: W3C.SVG.`2`.Y = .quantized(0),
+        x2: W3C.SVG.`2`.X = .quantized(0),
+        y2: W3C.SVG.`2`.Y = .quantized(0)
     ) {
         self.init(.init(start: .init(x: x1, y: y1), end: .init(x: x2, y: y2)))
     }

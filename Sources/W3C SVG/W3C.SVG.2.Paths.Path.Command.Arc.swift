@@ -9,7 +9,7 @@ extension W3C.SVG.`2`.Paths.Path.Command {
 
         public var ry: Double
 
-        public var xAxisRotation: Degree<Double>
+        public var xAxisRotation: Angle.Degree.Value<Double>
 
         public var largeArcFlag: Bool
 
@@ -20,7 +20,7 @@ extension W3C.SVG.`2`.Paths.Path.Command {
         public init(
             rx: Double,
             ry: Double,
-            xAxisRotation: Degree<Double>,
+            xAxisRotation: Angle.Degree.Value<Double>,
             largeArcFlag: Bool,
             sweepFlag: Bool,
             end: W3C.SVG.`2`.Point

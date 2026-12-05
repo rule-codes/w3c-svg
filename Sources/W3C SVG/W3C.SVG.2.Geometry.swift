@@ -41,7 +41,7 @@ extension W3C.SVG.`2` {
 
     public typealias Vector = SVGGeometry.Vector<2>
 
-    public typealias Degrees = Degree<Double>
+    public typealias Degrees = Angle.Degree.Value<Double>
 }
 
 extension W3C.SVG.`2` {

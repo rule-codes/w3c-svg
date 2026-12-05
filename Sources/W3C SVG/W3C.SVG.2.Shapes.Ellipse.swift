@@ -14,22 +14,22 @@ extension W3C.SVG.`2`.Ellipse {
     public var cy: W3C.SVG.`2`.Y { center.y }
 
     @inlinable
-    public var rx: W3C.SVG.`2`.Width { W3C.SVG.`2`.Width(semiMajor.underlying) }
+    public var rx: W3C.SVG.`2`.Width { W3C.SVG.`2`.Width.quantized(semiMajor.underlying) }
 
     @inlinable
-    public var ry: W3C.SVG.`2`.Height { W3C.SVG.`2`.Height(semiMinor.underlying) }
+    public var ry: W3C.SVG.`2`.Height { W3C.SVG.`2`.Height.quantized(semiMinor.underlying) }
 
     @inlinable
     public init(
-        cx: W3C.SVG.`2`.X = .init(0),
-        cy: W3C.SVG.`2`.Y = .init(0),
-        rx: W3C.SVG.`2`.Width = .init(0),
-        ry: W3C.SVG.`2`.Height = .init(0)
+        cx: W3C.SVG.`2`.X = .quantized(0),
+        cy: W3C.SVG.`2`.Y = .quantized(0),
+        rx: W3C.SVG.`2`.Width = .quantized(0),
+        ry: W3C.SVG.`2`.Height = .quantized(0)
     ) {
         self.init(
             center: .init(x: cx, y: cy),
-            semiMajor: .init(rx.underlying),
-            semiMinor: .init(ry.underlying)
+            semiMajor: .quantized(rx.underlying),
+            semiMinor: .quantized(ry.underlying)
         )
     }
 }

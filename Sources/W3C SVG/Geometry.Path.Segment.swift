@@ -8,8 +8,8 @@ extension Geometry.Path.Segment where Scalar == Double, Space == W3C.SVG.Space {
         self.init(
             from: from,
             to: svgArc.end,
-            rx: W3C.SVG.`2`.SVGGeometry.Length(svgArc.rx),
-            ry: W3C.SVG.`2`.SVGGeometry.Length(svgArc.ry),
+            rx: W3C.SVG.`2`.SVGGeometry.Length.quantized(svgArc.rx),
+            ry: W3C.SVG.`2`.SVGGeometry.Length.quantized(svgArc.ry),
             xAxisRotation: svgArc.xAxisRotation.radians,
             extent: svgArc.largeArcFlag ? .major : .minor,
             direction: svgArc.sweepFlag ? .positive : .negative

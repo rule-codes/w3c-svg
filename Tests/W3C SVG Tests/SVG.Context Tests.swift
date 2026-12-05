@@ -36,7 +36,7 @@ extension `SVG.Context Tests` {
         @Test
         func `a rotated ellipse has no ellipse element`() {
             var ellipse = W3C.SVG.`2`.Shapes.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
-            ellipse.rotation = Radian<Double>(_unchecked: 0.5)
+            ellipse.rotation = Angle.Radian.Value<Double>(_unchecked: 0.5)
             #expect(ellipse.svg.element == nil)
         }
 
