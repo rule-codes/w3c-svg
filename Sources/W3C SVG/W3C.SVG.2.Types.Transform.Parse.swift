@@ -11,7 +11,7 @@ extension W3C.SVG.`2`.Types.Transform {
 }
 
 extension W3C.SVG.`2`.Types.Transform.Parse {
-    public typealias Error = __W3C_SVG2TypesTransformParseError
+    public typealias Error = __W3CSVG2TypesTransformParseError
 
     public typealias Output = [Function]
 

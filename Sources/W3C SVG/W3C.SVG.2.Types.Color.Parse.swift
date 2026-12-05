@@ -11,7 +11,7 @@ extension W3C.SVG.`2`.Types.Color {
 }
 
 extension W3C.SVG.`2`.Types.Color.Parse {
-    public typealias Error = __W3C_SVG2TypesColorParseError
+    public typealias Error = __W3CSVG2TypesColorParseError
 
 }
 
