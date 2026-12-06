@@ -8,13 +8,13 @@ extension W3C.SVG.`2`.Painting {
 
         public let viewBox: W3C.SVG.`2`.Types.View.Box?
 
-        public let refX: W3C.SVG.`2`.X?
+        public let refX: W3C.SVG.`2`.SVGGeometry.X?
 
-        public let refY: W3C.SVG.`2`.Y?
+        public let refY: W3C.SVG.`2`.SVGGeometry.Y?
 
-        public let markerWidth: W3C.SVG.`2`.Width?
+        public let markerWidth: W3C.SVG.`2`.SVGGeometry.Width?
 
-        public let markerHeight: W3C.SVG.`2`.Height?
+        public let markerHeight: W3C.SVG.`2`.SVGGeometry.Height?
 
         public let orient: String?
 
@@ -25,10 +25,10 @@ extension W3C.SVG.`2`.Painting {
         public init(
             id: String? = nil,
             viewBox: W3C.SVG.`2`.Types.View.Box? = nil,
-            refX: W3C.SVG.`2`.X? = nil,
-            refY: W3C.SVG.`2`.Y? = nil,
-            markerWidth: W3C.SVG.`2`.Width? = nil,
-            markerHeight: W3C.SVG.`2`.Height? = nil,
+            refX: W3C.SVG.`2`.SVGGeometry.X? = nil,
+            refY: W3C.SVG.`2`.SVGGeometry.Y? = nil,
+            markerWidth: W3C.SVG.`2`.SVGGeometry.Width? = nil,
+            markerHeight: W3C.SVG.`2`.SVGGeometry.Height? = nil,
             orient: String? = nil,
             markerUnits: Units? = nil,
             preserveAspectRatio: W3C.SVG.`2`.Types.Fit? = nil

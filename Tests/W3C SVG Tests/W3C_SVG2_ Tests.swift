@@ -192,7 +192,7 @@ extension `W3C.SVG.2.Types.View.Box Tests` {
 struct `Circle Tests` {
     @Test
     func `Circle creation`() {
-        let circle = W3C.SVG.`2`.Shapes.Circle(cx: 50, cy: 50, r: 40)
+        let circle = W3C.SVG.`2`.SVGGeometry.Circle(cx: 50, cy: 50, r: 40)
         #expect(circle.cx == 50)
         #expect(circle.cy == 50)
         #expect(circle.r == 40)
@@ -200,7 +200,7 @@ struct `Circle Tests` {
 
     @Test
     func `Circle tag name`() {
-        #expect(W3C.SVG.`2`.Shapes.Circle.tagName == "circle")
+        #expect(W3C.SVG.`2`.SVGGeometry.Circle.tagName == "circle")
     }
 }
 
@@ -208,7 +208,7 @@ struct `Circle Tests` {
 struct `Rectangle Tests` {
     @Test
     func `Rectangle creation`() {
-        let rect = W3C.SVG.`2`.Shapes.Rectangle(x: 10, y: 10, width: 100, height: 80)
+        let rect = W3C.SVG.`2`.SVGGeometry.Rectangle(x: 10, y: 10, width: 100, height: 80)
         #expect(rect.x == 10)
         #expect(rect.y == 10)
         #expect(rect.width == 100)
@@ -221,7 +221,7 @@ struct `Rectangle Tests` {
 struct `Ellipse Tests` {
     @Test
     func `Ellipse creation`() {
-        let ellipse = W3C.SVG.`2`.Shapes.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+        let ellipse = W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
         #expect(ellipse.cx == 100)
         #expect(ellipse.cy == 50)
         #expect(ellipse.rx == 80)
@@ -269,13 +269,13 @@ extension `W3C.SVG.2.Shapes.Polyline Tests` {
 struct `Polygon Tests` {
     @Test
     func `Polygon creation`() {
-        let polygon = W3C.SVG.`2`.Shapes.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
+        let polygon = W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
         #expect(polygon.vertices.count == 3)
     }
 
     @Test
     func `Polygon triangle`() {
-        let triangle = W3C.SVG.`2`.Shapes.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
+        let triangle = W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
         #expect(triangle.vertices.count == 3)
         #expect(triangle.vertices[0].x == 50)
         #expect(triangle.vertices[0].y == 0)

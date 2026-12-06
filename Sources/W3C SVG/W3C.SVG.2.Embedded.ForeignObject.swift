@@ -4,19 +4,19 @@ extension W3C.SVG.`2`.Embedded {
 
     public struct ForeignObject: W3C.SVG.Element, Sendable, Equatable {
 
-        public let x: W3C.SVG.`2`.X?
+        public let x: W3C.SVG.`2`.SVGGeometry.X?
 
-        public let y: W3C.SVG.`2`.Y?
+        public let y: W3C.SVG.`2`.SVGGeometry.Y?
 
-        public let width: W3C.SVG.`2`.Width?
+        public let width: W3C.SVG.`2`.SVGGeometry.Width?
 
-        public let height: W3C.SVG.`2`.Height?
+        public let height: W3C.SVG.`2`.SVGGeometry.Height?
 
         public init(
-            x: W3C.SVG.`2`.X? = nil,
-            y: W3C.SVG.`2`.Y? = nil,
-            width: W3C.SVG.`2`.Width? = nil,
-            height: W3C.SVG.`2`.Height? = nil
+            x: W3C.SVG.`2`.SVGGeometry.X? = nil,
+            y: W3C.SVG.`2`.SVGGeometry.Y? = nil,
+            width: W3C.SVG.`2`.SVGGeometry.Width? = nil,
+            height: W3C.SVG.`2`.SVGGeometry.Height? = nil
         ) {
             self.x = x
             self.y = y

@@ -7,13 +7,13 @@ extension W3C.SVG.`2`.Paint {
 
         public let id: String?
 
-        public let x: W3C.SVG.`2`.X?
+        public let x: W3C.SVG.`2`.SVGGeometry.X?
 
-        public let y: W3C.SVG.`2`.Y?
+        public let y: W3C.SVG.`2`.SVGGeometry.Y?
 
-        public let width: W3C.SVG.`2`.Width?
+        public let width: W3C.SVG.`2`.SVGGeometry.Width?
 
-        public let height: W3C.SVG.`2`.Height?
+        public let height: W3C.SVG.`2`.SVGGeometry.Height?
 
         public let viewBox: W3C.SVG.`2`.Types.View.Box?
 
@@ -29,10 +29,10 @@ extension W3C.SVG.`2`.Paint {
 
         public init(
             id: String? = nil,
-            x: W3C.SVG.`2`.X? = nil,
-            y: W3C.SVG.`2`.Y? = nil,
-            width: W3C.SVG.`2`.Width? = nil,
-            height: W3C.SVG.`2`.Height? = nil,
+            x: W3C.SVG.`2`.SVGGeometry.X? = nil,
+            y: W3C.SVG.`2`.SVGGeometry.Y? = nil,
+            width: W3C.SVG.`2`.SVGGeometry.Width? = nil,
+            height: W3C.SVG.`2`.SVGGeometry.Height? = nil,
             viewBox: W3C.SVG.`2`.Types.View.Box? = nil,
             href: IETF.RFC.`3987`.IRI.Reference? = nil,
             patternUnits: Units? = nil,

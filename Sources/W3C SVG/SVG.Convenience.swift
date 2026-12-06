@@ -1,6 +1,6 @@
 public import W3C
 
-extension W3C.SVG.`2`.Circle {
+extension W3C.SVG.`2`.SVGGeometry.Circle {
 
     public func filled(_ color: W3C.SVG.`2`.Types.Color) -> W3C.SVG.`2`.Styled.Circle {
         W3C.SVG.`2`.Styled.Circle(geometry: self, fill: color)
@@ -12,13 +12,13 @@ extension W3C.SVG.`2`.Circle {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Circle {
         W3C.SVG.`2`.Styled.Circle(geometry: self, stroke: .init(color: color, width: width))
     }
 }
 
-extension W3C.SVG.`2`.Rectangle {
+extension W3C.SVG.`2`.SVGGeometry.Rectangle {
 
     public func filled(_ color: W3C.SVG.`2`.Types.Color) -> W3C.SVG.`2`.Styled.Rectangle {
         W3C.SVG.`2`.Styled.Rectangle(geometry: self, fill: color)
@@ -30,13 +30,13 @@ extension W3C.SVG.`2`.Rectangle {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Rectangle {
         W3C.SVG.`2`.Styled.Rectangle(geometry: self, stroke: .init(color: color, width: width))
     }
 }
 
-extension W3C.SVG.`2`.Ellipse {
+extension W3C.SVG.`2`.SVGGeometry.Ellipse {
 
     public func filled(_ color: W3C.SVG.`2`.Types.Color) -> W3C.SVG.`2`.Styled.Ellipse {
         W3C.SVG.`2`.Styled.Ellipse(geometry: self, fill: color)
@@ -48,7 +48,7 @@ extension W3C.SVG.`2`.Ellipse {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Ellipse {
         W3C.SVG.`2`.Styled.Ellipse(geometry: self, stroke: .init(color: color, width: width))
     }
@@ -62,13 +62,13 @@ extension W3C.SVG.`2`.SVGGeometry.Line.Segment {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Line {
         W3C.SVG.`2`.Styled.Line(geometry: self, stroke: .init(color: color, width: width))
     }
 }
 
-extension W3C.SVG.`2`.Polygon {
+extension W3C.SVG.`2`.SVGGeometry.Polygon {
 
     public func filled(_ color: W3C.SVG.`2`.Types.Color) -> W3C.SVG.`2`.Styled.Polygon {
         W3C.SVG.`2`.Styled.Polygon(geometry: self, fill: color)
@@ -80,13 +80,13 @@ extension W3C.SVG.`2`.Polygon {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Polygon {
         W3C.SVG.`2`.Styled.Polygon(geometry: self, stroke: .init(color: color, width: width))
     }
 }
 
-extension W3C.SVG.`2`.Path {
+extension W3C.SVG.`2`.SVGGeometry.Path {
 
     public func filled(_ color: W3C.SVG.`2`.Types.Color) -> W3C.SVG.`2`.Styled.Path {
         W3C.SVG.`2`.Styled.Path(geometry: self, fill: color)
@@ -98,7 +98,7 @@ extension W3C.SVG.`2`.Path {
 
     public func stroked(
         _ color: W3C.SVG.`2`.Types.Color,
-        width: W3C.SVG.`2`.Width? = nil
+        width: W3C.SVG.`2`.SVGGeometry.Width? = nil
     ) -> W3C.SVG.`2`.Styled.Path {
         W3C.SVG.`2`.Styled.Path(geometry: self, stroke: .init(color: color, width: width))
     }
@@ -118,7 +118,7 @@ extension W3C.SVG.`2`.Styled.Circle {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy
@@ -139,13 +139,13 @@ extension W3C.SVG.`2`.Styled.Rectangle {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy
     }
 
-    public func rounded(rx: W3C.SVG.`2`.Width? = nil, ry: W3C.SVG.`2`.Height? = nil) -> Self {
+    public func rounded(rx: W3C.SVG.`2`.SVGGeometry.Width? = nil, ry: W3C.SVG.`2`.SVGGeometry.Height? = nil) -> Self {
         var copy = self
         copy.rx = rx
         copy.ry = ry
@@ -167,7 +167,7 @@ extension W3C.SVG.`2`.Styled.Ellipse {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy
@@ -182,7 +182,7 @@ extension W3C.SVG.`2`.Styled.Line {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy
@@ -203,7 +203,7 @@ extension W3C.SVG.`2`.Styled.Polygon {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy
@@ -224,7 +224,7 @@ extension W3C.SVG.`2`.Styled.Path {
         return copy
     }
 
-    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.Width? = nil) -> Self {
+    public func stroked(_ color: W3C.SVG.`2`.Types.Color, width: W3C.SVG.`2`.SVGGeometry.Width? = nil) -> Self {
         var copy = self
         copy.stroke = .init(color: color, width: width)
         return copy

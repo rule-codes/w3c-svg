@@ -6,7 +6,7 @@ extension W3C.SVG.`2`.Paths {
 
     public struct Path: W3C.SVG.Element, Sendable, Equatable {
 
-        public var geometry: W3C.SVG.`2`.Path {
+        public var geometry: W3C.SVG.`2`.SVGGeometry.Path {
             didSet {
                 _originalPathData = nil
             }
@@ -32,7 +32,7 @@ extension W3C.SVG.`2`.Paths {
         }
 
         public init(
-            geometry: W3C.SVG.`2`.Path,
+            geometry: W3C.SVG.`2`.SVGGeometry.Path,
             fillRule: W3C.SVG.`2`.Painting.FillRule? = nil
         ) {
             self.geometry = geometry

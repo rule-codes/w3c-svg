@@ -6,27 +6,27 @@ extension W3C.SVG.`2`.Paths.Path {
 
     public enum Command: Sendable, Equatable {
 
-        case moveTo(W3C.SVG.`2`.Point)
+        case moveTo(W3C.SVG.`2`.SVGGeometry.Point<2>)
 
-        case lineTo(W3C.SVG.`2`.Point)
+        case lineTo(W3C.SVG.`2`.SVGGeometry.Point<2>)
 
         case horizontalLineTo(x: W3C.SVG.`2`.SVGGeometry.X)
 
         case verticalLineTo(y: W3C.SVG.`2`.SVGGeometry.Y)
 
-        case cubicBezier(W3C.SVG.`2`.Bezier)
+        case cubicBezier(W3C.SVG.`2`.SVGGeometry.Bezier)
 
         case smoothCubicBezier(
-            control2: W3C.SVG.`2`.Point,
-            end: W3C.SVG.`2`.Point
+            control2: W3C.SVG.`2`.SVGGeometry.Point<2>,
+            end: W3C.SVG.`2`.SVGGeometry.Point<2>
         )
 
         case quadraticBezier(
-            control: W3C.SVG.`2`.Point,
-            end: W3C.SVG.`2`.Point
+            control: W3C.SVG.`2`.SVGGeometry.Point<2>,
+            end: W3C.SVG.`2`.SVGGeometry.Point<2>
         )
 
-        case smoothQuadraticBezier(end: W3C.SVG.`2`.Point)
+        case smoothQuadraticBezier(end: W3C.SVG.`2`.SVGGeometry.Point<2>)
 
         case arc(Arc)
 

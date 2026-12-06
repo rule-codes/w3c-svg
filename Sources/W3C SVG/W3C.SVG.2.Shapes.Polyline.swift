@@ -13,10 +13,14 @@ extension W3C.SVG.`2`.Shapes {
             self.points = points
         }
 
-        public init(coordinates: [(W3C.SVG.`2`.X, W3C.SVG.`2`.Y)]) {
-            self.points = coordinates.map {
-                "\($0.0.formatted(Formatter.Number())),\($0.1.formatted(Formatter.Number()))"
-            }.joined(separator: " ")
+        public init(coordinates: [(W3C.SVG.`2`.SVGGeometry.X, W3C.SVG.`2`.SVGGeometry.Y)]) {
+            var value = ""
+            for (index, coordinate) in coordinates.enumerated() {
+                if index > 0 { value += " " }
+                value += coordinate.0.formatted(Formatter.Number())
+                value += "," + coordinate.1.formatted(Formatter.Number())
+            }
+            self.points = value
         }
     }
 }

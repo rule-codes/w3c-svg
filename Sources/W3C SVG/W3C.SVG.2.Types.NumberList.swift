@@ -16,7 +16,12 @@ extension W3C.SVG.`2`.Types {
 extension W3C.SVG.`2`.Types.NumberList {
 
     public var description: String {
-        values.map { $0.formatted(Formatter.Number()) }.joined(separator: " ")
+        var value = ""
+        for (index, number) in values.enumerated() {
+            if index > 0 { value += " " }
+            value += number.formatted(Formatter.Number())
+        }
+        return value
     }
 }
 

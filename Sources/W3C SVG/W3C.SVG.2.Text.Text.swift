@@ -4,13 +4,13 @@ extension W3C.SVG.`2`.Text {
 
     public struct Text: W3C.SVG.Element, Sendable, Equatable {
 
-        public let x: W3C.SVG.`2`.X?
+        public let x: W3C.SVG.`2`.SVGGeometry.X?
 
-        public let y: W3C.SVG.`2`.Y?
+        public let y: W3C.SVG.`2`.SVGGeometry.Y?
 
-        public let dx: W3C.SVG.`2`.Dx?
+        public let dx: W3C.SVG.`2`.SVGGeometry.Dx?
 
-        public let dy: W3C.SVG.`2`.Dy?
+        public let dy: W3C.SVG.`2`.SVGGeometry.Dy?
 
         /// The rotation of each glyph in degrees, in turn; the last applies to the glyphs after it.
         public let rotate: W3C.SVG.`2`.Types.NumberList?
@@ -24,10 +24,10 @@ extension W3C.SVG.`2`.Text {
         public let content: String?
 
         public init(
-            x: W3C.SVG.`2`.X? = nil,
-            y: W3C.SVG.`2`.Y? = nil,
-            dx: W3C.SVG.`2`.Dx? = nil,
-            dy: W3C.SVG.`2`.Dy? = nil,
+            x: W3C.SVG.`2`.SVGGeometry.X? = nil,
+            y: W3C.SVG.`2`.SVGGeometry.Y? = nil,
+            dx: W3C.SVG.`2`.SVGGeometry.Dx? = nil,
+            dy: W3C.SVG.`2`.SVGGeometry.Dy? = nil,
             rotate: W3C.SVG.`2`.Types.NumberList? = nil,
             textLength: W3C.SVG.`2`.Types.Length? = nil,
             lengthAdjust: W3C.SVG.`2`.Text.Text.LengthAdjust? = nil,

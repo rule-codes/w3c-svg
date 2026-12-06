@@ -1,25 +1,24 @@
 import Formatter
 public import W3C
 
-extension W3C.SVG.`2`.Shapes {
-
-    public typealias Polygon = W3C.SVG.`2`.Polygon
-}
-
-extension W3C.SVG.`2`.Polygon {
+extension W3C.SVG.`2`.SVGGeometry.Polygon {
 
     public var points: String {
-        vertices.map {
-            "\($0.x.formatted(Formatter.Number())),\($0.y.formatted(Formatter.Number()))"
-        }.joined(separator: " ")
+        var value = ""
+        for (index, vertex) in vertices.enumerated() {
+            if index > 0 { value += " " }
+            value += vertex.x.formatted(Formatter.Number())
+            value += "," + vertex.y.formatted(Formatter.Number())
+        }
+        return value
     }
 
-    public init(coordinates: [(W3C.SVG.`2`.X, W3C.SVG.`2`.Y)]) {
+    public init(coordinates: [(W3C.SVG.`2`.SVGGeometry.X, W3C.SVG.`2`.SVGGeometry.Y)]) {
         self.init(vertices: coordinates.map { .init(x: $0.0, y: $0.1) })
     }
 }
 
-extension W3C.SVG.`2`.Polygon: W3C.SVG.Element {
+extension W3C.SVG.`2`.SVGGeometry.Polygon: W3C.SVG.Element {
 
     public static let tagName = "polygon"
 

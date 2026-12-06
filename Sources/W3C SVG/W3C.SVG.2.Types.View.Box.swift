@@ -5,19 +5,19 @@ extension W3C.SVG.`2`.Types.View {
 
     public struct Box: Sendable, Equatable, CustomStringConvertible {
 
-        public let minX: W3C.SVG.`2`.X
+        public let minX: W3C.SVG.`2`.SVGGeometry.X
 
-        public let minY: W3C.SVG.`2`.Y
+        public let minY: W3C.SVG.`2`.SVGGeometry.Y
 
-        public let width: W3C.SVG.`2`.Width
+        public let width: W3C.SVG.`2`.SVGGeometry.Width
 
-        public let height: W3C.SVG.`2`.Height
+        public let height: W3C.SVG.`2`.SVGGeometry.Height
 
         public init(
-            minX: W3C.SVG.`2`.X = .zero,
-            minY: W3C.SVG.`2`.Y = .zero,
-            width: W3C.SVG.`2`.Width,
-            height: W3C.SVG.`2`.Height
+            minX: W3C.SVG.`2`.SVGGeometry.X = .zero,
+            minY: W3C.SVG.`2`.SVGGeometry.Y = .zero,
+            width: W3C.SVG.`2`.SVGGeometry.Width,
+            height: W3C.SVG.`2`.SVGGeometry.Height
         ) {
             self.minX = minX
             self.minY = minY

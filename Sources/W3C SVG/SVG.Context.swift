@@ -10,9 +10,9 @@ extension Geometry.Ball where N == 2, Scalar == Double, Space == W3C.SVG.Space {
 
 extension W3C.SVG.Context.Circle {
 
-    public var element: W3C.SVG.`2`.Shapes.Circle? {
+    public var element: W3C.SVG.`2`.SVGGeometry.Circle? {
         guard circle.radius.underlying >= 0 else { return nil }
-        return W3C.SVG.`2`.Shapes.Circle(
+        return W3C.SVG.`2`.SVGGeometry.Circle(
             cx: circle.center.x,
             cy: circle.center.y,
             r: circle.radius
@@ -27,11 +27,11 @@ extension Geometry.Orthotope where N == 2, Scalar == Double, Space == W3C.SVG.Sp
 
 extension W3C.SVG.Context.Rectangle {
 
-    public var element: W3C.SVG.`2`.Shapes.Rectangle? {
+    public var element: W3C.SVG.`2`.SVGGeometry.Rectangle? {
         guard rectangle.width.underlying >= 0, rectangle.height.underlying >= 0 else {
             return nil
         }
-        return W3C.SVG.`2`.Shapes.Rectangle(
+        return W3C.SVG.`2`.SVGGeometry.Rectangle(
             x: rectangle.llx,
             y: rectangle.lly,
             width: rectangle.width,
@@ -49,12 +49,12 @@ extension W3C.SVG.Context.Ellipse {
 
     /// The `<ellipse>` element, or `nil` when the ellipse has a negative axis or is rotated:
     /// `<ellipse>` has no rotation, so `rx` and `ry` lie along the x and y axes.
-    public var element: W3C.SVG.`2`.Shapes.Ellipse? {
+    public var element: W3C.SVG.`2`.SVGGeometry.Ellipse? {
         guard ellipse.semiaxes.major.underlying >= 0, ellipse.semiaxes.minor.underlying >= 0 else {
             return nil
         }
         guard ellipse.rotation.underlying == 0 else { return nil }
-        return W3C.SVG.`2`.Shapes.Ellipse(
+        return W3C.SVG.`2`.SVGGeometry.Ellipse(
             cx: ellipse.center.x,
             cy: ellipse.center.y,
             rx: Geometry<Double, W3C.SVG.Space>.Width.quantized(ellipse.semiaxes.major.underlying),
@@ -86,9 +86,9 @@ extension Geometry.Polygon where Scalar == Double, Space == W3C.SVG.Space {
 
 extension W3C.SVG.Context.Polygon {
 
-    public var element: W3C.SVG.`2`.Shapes.Polygon {
+    public var element: W3C.SVG.`2`.SVGGeometry.Polygon {
         let coordinates = polygon.vertices.map { ($0.x, $0.y) }
-        return W3C.SVG.`2`.Shapes.Polygon(coordinates: coordinates)
+        return W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: coordinates)
     }
 }
 

@@ -17,7 +17,12 @@ extension W3C.SVG.`2`.Animation {
 extension W3C.SVG.`2`.Animation.Times {
 
     public var description: String {
-        times.map { $0.formatted(Formatter.Number()) }.joined(separator: ";")
+        var value = ""
+        for (index, time) in times.enumerated() {
+            if index > 0 { value += ";" }
+            value += time.formatted(Formatter.Number())
+        }
+        return value
     }
 }
 

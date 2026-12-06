@@ -16,7 +16,12 @@ extension W3C.SVG.`2`.Text.Font.Family {
 extension W3C.SVG.`2`.Text.Font.Family.List {
 
     public var description: String {
-        families.map(\.description).joined(separator: ", ")
+        var value = ""
+        for (index, family) in families.enumerated() {
+            if index > 0 { value += ", " }
+            value += family.description
+        }
+        return value
     }
 }
 

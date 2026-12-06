@@ -5,9 +5,9 @@ extension W3C.SVG.`2`.Types {
 
     public enum Transform: Sendable, Equatable, CustomStringConvertible {
 
-        case translate(x: W3C.SVG.`2`.Dx, y: W3C.SVG.`2`.Dy)
+        case translate(x: W3C.SVG.`2`.SVGGeometry.Dx, y: W3C.SVG.`2`.SVGGeometry.Dy)
 
-        case rotate(angle: W3C.SVG.`2`.Degrees, cx: W3C.SVG.`2`.X? = nil, cy: W3C.SVG.`2`.Y? = nil)
+        case rotate(angle: W3C.SVG.`2`.Degrees, cx: W3C.SVG.`2`.SVGGeometry.X? = nil, cy: W3C.SVG.`2`.SVGGeometry.Y? = nil)
 
         case scale(x: Double, y: Double? = nil)
 

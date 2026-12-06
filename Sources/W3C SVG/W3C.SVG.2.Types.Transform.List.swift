@@ -17,7 +17,12 @@ extension W3C.SVG.`2`.Types.Transform {
 extension W3C.SVG.`2`.Types.Transform.List {
 
     public var description: String {
-        functions.map(\.description).joined(separator: " ")
+        var value = ""
+        for (index, function) in functions.enumerated() {
+            if index > 0 { value += " " }
+            value += function.description
+        }
+        return value
     }
 }
 

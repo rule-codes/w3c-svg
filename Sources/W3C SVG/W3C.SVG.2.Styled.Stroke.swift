@@ -5,7 +5,7 @@ extension W3C.SVG.`2`.Styled {
 
         public var color: W3C.SVG.`2`.Types.Color
 
-        public var width: W3C.SVG.`2`.Width?
+        public var width: W3C.SVG.`2`.SVGGeometry.Width?
 
         public var lineCap: W3C.SVG.`2`.Painting.Line.Cap?
 
@@ -13,7 +13,7 @@ extension W3C.SVG.`2`.Styled {
 
         public init(
             color: W3C.SVG.`2`.Types.Color,
-            width: W3C.SVG.`2`.Width? = nil,
+            width: W3C.SVG.`2`.SVGGeometry.Width? = nil,
             lineCap: W3C.SVG.`2`.Painting.Line.Cap? = nil,
             lineJoin: W3C.SVG.`2`.Painting.Line.Join? = nil
         ) {

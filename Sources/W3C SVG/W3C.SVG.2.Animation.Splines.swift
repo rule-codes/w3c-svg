@@ -17,12 +17,15 @@ extension W3C.SVG.`2`.Animation {
 extension W3C.SVG.`2`.Animation.Splines {
 
     public var description: String {
-        splines.map { spline in
-            [spline.x1, spline.y1, spline.x2, spline.y2]
-                .map { $0.formatted(Formatter.Number()) }
-                .joined(separator: " ")
+        var value = ""
+        for (index, spline) in splines.enumerated() {
+            if index > 0 { value += ";" }
+            value += spline.x1.formatted(Formatter.Number())
+            value += " " + spline.y1.formatted(Formatter.Number())
+            value += " " + spline.x2.formatted(Formatter.Number())
+            value += " " + spline.y2.formatted(Formatter.Number())
         }
-        .joined(separator: ";")
+        return value
     }
 }
 

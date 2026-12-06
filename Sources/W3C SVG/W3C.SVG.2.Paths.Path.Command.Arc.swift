@@ -15,7 +15,7 @@ extension W3C.SVG.`2`.Paths.Path.Command {
 
         public var sweepFlag: Bool
 
-        public var end: W3C.SVG.`2`.Point
+        public var end: W3C.SVG.`2`.SVGGeometry.Point<2>
 
         public init(
             rx: Double,
@@ -23,7 +23,7 @@ extension W3C.SVG.`2`.Paths.Path.Command {
             xAxisRotation: Angle.Degree.Value<Double>,
             largeArcFlag: Bool,
             sweepFlag: Bool,
-            end: W3C.SVG.`2`.Point
+            end: W3C.SVG.`2`.SVGGeometry.Point<2>
         ) {
             self.rx = rx
             self.ry = ry

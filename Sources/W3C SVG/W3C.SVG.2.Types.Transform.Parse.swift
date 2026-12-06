@@ -24,6 +24,7 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
     @inlinable
     public func parse(_ input: inout Input) throws(Failure) -> Output {
         var functions: [Function] = []
+        functions.reserveCapacity(Self._closeParenCount(in: input))
 
         while true {
             Self._skipWS(&input)
@@ -50,6 +51,7 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
     package static func _parseFunction(_ input: inout Input) throws(Failure) -> Function {
 
         var name: [UInt8] = []
+        name.reserveCapacity(10)
         while input.startIndex < input.endIndex {
             let byte = input[input.startIndex] | 0x20
             guard byte >= 0x61 && byte <= 0x7A else { break }
@@ -57,11 +59,11 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
             input = input[input.index(after: input.startIndex)...]
         }
 
-        let known: [[UInt8]] = [
-            [UInt8]("matrix".utf8), [UInt8]("translate".utf8), [UInt8]("scale".utf8),
-            [UInt8]("rotate".utf8), [UInt8]("skewx".utf8), [UInt8]("skewy".utf8),
-        ]
-        guard known.contains(name) else { throw .expectedFunction }
+        let isKnown =
+            name.elementsEqual("matrix".utf8) || name.elementsEqual("translate".utf8)
+            || name.elementsEqual("scale".utf8) || name.elementsEqual("rotate".utf8)
+            || name.elementsEqual("skewx".utf8) || name.elementsEqual("skewy".utf8)
+        guard isKnown else { throw .expectedFunction }
 
         Self._skipWS(&input)
 
@@ -74,32 +76,26 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
 
         let result: Function
 
-        switch name {
-        case [UInt8]("translate".utf8):
+        if name.elementsEqual("translate".utf8) {
             let args = try Self._parseArgs(&input, min: 1, max: 2)
             result = .translate(tx: args[0], ty: args.count > 1 ? args[1] : 0)
-
-        case [UInt8]("rotate".utf8):
+        } else if name.elementsEqual("rotate".utf8) {
             let args = try Self._parseArgs(&input, min: 1, max: 3)
             result = .rotate(
                 angle: args[0],
                 cx: args.count > 1 ? args[1] : 0,
                 cy: args.count > 2 ? args[2] : 0
             )
-
-        case [UInt8]("scale".utf8):
+        } else if name.elementsEqual("scale".utf8) {
             let args = try Self._parseArgs(&input, min: 1, max: 2)
             result = .scale(sx: args[0], sy: args.count > 1 ? args[1] : args[0])
-
-        case [UInt8]("skewx".utf8):
+        } else if name.elementsEqual("skewx".utf8) {
             let args = try Self._parseArgs(&input, min: 1, max: 1)
             result = .skewX(angle: args[0])
-
-        case [UInt8]("skewy".utf8):
+        } else if name.elementsEqual("skewy".utf8) {
             let args = try Self._parseArgs(&input, min: 1, max: 1)
             result = .skewY(angle: args[0])
-
-        case [UInt8]("matrix".utf8):
+        } else if name.elementsEqual("matrix".utf8) {
             let args = try Self._parseArgs(&input, min: 6, max: 6)
             result = .matrix(
                 a: args[0],
@@ -109,8 +105,7 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
                 e: args[4],
                 f: args[5]
             )
-
-        default:
+        } else {
             throw .expectedFunction
         }
 
@@ -132,6 +127,7 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
         max: Int
     ) throws(Failure) -> [Double] {
         var args: [Double] = []
+        args.reserveCapacity(max)
 
         for i in 0..<max {
             Self._skipWSAndComma(&input)
@@ -156,6 +152,14 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
         }
 
         return args
+    }
+
+    /// How many `)` the input holds: each transform function ends with one.
+    @inlinable
+    package static func _closeParenCount(in input: Input) -> Int {
+        var count = 0
+        for byte in input where byte == 0x29 { count += 1 }
+        return count
     }
 
     @inlinable

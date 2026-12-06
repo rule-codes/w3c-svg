@@ -15,22 +15,22 @@ extension W3C.SVG.`2`.Shapes {
 extension W3C.SVG.`2`.Shapes.Line {
 
     @inlinable
-    public var x1: W3C.SVG.`2`.X { segment.start.x }
+    public var x1: W3C.SVG.`2`.SVGGeometry.X { segment.start.x }
 
     @inlinable
-    public var y1: W3C.SVG.`2`.Y { segment.start.y }
+    public var y1: W3C.SVG.`2`.SVGGeometry.Y { segment.start.y }
 
     @inlinable
-    public var x2: W3C.SVG.`2`.X { segment.end.x }
+    public var x2: W3C.SVG.`2`.SVGGeometry.X { segment.end.x }
 
     @inlinable
-    public var y2: W3C.SVG.`2`.Y { segment.end.y }
+    public var y2: W3C.SVG.`2`.SVGGeometry.Y { segment.end.y }
 
     public init(
-        x1: W3C.SVG.`2`.X = .quantized(0),
-        y1: W3C.SVG.`2`.Y = .quantized(0),
-        x2: W3C.SVG.`2`.X = .quantized(0),
-        y2: W3C.SVG.`2`.Y = .quantized(0)
+        x1: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
+        y1: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
+        x2: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
+        y2: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0)
     ) {
         self.init(.init(start: .init(x: x1, y: y1), end: .init(x: x2, y: y2)))
     }

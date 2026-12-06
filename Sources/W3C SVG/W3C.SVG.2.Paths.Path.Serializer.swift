@@ -10,29 +10,29 @@ extension W3C.SVG.`2`.Paths.Path {
 
 extension W3C.SVG.`2`.Paths.Path.Serializer {
 
-    public static func serialize(_ path: W3C.SVG.`2`.Path) -> String {
-        var parts: [String] = []
+    public static func serialize(_ path: W3C.SVG.`2`.SVGGeometry.Path) -> String {
+        var value = ""
 
         for subpath in path.subpaths {
 
-            let startX = subpath.start.x.formatted(Formatter.Number())
-            let startY = subpath.start.y.formatted(Formatter.Number())
-            parts.append("M\(startX),\(startY)")
+            if !value.isEmpty { value += " " }
+            value += "M" + subpath.start.x.formatted(Formatter.Number())
+            value += "," + subpath.start.y.formatted(Formatter.Number())
 
             for segment in subpath.segments {
-                parts.append(serializeSegment(segment))
+                value += " " + serializeSegment(segment)
             }
 
             if subpath.isClosed {
-                parts.append("Z")
+                value += " Z"
             }
         }
 
-        return parts.joined(separator: " ")
+        return value
     }
 
     private static func serializeSegment(
-        _ segment: W3C.SVG.`2`.Path.Segment
+        _ segment: W3C.SVG.`2`.SVGGeometry.Path.Segment
     ) -> String {
         switch segment {
         case .line(let line):
@@ -45,8 +45,13 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
 
         case .arc(let arc):
 
-            let beziers = [W3C.SVG.`2`.Bezier](arc: arc)
-            return beziers.map { serializeBezier($0) }.joined(separator: " ")
+            let beziers = [W3C.SVG.`2`.SVGGeometry.Bezier](arc: arc)
+            var value = ""
+            for (index, bezier) in beziers.enumerated() {
+                if index > 0 { value += " " }
+                value += serializeBezier(bezier)
+            }
+            return value
 
         case .ellipticalArc(let arc):
 
@@ -55,7 +60,7 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
     }
 
     private static func serializeEllipticalArc(
-        _ arc: W3C.SVG.`2`.Ellipse.Arc
+        _ arc: W3C.SVG.`2`.SVGGeometry.Ellipse.Arc
     ) -> String {
 
         let endPoint = arc.point(at: 1)
@@ -77,7 +82,7 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
         return "A\(rx),\(ry) \(rot) \(large) \(sweep) \(x),\(y)"
     }
 
-    private static func serializeBezier(_ bezier: W3C.SVG.`2`.Bezier) -> String {
+    private static func serializeBezier(_ bezier: W3C.SVG.`2`.SVGGeometry.Bezier) -> String {
         let points = bezier.controlPoints
 
         switch points.count {

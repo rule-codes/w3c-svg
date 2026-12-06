@@ -21,7 +21,12 @@ extension W3C.SVG.`2`.Painting.Line.Dashes {
             return "none"
 
         case .lengths(let lengths):
-            return lengths.map(\.description).joined(separator: " ")
+            var value = ""
+            for (index, length) in lengths.enumerated() {
+                if index > 0 { value += " " }
+                value += length.description
+            }
+            return value
         }
     }
 }
