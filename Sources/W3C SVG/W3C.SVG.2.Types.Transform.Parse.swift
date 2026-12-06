@@ -158,7 +158,11 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
     @inlinable
     package static func _closeParenCount(in input: Input) -> Int {
         var count = 0
-        for byte in input where byte == 0x29 { count += 1 }
+        var index = input.startIndex
+        while index < input.endIndex {
+            if input[index] == 0x29 { count += 1 }
+            index = input.index(after: index)
+        }
         return count
     }
 
