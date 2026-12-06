@@ -56,6 +56,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         var subpaths: [W3C.SVG.`2`.SVGGeometry.Path.Subpath] = []
         subpaths.reserveCapacity(subpathBoundaryCount(in: commands))
         var currentSegments: [W3C.SVG.`2`.SVGGeometry.Path.Segment] = []
+        currentSegments.reserveCapacity(commands.count)
         var currentPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))
         var subpathStart: W3C.SVG.`2`.SVGGeometry.Point<2> = currentPoint
         var lastControlPoint: W3C.SVG.`2`.SVGGeometry.Point<2>?
