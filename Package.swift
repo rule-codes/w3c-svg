@@ -40,6 +40,11 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/collection", branch: "main"),
+        .package(url: "https://github.com/rule-codes/index", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
+        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/angle", branch: "main"),
     ],
     targets: [
         .target(
@@ -62,6 +67,12 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C SVG"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "Collection", package: "collection"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Tagged", package: "tagged"),
+                .product(name: "Angle", package: "angle"),
             ]
         ),
     ],
