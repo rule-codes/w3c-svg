@@ -1,6 +1,6 @@
 # w3c-svg
 
-Use this package when you need the SVG 2 element and attribute values as Swift types, or need to read SVG path data, lengths, colors, transforms and view boxes from text. Start from `W3C_SVG2.Document.SVG` for a document, the shapes such as `W3C_SVG2.Circle` and `W3C_SVG2.Rectangle`, and `W3C_SVG2.Paths.Path` for path data. The package doesn't write SVG documents. To build documents with a result builder, use swift-svg. To render them to bytes or strings, use swift-svg-render.
+Use this package when you need the SVG 2 element and attribute values as Swift types, or need to read SVG path data, lengths, colors, transforms and view boxes from text. Start from `W3C_SVG2.Document.SVG` for a document, the shapes such as `W3C_SVG2.Circle` and `W3C_SVG2.Rectangle`, and `W3C_SVG2.Paths.Path` for path data. The package doesn't write SVG documents. To build documents with a result builder, use svg. To render them to bytes or strings, use svg-render.
 
 ## Laws
 
