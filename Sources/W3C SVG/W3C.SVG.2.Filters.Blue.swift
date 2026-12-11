@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    @frozen public enum Blue {}
+    public enum Blue {}
 }
 
 extension W3C.SVG.`2`.Filters.Blue: W3C.SVG.`2`.Filters.TransferChannel {

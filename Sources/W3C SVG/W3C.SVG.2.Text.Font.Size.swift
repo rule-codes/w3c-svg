@@ -2,7 +2,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Text.Font {
 
-    @frozen public enum Size: Sendable, Equatable, CustomStringConvertible {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Size: Sendable, Equatable, CustomStringConvertible {
 
         case length(W3C.SVG.`2`.Types.Length)
 

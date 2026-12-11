@@ -1,7 +1,8 @@
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    @frozen public struct Timing: Sendable, Equatable {
+    // UNFROZEN: a record of attributes; more attributes will join
+    public struct Timing: Sendable, Equatable {
 
         public let begin: String?
 

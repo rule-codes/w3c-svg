@@ -2,7 +2,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Text {
 
-    @frozen public enum Baseline: String, Sendable, Equatable {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Baseline: String, Sendable, Equatable {
 
         case auto
 

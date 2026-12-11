@@ -5,7 +5,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths.Path {
 
-    @frozen public struct Serializer {}
+    // UNFROZEN: parser state; it changes with the implementation
+    public struct Serializer {}
 }
 
 extension W3C.SVG.`2`.Paths.Path.Serializer {

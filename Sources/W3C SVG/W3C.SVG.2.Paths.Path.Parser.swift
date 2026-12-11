@@ -3,7 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths.Path {
 
-    @frozen public struct Parser {
+    // UNFROZEN: parser state; it changes with the implementation
+    public struct Parser {
         private var input: String
         private var index: String.Index
         private var currentPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))

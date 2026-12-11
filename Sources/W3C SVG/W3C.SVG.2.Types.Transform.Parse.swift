@@ -3,7 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Types.Transform {
 
-    @frozen public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
+    // UNFROZEN: parser state; it changes with the implementation
+    public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
     where Input: Sendable, Input.Element == UInt8 {
         @inlinable
         public init() {}

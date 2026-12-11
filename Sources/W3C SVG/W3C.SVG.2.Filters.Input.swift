@@ -1,7 +1,8 @@
 public import W3C
 
 extension W3C.SVG.`2`.Filters {
-    @frozen public enum Input: Sendable, Equatable, CustomStringConvertible {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Input: Sendable, Equatable, CustomStringConvertible {
 
         case sourceGraphic
 

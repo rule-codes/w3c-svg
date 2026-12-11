@@ -3,7 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Paint {
 
-    @frozen public struct Pattern: W3C.SVG.Element, Sendable, Equatable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Pattern: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

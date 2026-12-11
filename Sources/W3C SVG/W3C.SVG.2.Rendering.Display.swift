@@ -1,7 +1,8 @@
 public import W3C
 
 extension W3C.SVG.`2`.Rendering {
-    @frozen public enum Display: String, Sendable, Equatable {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Display: String, Sendable, Equatable {
 
         case inline
 

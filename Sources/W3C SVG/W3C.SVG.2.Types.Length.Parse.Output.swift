@@ -2,7 +2,8 @@ import Parser
 public import W3C
 
 extension W3C.SVG.`2`.Types.Length.Parse {
-    @frozen public enum Output: Sendable, Equatable {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Output: Sendable, Equatable {
         case number(Double)
         case percentage(Double)
         case px(Double)

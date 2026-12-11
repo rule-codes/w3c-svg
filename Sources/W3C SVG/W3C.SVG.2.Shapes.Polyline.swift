@@ -3,7 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Shapes {
 
-    @frozen public struct Polyline: W3C.SVG.Element, Sendable, Equatable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Polyline: W3C.SVG.Element, Sendable, Equatable {
 
         public let points: String?
 

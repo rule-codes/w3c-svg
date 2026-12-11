@@ -3,7 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Animation {
 
-    @frozen public struct Motion: W3C.SVG.Element, Sendable, Equatable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Motion: W3C.SVG.Element, Sendable, Equatable {
 
         // swift-linter:disable:next raw concept
         // REASON: SVG path data, the syntax of the `d` attribute, written verbatim into the `path` attribute: not a File.Path, and Paths.Path re-serialises what it parses.

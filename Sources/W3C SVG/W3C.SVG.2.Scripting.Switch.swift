@@ -2,7 +2,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Scripting {
 
-    @frozen public struct Switch: W3C.SVG.Element, Sendable, Equatable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Switch: W3C.SVG.Element, Sendable, Equatable {
 
         public init() {}
     }

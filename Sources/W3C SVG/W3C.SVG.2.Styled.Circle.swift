@@ -1,7 +1,8 @@
 public import W3C
 
 extension W3C.SVG.`2`.Styled {
-    @frozen public struct Circle: Sendable, Hashable {
+    // UNFROZEN: a record of attributes; more attributes will join
+    public struct Circle: Sendable, Hashable {
 
         public var geometry: W3C.SVG.`2`.SVGGeometry.Circle
 
