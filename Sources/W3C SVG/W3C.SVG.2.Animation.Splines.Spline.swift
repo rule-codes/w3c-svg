@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Animation.Splines {
 
-    /// The two control points of one easing curve from (0, 0) to (1, 1).
-    public struct Spline: Sendable, Equatable {
+    @frozen public struct Spline: Sendable, Equatable {
 
         public let x1: Double
 

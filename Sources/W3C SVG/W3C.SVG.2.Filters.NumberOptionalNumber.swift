@@ -2,9 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Filters {
-    /// One number for both directions, or one for x and one for y (the `<number-optional-number>` of
-    /// `stdDeviation`, `baseFrequency`, `radius` and `order`).
-    public struct NumberOptionalNumber: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct NumberOptionalNumber: Sendable, Equatable, CustomStringConvertible {
 
         public let x: Double
 

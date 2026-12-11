@@ -191,8 +191,8 @@ extension `W3C.SVG.2.Types.View.Box Tests` {
 @Suite
 struct `Circle Tests` {
     @Test
-    func `Circle creation`() {
-        let circle = W3C.SVG.`2`.SVGGeometry.Circle(cx: 50, cy: 50, r: 40)
+    func `Circle creation`() throws {
+        let circle = try W3C.SVG.`2`.SVGGeometry.Circle(cx: 50, cy: 50, r: 40)
         #expect(circle.cx == 50)
         #expect(circle.cy == 50)
         #expect(circle.r == 40)
@@ -220,8 +220,8 @@ struct `Rectangle Tests` {
 @Suite
 struct `Ellipse Tests` {
     @Test
-    func `Ellipse creation`() {
-        let ellipse = W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+    func `Ellipse creation`() throws {
+        let ellipse = try W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
         #expect(ellipse.cx == 100)
         #expect(ellipse.cy == 50)
         #expect(ellipse.rx == 80)
@@ -268,14 +268,14 @@ extension `W3C.SVG.2.Shapes.Polyline Tests` {
 @Suite
 struct `Polygon Tests` {
     @Test
-    func `Polygon creation`() {
-        let polygon = W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
+    func `Polygon creation`() throws {
+        let polygon = try W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
         #expect(polygon.vertices.count == 3)
     }
 
     @Test
-    func `Polygon triangle`() {
-        let triangle = W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
+    func `Polygon triangle`() throws {
+        let triangle = try W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(50, 0), (100, 100), (0, 100)])
         #expect(triangle.vertices.count == 3)
         #expect(triangle.vertices[0].x == 50)
         #expect(triangle.vertices[0].y == 0)

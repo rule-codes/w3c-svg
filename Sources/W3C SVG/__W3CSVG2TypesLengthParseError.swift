@@ -1,5 +1,5 @@
 import Parser
 
-public enum __W3CSVG2TypesLengthParseError: Swift::Error, Sendable, Equatable {
+@frozen public enum __W3CSVG2TypesLengthParseError: Swift::Error, Sendable, Equatable {
     case numberError(__W3CSVG2ParseNumberError)
 }

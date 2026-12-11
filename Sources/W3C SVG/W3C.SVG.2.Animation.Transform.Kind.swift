@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Animation.Transform {
-    /// The transform function animated (the `type` attribute of `animateTransform`).
-    public enum Kind: String, Sendable, Equatable {
+    @frozen public enum Kind: String, Sendable, Equatable {
 
         case translate
 

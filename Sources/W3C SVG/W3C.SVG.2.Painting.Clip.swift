@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Painting {
 
-    public struct Clip: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Clip: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

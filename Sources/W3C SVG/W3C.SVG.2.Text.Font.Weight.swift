@@ -3,17 +3,14 @@ public import W3C
 
 extension W3C.SVG.`2`.Text.Font {
 
-    /// The value of `font-weight`: a keyword, or a number from 1 through 1000.
-    public enum Weight: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Weight: Sendable, Equatable, CustomStringConvertible {
 
         case normal
 
         case bold
 
-        /// One step bolder than the parent's weight.
         case bolder
 
-        /// One step lighter than the parent's weight.
         case lighter
 
         case number(Double)

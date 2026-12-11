@@ -4,7 +4,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths {
 
-    public struct Path: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Path: W3C.SVG.Element, Sendable, Equatable {
 
         public var geometry: W3C.SVG.`2`.SVGGeometry.Path {
             didSet {
@@ -16,10 +16,6 @@ extension W3C.SVG.`2`.Paths {
 
         private var _originalPathData: String?
 
-        /// Creates a path from path data, keeping `d` as written.
-        ///
-        /// As SVG 2 renders path data up to its first error, ``geometry`` holds the commands
-        /// before the first error; use ``Parser/parse(_:)`` to detect one.
         public init(d: String? = nil, fillRule: W3C.SVG.`2`.Painting.FillRule? = nil) {
             if let d {
                 self.geometry = Parser.parsePrefix(d)

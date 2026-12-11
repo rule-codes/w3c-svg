@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Types {
-    /// How a view box is fitted into its viewport (SVG 2, section 8.7, the `preserveAspectRatio` attribute).
-    public struct Fit: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Fit: Sendable, Equatable, CustomStringConvertible {
 
         public let align: Align
 
@@ -17,15 +16,10 @@ extension W3C.SVG.`2`.Types {
 
 extension W3C.SVG.`2`.Types.Fit {
 
-    /// Stretch the view box to fill the viewport, the value `none`.
-    ///
-    /// Not named `none`, so that on an optional field it is not read as `Optional.none`.
     public static let stretch = Self(.none)
 
-    /// Centre the whole view box, the default.
     public static let xMidYMidMeet = Self(.xMidYMid, .meet)
 
-    /// Centre the view box and fill the viewport, cutting off what falls outside.
     public static let xMidYMidSlice = Self(.xMidYMid, .slice)
 
     public var description: String {

@@ -2,11 +2,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Painting.Line {
 
-    /// The value of `stroke-dasharray` (SVG 2, section 13.5.6): no dashes, or the
-    /// lengths of dashes and gaps in turn.
-    public enum Dashes: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Dashes: Sendable, Equatable, CustomStringConvertible {
 
-        /// A solid stroke.
         case none
 
         case lengths([W3C.SVG.`2`.Types.Length])

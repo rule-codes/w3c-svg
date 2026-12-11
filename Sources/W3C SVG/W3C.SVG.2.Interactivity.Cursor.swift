@@ -1,10 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Interactivity {
-    /// The pointer shown over an element (SVG 2, section 15.8, the `cursor` property, with the keywords of CSS Basic User Interface 4).
-    ///
-    /// A cursor image by `url(...)` can be written with `.attribute("cursor", ...)`.
-    public enum Cursor: String, Sendable, Equatable {
+    @frozen public enum Cursor: String, Sendable, Equatable {
 
         case auto
 

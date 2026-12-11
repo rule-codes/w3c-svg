@@ -2,12 +2,10 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// Blurs the image (the `feGaussianBlur` primitive).
-    public struct GaussianBlur: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct GaussianBlur: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 
-        /// How far the blur reaches, for x and y together or each on its own.
         public let stdDeviation: NumberOptionalNumber?
 
         public let edgeMode: EdgeMode?

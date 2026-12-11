@@ -2,14 +2,12 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters.Color {
 
-    /// Changes colours by a matrix (the `feColorMatrix` primitive).
-    public struct Matrix: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Matrix: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: W3C.SVG.`2`.Filters.Input?
 
         public let type: Kind?
 
-        /// Twenty numbers for `matrix`, one for `saturate` and `hueRotate`, none for `luminanceToAlpha`.
         public let values: W3C.SVG.`2`.Types.NumberList?
 
         public let result: String?

@@ -13,8 +13,10 @@ extension W3C.SVG.`2`.SVGGeometry.Polygon {
         return value
     }
 
-    public init(coordinates: [(W3C.SVG.`2`.SVGGeometry.X, W3C.SVG.`2`.SVGGeometry.Y)]) {
-        self.init(vertices: coordinates.map { .init(x: $0.0, y: $0.1) })
+    public init(
+        coordinates: [(W3C.SVG.`2`.SVGGeometry.X, W3C.SVG.`2`.SVGGeometry.Y)]
+    ) throws(W3C.SVG.`2`.SVGGeometry.Polygon.Error) {
+        try self.init(vertices: coordinates.map { .init(x: $0.0, y: $0.1) })
     }
 }
 

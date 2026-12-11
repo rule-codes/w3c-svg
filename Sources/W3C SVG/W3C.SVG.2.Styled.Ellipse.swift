@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Styled {
-    public struct Ellipse: Sendable, Hashable {
+    @frozen public struct Ellipse: Sendable, Hashable {
 
         public var geometry: W3C.SVG.`2`.SVGGeometry.Ellipse
 

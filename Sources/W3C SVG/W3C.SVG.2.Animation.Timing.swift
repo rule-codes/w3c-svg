@@ -1,17 +1,12 @@
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    /// When an animation plays and what is left when it ends (the timing attributes shared by every
-    /// animation element).
-    public struct Timing: Sendable, Equatable {
+    @frozen public struct Timing: Sendable, Equatable {
 
-        /// When the animation starts: a clock value such as `2s`, an event such as `click`,
-        /// or a list of these separated by semicolons.
         public let begin: String?
 
         public let dur: Duration?
 
-        /// When the animation ends, written like `begin`.
         public let end: String?
 
         public let min: Duration?

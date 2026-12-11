@@ -2,9 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    /// When each of `values` is reached, as fractions of the duration from 0 to 1
-    /// (the `keyTimes` and `keyPoints` attributes, separated by semicolons).
-    public struct Times: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Times: Sendable, Equatable, CustomStringConvertible {
 
         public let times: [Double]
 

@@ -1,6 +1,6 @@
 import Parser
 
-public enum __W3CSVG2TypesTransformParseError: Swift::Error, Sendable, Equatable {
+@frozen public enum __W3CSVG2TypesTransformParseError: Swift::Error, Sendable, Equatable {
     case expectedFunction
     case expectedOpenParen
     case expectedCloseParen

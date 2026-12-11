@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// Moves the pixels of `in` by the colours of `in2` (the `feDisplacementMap` primitive).
-    public struct DisplacementMap: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct DisplacementMap: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

@@ -2,14 +2,12 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    /// A clock value or keyword (the `dur` and `repeatDur` attributes).
-    public enum Duration: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Duration: Sendable, Equatable, CustomStringConvertible {
 
         case seconds(Double)
 
         case milliseconds(Double)
 
-        /// The duration of the media played, or indefinite for an animation element.
         case media
 
         case indefinite

@@ -2,13 +2,10 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// The function that remaps one colour channel inside `feComponentTransfer`
-    /// (the `feFuncR`, `feFuncG`, `feFuncB` and `feFuncA` elements).
-    public struct Function<Channel: TransferChannel>: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Function<Channel: TransferChannel>: W3C.SVG.Element, Sendable, Equatable {
 
         public let type: Kind?
 
-        /// The values of `table` and `discrete`.
         public let tableValues: W3C.SVG.`2`.Types.NumberList?
 
         public let slope: Double?

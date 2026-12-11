@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Types.Color {
 
-    public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
+    @frozen public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
     where Input: Sendable, Input.Element == UInt8 {
         @inlinable
         public init() {}
@@ -171,7 +171,6 @@ extension W3C.SVG.`2`.Types.Color.Parse: Parsing {
         return .rgb(r: r, g: g, b: b)
     }
 
-    /// Parses an `rgb()` component, clamped to 0...255 as CSS Color 4 clamps out-of-range values.
     @inlinable
     package static func _parseInt(_ input: inout Input) throws(Failure) -> Int {
         var value = 0

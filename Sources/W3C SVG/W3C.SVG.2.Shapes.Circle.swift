@@ -9,15 +9,15 @@ extension W3C.SVG.`2`.SVGGeometry.Circle {
     public var cy: W3C.SVG.`2`.SVGGeometry.Y { center.y }
 
     @inlinable
-    public var r: W3C.SVG.`2`.SVGGeometry.Radius { radius }
+    public var r: W3C.SVG.`2`.SVGGeometry.Radius { .quantized(radius.value) }
 
     @inlinable
     public init(
         cx: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
         cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
         r: W3C.SVG.`2`.SVGGeometry.Radius = .quantized(0)
-    ) {
-        self.init(center: .init(x: cx, y: cy), radius: r)
+    ) throws(Magnitude<Double>.Error) {
+        try self.init(center: .init(x: cx, y: cy), radius: r)
     }
 }
 

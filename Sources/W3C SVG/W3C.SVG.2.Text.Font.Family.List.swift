@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Text.Font.Family {
 
-    /// The value of `font-family`: families in order of preference.
-    public struct List: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct List: Sendable, Hashable, CustomStringConvertible {
 
         public let families: [W3C.SVG.`2`.Text.Font.Family]
 

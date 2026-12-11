@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Types {
 
-    public enum Transform: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Transform: Sendable, Equatable, CustomStringConvertible {
 
         case translate(x: W3C.SVG.`2`.SVGGeometry.Dx, y: W3C.SVG.`2`.SVGGeometry.Dy)
 

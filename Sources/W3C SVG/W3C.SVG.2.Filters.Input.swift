@@ -1,9 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Filters {
-    /// The image a filter primitive reads (the `in` and `in2` attributes): one of the standard inputs,
-    /// or the `result` of an earlier primitive in the same filter.
-    public enum Input: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Input: Sendable, Equatable, CustomStringConvertible {
 
         case sourceGraphic
 
@@ -37,7 +35,6 @@ extension W3C.SVG.`2`.Filters.Input {
 }
 
 extension W3C.SVG.`2`.Filters.Input: ExpressibleByStringLiteral {
-    /// The result of an earlier primitive, by its name.
     public init(stringLiteral value: String) {
         self = .result(value)
     }

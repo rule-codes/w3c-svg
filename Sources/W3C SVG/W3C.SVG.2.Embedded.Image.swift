@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Embedded {
 
-    public struct Image: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Image: W3C.SVG.Element, Sendable, Equatable {
 
         public let x: W3C.SVG.`2`.SVGGeometry.X?
 

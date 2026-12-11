@@ -3,13 +3,10 @@ public import W3C
 
 extension W3C.SVG.`2`.Animation {
 
-    /// Changes one attribute or property of its parent element over time (the `animate` element).
-    public struct Animate: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Animate: W3C.SVG.Element, Sendable, Equatable {
 
-        /// The attribute or property animated.
         public let attributeName: String?
 
-        /// The element animated, when it is not the parent.
         public let href: IETF.RFC.`3987`.IRI.Reference?
 
         public let timing: Timing

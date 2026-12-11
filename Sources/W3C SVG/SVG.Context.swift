@@ -3,7 +3,7 @@ public import Geometry
 public import Segment
 public import W3C
 
-extension Geometry.Ball where N == 2, Scalar == Double, Space == W3C.SVG.Space {
+extension Geometry<Double, W3C.SVG.Space>.Circle {
 
     public var svg: W3C.SVG.Context.Circle { W3C.SVG.Context.Circle(self) }
 }
@@ -11,12 +11,7 @@ extension Geometry.Ball where N == 2, Scalar == Double, Space == W3C.SVG.Space {
 extension W3C.SVG.Context.Circle {
 
     public var element: W3C.SVG.`2`.SVGGeometry.Circle? {
-        guard circle.radius.underlying >= 0 else { return nil }
-        return W3C.SVG.`2`.SVGGeometry.Circle(
-            cx: circle.center.x,
-            cy: circle.center.y,
-            r: circle.radius
-        )
+        circle
     }
 }
 
@@ -40,26 +35,16 @@ extension W3C.SVG.Context.Rectangle {
     }
 }
 
-extension Geometry.Ellipse where Scalar == Double, Space == W3C.SVG.Space {
+extension Geometry<Double, W3C.SVG.Space>.Ellipse {
 
     public var svg: W3C.SVG.Context.Ellipse { W3C.SVG.Context.Ellipse(self) }
 }
 
 extension W3C.SVG.Context.Ellipse {
 
-    /// The `<ellipse>` element, or `nil` when the ellipse has a negative axis or is rotated:
-    /// `<ellipse>` has no rotation, so `rx` and `ry` lie along the x and y axes.
     public var element: W3C.SVG.`2`.SVGGeometry.Ellipse? {
-        guard ellipse.semiaxes.major.underlying >= 0, ellipse.semiaxes.minor.underlying >= 0 else {
-            return nil
-        }
         guard ellipse.rotation.underlying == 0 else { return nil }
-        return W3C.SVG.`2`.SVGGeometry.Ellipse(
-            cx: ellipse.center.x,
-            cy: ellipse.center.y,
-            rx: Geometry<Double, W3C.SVG.Space>.Width.quantized(ellipse.semiaxes.major.underlying),
-            ry: Geometry<Double, W3C.SVG.Space>.Height.quantized(ellipse.semiaxes.minor.underlying)
-        )
+        return ellipse
     }
 }
 
@@ -79,7 +64,7 @@ extension W3C.SVG.Context.Segment {
     }
 }
 
-extension Geometry.Polygon where Scalar == Double, Space == W3C.SVG.Space {
+extension Geometry<Double, W3C.SVG.Space>.Polygon {
 
     public var svg: W3C.SVG.Context.Polygon { W3C.SVG.Context.Polygon(self) }
 }
@@ -87,8 +72,7 @@ extension Geometry.Polygon where Scalar == Double, Space == W3C.SVG.Space {
 extension W3C.SVG.Context.Polygon {
 
     public var element: W3C.SVG.`2`.SVGGeometry.Polygon {
-        let coordinates = polygon.vertices.map { ($0.x, $0.y) }
-        return W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: coordinates)
+        polygon
     }
 }
 

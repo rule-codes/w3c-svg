@@ -3,8 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// An image, from a file or an element of the drawing, as a filter input (the `feImage` primitive).
-    public struct Image: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Image: W3C.SVG.Element, Sendable, Equatable {
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 

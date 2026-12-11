@@ -3,8 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// Combines each pixel with its neighbours by a matrix, for effects such as sharpening and embossing (the `feConvolveMatrix` primitive).
-    public struct ConvolveMatrix: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct ConvolveMatrix: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

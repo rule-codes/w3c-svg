@@ -2,8 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    /// How often the animation plays (the `repeatCount` attribute).
-    public enum RepeatCount: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum RepeatCount: Sendable, Equatable, CustomStringConvertible {
 
         case count(Double)
 

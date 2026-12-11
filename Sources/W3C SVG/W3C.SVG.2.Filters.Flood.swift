@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// Fills the primitive's region with one colour (the `feFlood` primitive).
-    public struct Flood: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Flood: W3C.SVG.Element, Sendable, Equatable {
 
         public let floodColor: W3C.SVG.`2`.Types.Color?
 

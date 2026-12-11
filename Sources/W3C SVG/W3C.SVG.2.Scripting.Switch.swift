@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Scripting {
 
-    public struct Switch: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Switch: W3C.SVG.Element, Sendable, Equatable {
 
         public init() {}
     }

@@ -20,6 +20,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/segment", branch: "main"),
+        .package(url: "https://github.com/rule-codes/direction", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/formatter",
             branch: "main",
@@ -52,6 +53,7 @@ let package = Package(
             dependencies: [
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "Segment", package: "segment"),
+                .product(name: "Direction", package: "direction"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Parser", package: "parser"),

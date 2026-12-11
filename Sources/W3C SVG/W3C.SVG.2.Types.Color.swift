@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Types {
 
-    public enum Color: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum Color: Sendable, Hashable, CustomStringConvertible {
 
         case named(String)
 

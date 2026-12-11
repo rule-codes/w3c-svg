@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Paint.Gradient {
 
-    public struct Radial: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Radial: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

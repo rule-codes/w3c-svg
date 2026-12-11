@@ -3,17 +3,12 @@ public import W3C
 
 extension W3C.SVG.`2`.Animation {
 
-    /// Moves its parent element along a path (the `animateMotion` element).
-    ///
-    /// The path is `path`, or an `mpath` child that refers to a `path` element.
-    public struct Motion: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Motion: W3C.SVG.Element, Sendable, Equatable {
 
         // swift-linter:disable:next raw concept
         // REASON: SVG path data, the syntax of the `d` attribute, written verbatim into the `path` attribute: not a File.Path, and Paths.Path re-serialises what it parses.
-        /// The path moved along, in the syntax of the `d` attribute.
         public let path: String?
 
-        /// How far along the path, from 0 to 1, the element is at each of `keyTimes`.
         public let keyPoints: Times?
 
         public let rotate: Rotate?

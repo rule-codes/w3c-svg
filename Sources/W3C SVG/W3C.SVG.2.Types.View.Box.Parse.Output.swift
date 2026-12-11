@@ -2,7 +2,7 @@ import Parser
 public import W3C
 
 extension W3C.SVG.`2`.Types.View.Box.Parse {
-    public struct Output: Sendable, Equatable {
+    @frozen public struct Output: Sendable, Equatable {
         public let minX: Double
         public let minY: Double
         public let width: Double

@@ -3,13 +3,10 @@ public import W3C
 
 extension W3C.SVG.`2`.Text {
 
-    /// Text laid out along a path (SVG 2, section 11.8, the `textPath` element).
-    public struct Path: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Path: W3C.SVG.Element, Sendable, Equatable {
 
-        /// The path the text follows, usually `#id` of a `path` element.
         public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        /// Where along the path the text starts: a length, or a percentage of the path's length.
         public let startOffset: W3C.SVG.`2`.Types.Length?
 
         public let method: Method?

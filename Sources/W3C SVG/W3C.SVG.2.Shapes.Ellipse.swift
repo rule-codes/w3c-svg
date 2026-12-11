@@ -9,10 +9,10 @@ extension W3C.SVG.`2`.SVGGeometry.Ellipse {
     public var cy: W3C.SVG.`2`.SVGGeometry.Y { center.y }
 
     @inlinable
-    public var rx: W3C.SVG.`2`.SVGGeometry.Width { W3C.SVG.`2`.SVGGeometry.Width.quantized(semiaxes.major.underlying) }
+    public var rx: W3C.SVG.`2`.SVGGeometry.Width { W3C.SVG.`2`.SVGGeometry.Width.quantized(semiaxes.major.value) }
 
     @inlinable
-    public var ry: W3C.SVG.`2`.SVGGeometry.Height { W3C.SVG.`2`.SVGGeometry.Height.quantized(semiaxes.minor.underlying) }
+    public var ry: W3C.SVG.`2`.SVGGeometry.Height { W3C.SVG.`2`.SVGGeometry.Height.quantized(semiaxes.minor.value) }
 
     @inlinable
     public init(
@@ -20,10 +20,10 @@ extension W3C.SVG.`2`.SVGGeometry.Ellipse {
         cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
         rx: W3C.SVG.`2`.SVGGeometry.Width = .quantized(0),
         ry: W3C.SVG.`2`.SVGGeometry.Height = .quantized(0)
-    ) {
+    ) throws(Magnitude<Double>.Error) {
         self.init(
             center: .init(x: cx, y: cy),
-            semiaxes: .init(major: .quantized(rx.underlying), minor: .quantized(ry.underlying))
+            semiaxes: try .init(major: rx.underlying, minor: ry.underlying)
         )
     }
 }

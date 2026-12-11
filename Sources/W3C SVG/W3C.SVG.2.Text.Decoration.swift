@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Text {
-    /// The lines drawn with text (the `text-decoration` property, SVG 2 section 11.12). No lines is `none`.
-    public struct Decoration: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Decoration: Sendable, Equatable, CustomStringConvertible {
 
         public let lines: [Line]
 

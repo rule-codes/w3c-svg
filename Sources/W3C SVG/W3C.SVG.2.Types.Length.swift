@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Types {
 
-    public enum Length: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Length: Sendable, Equatable, CustomStringConvertible {
 
         case number(Double)
 

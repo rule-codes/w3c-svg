@@ -8,8 +8,8 @@ extension `SVG.Context Tests` {
     @Suite
     struct `Shape contexts` {
         @Test
-        func `a circle becomes a circle element`() {
-            let circle = W3C.SVG.`2`.SVGGeometry.Circle(cx: 10, cy: 20, r: 5)
+        func `a circle becomes a circle element`() throws {
+            let circle = try W3C.SVG.`2`.SVGGeometry.Circle(cx: 10, cy: 20, r: 5)
             #expect(circle.svg.element == circle)
         }
 
@@ -24,8 +24,8 @@ extension `SVG.Context Tests` {
         }
 
         @Test
-        func `an unrotated ellipse maps the semi-major axis to rx`() {
-            let ellipse = W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+        func `an unrotated ellipse maps the semi-major axis to rx`() throws {
+            let ellipse = try W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
             let element = ellipse.svg.element
             #expect(element?.cx == 100)
             #expect(element?.cy == 50)
@@ -34,21 +34,22 @@ extension `SVG.Context Tests` {
         }
 
         @Test
-        func `a rotated ellipse has no ellipse element`() {
-            var ellipse = W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
-            ellipse.rotation = Angle.Radian.Value<Double>(_unchecked: 0.5)
+        func `a rotated ellipse has no ellipse element`() throws {
+            let unrotated = try W3C.SVG.`2`.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
+            let ellipse = try #require(unrotated.rotated(by: Angle.Radian.Value<Double>(_unchecked: 0.5)))
             #expect(ellipse.svg.element == nil)
         }
 
         @Test
-        func `a polygon becomes a polygon element`() {
-            let polygon = W3C.SVG.`2`.SVGGeometry.Polygon(vertices: [
+        func `a polygon becomes a polygon element`() throws {
+            let polygon = try W3C.SVG.`2`.SVGGeometry.Polygon(vertices: [
                 W3C.SVG.`2`.SVGGeometry.Point<2>(x: 0, y: 0),
                 W3C.SVG.`2`.SVGGeometry.Point<2>(x: 10, y: 0),
                 W3C.SVG.`2`.SVGGeometry.Point<2>(x: 0, y: 10),
             ])
             let element = polygon.svg.element
-            #expect(element.points == W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(0, 0), (10, 0), (0, 10)]).points)
+            let expected = try W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(0, 0), (10, 0), (0, 10)])
+            #expect(element.points == expected.points)
         }
     }
 }

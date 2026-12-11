@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths.Path {
 
-    public struct Parser {
+    @frozen public struct Parser {
         private var input: String
         private var index: String.Index
         private var currentPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))
@@ -19,20 +19,12 @@ extension W3C.SVG.`2`.Paths.Path {
 
 extension W3C.SVG.`2`.Paths.Path.Parser {
 
-    /// Parses path data into geometry.
-    ///
-    /// Throws ``Error`` with the UTF-8 offset of the first token that does not continue
-    /// well-formed path data, so truncated data is never mistaken for complete data.
     public static func parse(
         _ pathData: String
     ) throws(W3C.SVG.`2`.Paths.Path.Parser.Error) -> W3C.SVG.`2`.SVGGeometry.Path {
         convertToGeometry(try parseToCommands(pathData))
     }
 
-    /// Parses path data into commands.
-    ///
-    /// Throws ``Error`` with the UTF-8 offset of the first token that does not continue
-    /// well-formed path data.
     public static func parseToCommands(
         _ pathData: String
     ) throws(W3C.SVG.`2`.Paths.Path.Parser.Error) -> [W3C.SVG.`2`.Paths.Path.Command] {
@@ -42,8 +34,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         return result.commands
     }
 
-    /// The geometry of the commands before the first error, as SVG 2 renders path data
-    /// up to the first error.
     static func parsePrefix(_ pathData: String) -> W3C.SVG.`2`.SVGGeometry.Path {
         var parser = Self(pathData)
         return convertToGeometry(parser.parseCommands().commands)
@@ -101,9 +91,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
 
             case .cubicBezier(let bezier):
                 currentSegments.append(.bezier(bezier))
-                if let end = bezier.end {
-                    currentPoint = end
-                }
+                currentPoint = bezier.end
 
                 if bezier.controlPoints.count >= 3 {
                     lastControlPoint = bezier.controlPoints[bezier.controlPoints.count - 2]
@@ -174,7 +162,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         return W3C.SVG.`2`.SVGGeometry.Path(subpaths: subpaths)
     }
 
-    /// How many commands start or close a subpath: at most that many subpaths are made.
     private static func subpathBoundaryCount(in commands: [W3C.SVG.`2`.Paths.Path.Command]) -> Int {
         var count = 0
         for command in commands {
@@ -186,7 +173,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         return count
     }
 
-    /// How many command letters the path data holds; implicit repeats add commands beyond these.
     private static func commandLetterCount(in pathData: String) -> Int {
         var count = 0
         for byte in pathData.utf8 {

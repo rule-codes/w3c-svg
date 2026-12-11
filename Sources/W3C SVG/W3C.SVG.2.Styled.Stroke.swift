@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Styled {
-    public struct Stroke: Sendable, Hashable {
+    @frozen public struct Stroke: Sendable, Hashable {
 
         public var color: W3C.SVG.`2`.Types.Color
 

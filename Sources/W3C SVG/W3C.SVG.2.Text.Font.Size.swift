@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Text.Font {
 
-    /// The value of `font-size`: a length or percentage, or a size keyword.
-    public enum Size: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Size: Sendable, Equatable, CustomStringConvertible {
 
         case length(W3C.SVG.`2`.Types.Length)
 
@@ -23,10 +22,8 @@ extension W3C.SVG.`2`.Text.Font {
 
         case xxxLarge
 
-        /// One step larger than the parent's size.
         case larger
 
-        /// One step smaller than the parent's size.
         case smaller
     }
 }

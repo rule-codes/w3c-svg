@@ -5,7 +5,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Paths.Path {
 
-    public struct Serializer {}
+    @frozen public struct Serializer {}
 }
 
 extension W3C.SVG.`2`.Paths.Path.Serializer {
@@ -71,8 +71,8 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
         let largeArcFlag = abs(sweepRaw) > .pi
         let sweepFlag = sweepRaw > 0
 
-        let rx = arc.semiaxes.major.formatted(Formatter.Number())
-        let ry = arc.semiaxes.minor.formatted(Formatter.Number())
+        let rx = arc.semiaxes.major.value.formatted(Formatter.Number())
+        let ry = arc.semiaxes.minor.value.formatted(Formatter.Number())
         let rot = rotationDegrees.formatted(Formatter.Number())
         let large = largeArcFlag ? "1" : "0"
         let sweep = sweepFlag ? "1" : "0"

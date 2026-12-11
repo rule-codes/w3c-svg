@@ -3,12 +3,8 @@ public import W3C
 
 extension W3C.SVG.`2`.Animation {
 
-    /// Changes a transform of its parent element over time (the `animateTransform` element).
-    ///
-    /// `values`, `from`, `to` and `by` hold the arguments of the transform function, such as `0 50 50` for `rotate`.
-    public struct Transform: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Transform: W3C.SVG.Element, Sendable, Equatable {
 
-        /// The transform attribute animated, `transform` when not given.
         public let attributeName: String?
 
         public let type: Kind?

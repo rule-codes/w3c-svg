@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Rendering {
-    /// How an element's colours mix with what is behind it (Compositing and Blending 1, the `mix-blend-mode` property and the `mode` of `feBlend`).
-    public enum BlendMode: String, Sendable, Equatable {
+    @frozen public enum BlendMode: String, Sendable, Equatable {
 
         case normal
 

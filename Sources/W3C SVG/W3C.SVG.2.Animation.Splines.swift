@@ -2,9 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Animation {
-    /// One cubic Bézier easing per interval between key times, for `calcMode="spline"`
-    /// (the `keySplines` attribute).
-    public struct Splines: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Splines: Sendable, Equatable, CustomStringConvertible {
 
         public let splines: [Spline]
 

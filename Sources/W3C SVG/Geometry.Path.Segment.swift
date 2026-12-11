@@ -1,3 +1,4 @@
+import Direction
 public import Geometry
 import Numeric
 public import W3C

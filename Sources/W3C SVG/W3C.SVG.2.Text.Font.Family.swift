@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Text.Font {
 
-    /// One entry of `font-family`: a family named by the author, or a generic family.
-    public enum Family: Sendable, Hashable, CustomStringConvertible {
+    @frozen public enum Family: Sendable, Hashable, CustomStringConvertible {
 
         case named(String)
 
@@ -60,8 +59,6 @@ extension W3C.SVG.`2`.Text.Font.Family: ExpressibleByStringLiteral {
 
 extension W3C.SVG.`2`.Text.Font.Family {
 
-    /// Whether `name` is written bare: it is one CSS identifier and does not read as a keyword.
-    /// Any other name is quoted.
     private static func isBare(_ name: String) -> Bool {
         let keywords: Set<String> = [
             "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",

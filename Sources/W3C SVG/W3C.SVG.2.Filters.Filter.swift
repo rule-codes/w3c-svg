@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// A filter: primitives applied in turn to the element that refers to it by `filter="url(#id)"` (Filter Effects 1, section 6, the `filter` element).
-    public struct Filter: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Filter: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 
@@ -15,10 +14,8 @@ extension W3C.SVG.`2`.Filters {
 
         public let height: W3C.SVG.`2`.Types.Length?
 
-        /// The coordinate system of `x`, `y`, `width` and `height`; `objectBoundingBox` when not given.
         public let filterUnits: Units?
 
-        /// The coordinate system of lengths in the primitives; `userSpaceOnUse` when not given.
         public let primitiveUnits: Units?
 
         public init(

@@ -2,10 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Linking {
 
-    /// A named way to show the drawing (SVG 2, section 16.3, the `view` element).
-    ///
-    /// A link to `#id` shows the drawing through this view's `viewBox`.
-    public struct View: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct View: W3C.SVG.Element, Sendable, Equatable {
 
         public let id: String?
 

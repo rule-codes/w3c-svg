@@ -3,7 +3,7 @@ public import Geometry
 public import W3C
 
 extension W3C.SVG.`2`.Paths.Path.Command {
-    public struct Arc: Sendable, Equatable {
+    @frozen public struct Arc: Sendable, Equatable {
 
         public var rx: Double
 

@@ -2,8 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.`2`.Types {
-    /// A list of numbers separated by spaces, such as `rotate` on text or `values` of `feColorMatrix`.
-    public struct NumberList: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct NumberList: Sendable, Equatable, CustomStringConvertible {
 
         public let values: [Double]
 

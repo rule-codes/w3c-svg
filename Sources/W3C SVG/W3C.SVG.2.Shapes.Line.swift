@@ -1,12 +1,11 @@
 public import W3C
 
 extension W3C.SVG.`2`.Shapes {
-    /// The `line` element: one straight segment from (`x1`, `y1`) to (`x2`, `y2`).
-    public struct Line: Sendable, Hashable {
+    @frozen public struct Line: Sendable, Hashable {
 
-        public let segment: W3C.SVG.`2`.SVGGeometry.Line.Segment
+        public let segment: W3C.SVG.`2`.SVGGeometry.LineSegment
 
-        public init(_ segment: W3C.SVG.`2`.SVGGeometry.Line.Segment) {
+        public init(_ segment: W3C.SVG.`2`.SVGGeometry.LineSegment) {
             self.segment = segment
         }
     }

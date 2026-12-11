@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Parse {
 
-    public struct Number<Input: Collection.Slice.`Protocol`>: Sendable
+    @frozen public struct Number<Input: Collection.Slice.`Protocol`>: Sendable
     where Input: Sendable, Input.Element == UInt8 {
         @inlinable
         public init() {}

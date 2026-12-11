@@ -2,7 +2,7 @@ import Parser
 public import W3C
 
 extension W3C.SVG.`2`.Types.Length.Parse {
-    public enum Output: Sendable, Equatable {
+    @frozen public enum Output: Sendable, Equatable {
         case number(Double)
         case percentage(Double)
         case px(Double)

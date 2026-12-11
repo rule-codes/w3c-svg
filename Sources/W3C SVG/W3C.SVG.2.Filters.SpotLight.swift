@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// A light at one point that shines towards another, for the lighting primitives (the `feSpotLight` element).
-    public struct SpotLight: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct SpotLight: W3C.SVG.Element, Sendable, Equatable {
 
         public let x: Double?
 

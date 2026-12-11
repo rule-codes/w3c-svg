@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Types.Transform {
 
-    public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
+    @frozen public struct Parse<Input: Collection.Slice.`Protocol`>: Sendable
     where Input: Sendable, Input.Element == UInt8 {
         @inlinable
         public init() {}
@@ -154,7 +154,6 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
         return args
     }
 
-    /// How many `)` the input holds: each transform function ends with one.
     @inlinable
     package static func _closeParenCount(in input: Input) -> Int {
         var count = 0

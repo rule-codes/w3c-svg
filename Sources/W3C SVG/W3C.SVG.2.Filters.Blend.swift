@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.SVG.`2`.Filters {
 
-    /// Blends two images (the `feBlend` primitive).
-    public struct Blend: W3C.SVG.Element, Sendable, Equatable {
+    @frozen public struct Blend: W3C.SVG.Element, Sendable, Equatable {
 
         public let `in`: Input?
 

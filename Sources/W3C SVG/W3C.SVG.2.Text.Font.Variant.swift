@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Text.Font {
-    /// Which glyph forms are used for letters (the `font-variant` property, SVG 2 section 11.3, with the capital forms of CSS Fonts 3).
-    public enum Variant: String, Sendable, Equatable {
+    @frozen public enum Variant: String, Sendable, Equatable {
 
         case normal
 

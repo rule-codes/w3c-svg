@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Types.Fit {
-    /// How the view box is aligned in the viewport, or `none` to stretch it.
-    public enum Align: String, Sendable, Equatable {
+    @frozen public enum Align: String, Sendable, Equatable {
 
         case none
 
