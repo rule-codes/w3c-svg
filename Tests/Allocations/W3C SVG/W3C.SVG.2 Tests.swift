@@ -7,8 +7,8 @@
         @Test
         func `W3C.SVG.2.Animation.Splines.description formats the four numbers of a spline`() {
             let splines = W3C.SVG.`2`.Animation.Splines([.init(0.5, 0.25, 0.75, 1.5)])
-            // CEILING: Formatter.Number makes seven allocations to write a number such as 1.5.
-            Self.record("W3C.SVG.`2`.Animation.Splines.description", expected: 28) { Benchmark.consume(splines.description) }
+            // CEILING: Formatter.Number makes seven allocations for each of the four numbers; the text grows once.
+            Self.record("W3C.SVG.`2`.Animation.Splines.description", expected: 29) { Benchmark.consume(splines.description) }
         }
 
         @Test
@@ -69,8 +69,8 @@
 
         @Test
         func `W3C.SVG.2.Paths.Path.Parser.parse(_:) keeps the commands of the path`() {
-            // CEILING: Formatter.Number makes seven allocations to write a number such as 1.5.
-            Self.record("W3C.SVG.`2`.Paths.Path.Parser.parse(_:)", expected: 1) {
+            // CEILING: the parser keeps the list of commands of the path and grows it as it reads them.
+            Self.record("W3C.SVG.`2`.Paths.Path.Parser.parse(_:)", expected: 3) {
                 Benchmark.consume(try? W3C.SVG.`2`.Paths.Path.Parser.parse("M0 0L1 1"))
             }
         }
