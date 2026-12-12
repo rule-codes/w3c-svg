@@ -15,6 +15,16 @@ extension W3C.SVG.`2`.SVGGeometry.Circle {
     public init(
         cx: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
         cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
+        r: Magnitude<Double> = 0
+    ) {
+        self.init(center: .init(x: cx, y: cy), radius: r)
+    }
+
+    @inlinable
+    @_disfavoredOverload
+    public init(
+        cx: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
+        cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
         r: W3C.SVG.`2`.SVGGeometry.Radius = .quantized(0)
     ) throws(Magnitude<Double>.Error) {
         try self.init(center: .init(x: cx, y: cy), radius: r)

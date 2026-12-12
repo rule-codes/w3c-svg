@@ -18,6 +18,17 @@ extension W3C.SVG.`2`.SVGGeometry.Ellipse {
     public init(
         cx: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
         cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
+        rx: Magnitude<Double> = 0,
+        ry: Magnitude<Double> = 0
+    ) {
+        self.init(center: .init(x: cx, y: cy), semiaxes: .init(major: rx, minor: ry))
+    }
+
+    @inlinable
+    @_disfavoredOverload
+    public init(
+        cx: W3C.SVG.`2`.SVGGeometry.X = .quantized(0),
+        cy: W3C.SVG.`2`.SVGGeometry.Y = .quantized(0),
         rx: W3C.SVG.`2`.SVGGeometry.Width = .quantized(0),
         ry: W3C.SVG.`2`.SVGGeometry.Height = .quantized(0)
     ) throws(Magnitude<Double>.Error) {
