@@ -78,26 +78,26 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
         let result: Function
 
         if name.elementsEqual("translate".utf8) {
-            let args = try Self._parseArgs(&input, min: 1, max: 2)
+            let args = try Self._parseArgs(&input, minimum: 1, maximum: 2)
             result = .translate(tx: args[0], ty: args.count > 1 ? args[1] : 0)
         } else if name.elementsEqual("rotate".utf8) {
-            let args = try Self._parseArgs(&input, min: 1, max: 3)
+            let args = try Self._parseArgs(&input, minimum: 1, maximum: 3)
             result = .rotate(
                 angle: args[0],
                 cx: args.count > 1 ? args[1] : 0,
                 cy: args.count > 2 ? args[2] : 0
             )
         } else if name.elementsEqual("scale".utf8) {
-            let args = try Self._parseArgs(&input, min: 1, max: 2)
+            let args = try Self._parseArgs(&input, minimum: 1, maximum: 2)
             result = .scale(sx: args[0], sy: args.count > 1 ? args[1] : args[0])
         } else if name.elementsEqual("skewx".utf8) {
-            let args = try Self._parseArgs(&input, min: 1, max: 1)
+            let args = try Self._parseArgs(&input, minimum: 1, maximum: 1)
             result = .skewX(angle: args[0])
         } else if name.elementsEqual("skewy".utf8) {
-            let args = try Self._parseArgs(&input, min: 1, max: 1)
+            let args = try Self._parseArgs(&input, minimum: 1, maximum: 1)
             result = .skewY(angle: args[0])
         } else if name.elementsEqual("matrix".utf8) {
-            let args = try Self._parseArgs(&input, min: 6, max: 6)
+            let args = try Self._parseArgs(&input, minimum: 6, maximum: 6)
             result = .matrix(
                 a: args[0],
                 b: args[1],
@@ -124,13 +124,13 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
     @inlinable
     package static func _parseArgs(
         _ input: inout Input,
-        min: Int,
-        max: Int
+        minimum: Int,
+        maximum: Int
     ) throws(Failure) -> [Double] {
         var args: [Double] = []
-        args.reserveCapacity(max)
+        args.reserveCapacity(maximum)
 
-        for i in 0..<max {
+        for i in 0..<maximum {
             Self._skipWSAndComma(&input)
 
             guard input.startIndex < input.endIndex else { break }
@@ -139,7 +139,7 @@ extension W3C.SVG.`2`.Types.Transform.Parse: Parsing {
                 (byte >= 0x30 && byte <= 0x39)
                 || byte == 0x2D || byte == 0x2B || byte == 0x2E
             guard isStart else {
-                if i >= min { break }
+                if i >= minimum { break }
                 throw .numberError(.expectedDigit)
             }
 

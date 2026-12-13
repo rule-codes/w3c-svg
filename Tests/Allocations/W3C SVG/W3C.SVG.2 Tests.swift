@@ -71,7 +71,9 @@
         func `W3C.SVG.2.Paths.Path.Parser.parse(_:) keeps the commands of the path`() {
             // CEILING: the parser keeps the list of commands of the path and grows it as it reads them.
             Self.record("W3C.SVG.`2`.Paths.Path.Parser.parse(_:)", expected: 3) {
-                Benchmark.consume(try? W3C.SVG.`2`.Paths.Path.Parser.parse("M0 0L1 1"))
+                do throws(W3C.SVG.`2`.Paths.Path.Parser.Error) {
+                    Benchmark.consume(try W3C.SVG.`2`.Paths.Path.Parser.parse("M0 0L1 1"))
+                } catch {}
             }
         }
     }
