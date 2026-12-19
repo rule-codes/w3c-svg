@@ -43,7 +43,7 @@ extension Geometry<Double, W3C.SVG.Space>.Ellipse {
 extension W3C.SVG.Context.Ellipse {
 
     public var element: W3C.SVG.`2`.SVGGeometry.Ellipse? {
-        guard ellipse.rotation.underlying == 0 else { return nil }
+        guard ellipse.orientation.angle.underlying == 0 else { return nil }
         return ellipse
     }
 }
