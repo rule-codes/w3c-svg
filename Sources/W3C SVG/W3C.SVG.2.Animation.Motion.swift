@@ -1,3 +1,4 @@
+public import Geometry
 public import IETF_RFC_3987
 public import W3C
 
@@ -6,9 +7,7 @@ extension W3C.SVG.`2`.Animation {
     // UNFROZEN: an element's attributes; the standard adds attributes
     public struct Motion: W3C.SVG.Element, Sendable, Equatable {
 
-        // swift-linter:disable:next raw concept
-        // REASON: SVG path data, the syntax of the `d` attribute, written verbatim into the `path` attribute: not a File.Path, and Paths.Path re-serialises what it parses.
-        public let path: String?
+        public let path: W3C.SVG.`2`.SVGGeometry.Path?
 
         public let keyPoints: Times?
 
@@ -21,9 +20,7 @@ extension W3C.SVG.`2`.Animation {
         public let values: Values
 
         public init(
-            // swift-linter:disable:next raw concept
-            // REASON: SVG path data, the syntax of the `d` attribute, written verbatim into the `path` attribute: not a File.Path, and Paths.Path re-serialises what it parses.
-            path: String? = nil,
+            path: W3C.SVG.`2`.SVGGeometry.Path? = nil,
             keyPoints: Times? = nil,
             rotate: Rotate? = nil,
             href: IETF.RFC.`3987`.IRI.Reference? = nil,

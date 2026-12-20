@@ -53,6 +53,14 @@ struct `W3C.SVG.2.Animation Tests` {
     }
 
     @Test
+    func `a motion path is path geometry and writes as path data`() throws {
+        let geometry = try W3C.SVG.`2`.Paths.Path.Parser.parse("M 0 0 L 10 10")
+        let motion = W3C.SVG.`2`.Animation.Motion(path: geometry, dur: .seconds(3))
+        #expect(motion.path == geometry)
+        #expect(motion.path.map(W3C.SVG.`2`.Paths.Path.Serializer.serialize) == "M0,0 L10,10")
+    }
+
+    @Test
     func `the flattened animate initialiser fills the timing and value groups`() {
         let animate = W3C.SVG.`2`.Animation.Animate(attributeName: "r", dur: .seconds(2), repeatCount: .indefinite, values: "4;8;4")
         #expect(animate.timing.dur == .seconds(2))
