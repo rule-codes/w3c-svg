@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.`2`.Accessibility {
-    @frozen public struct Role: RawRepresentable, Sendable, Hashable {
+    @frozen public struct Role: Sendable, Hashable, W3C.SVG.`2`.Keyword {
 
         public let rawValue: String
 
