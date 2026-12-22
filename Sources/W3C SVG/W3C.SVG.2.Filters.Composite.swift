@@ -46,6 +46,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Composite {
 
     public static let tagName = "feComposite"
-
-    public static let isSelfClosing = false
 }

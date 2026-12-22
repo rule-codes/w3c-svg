@@ -12,6 +12,4 @@ extension W3C.SVG.`2`.SVGGeometry.Rectangle {
 extension W3C.SVG.`2`.SVGGeometry.Rectangle: W3C.SVG.Element {
 
     public static let tagName = "rect"
-
-    public static let isSelfClosing = false
 }

@@ -46,6 +46,4 @@ extension W3C.SVG.`2`.Text {
 extension W3C.SVG.`2`.Text.Text {
 
     public static let tagName = "text"
-
-    public static let isSelfClosing = false
 }

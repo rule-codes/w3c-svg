@@ -22,6 +22,4 @@ extension W3C.SVG.`2`.Painting {
 extension W3C.SVG.`2`.Painting.Clip {
 
     public static let tagName = "clipPath"
-
-    public static let isSelfClosing = false
 }

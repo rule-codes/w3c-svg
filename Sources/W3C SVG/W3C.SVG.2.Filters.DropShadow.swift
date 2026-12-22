@@ -42,6 +42,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.DropShadow {
 
     public static let tagName = "feDropShadow"
-
-    public static let isSelfClosing = false
 }

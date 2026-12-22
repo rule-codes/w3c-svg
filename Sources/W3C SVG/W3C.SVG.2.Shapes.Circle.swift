@@ -34,6 +34,4 @@ extension W3C.SVG.`2`.SVGGeometry.Circle {
 extension W3C.SVG.`2`.SVGGeometry.Circle: W3C.SVG.Element {
 
     public static let tagName = "circle"
-
-    public static let isSelfClosing = false
 }

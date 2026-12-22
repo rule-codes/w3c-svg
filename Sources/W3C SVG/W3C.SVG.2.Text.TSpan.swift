@@ -46,6 +46,4 @@ extension W3C.SVG.`2`.Text {
 extension W3C.SVG.`2`.Text.TSpan {
 
     public static let tagName = "tspan"
-
-    public static let isSelfClosing = false
 }

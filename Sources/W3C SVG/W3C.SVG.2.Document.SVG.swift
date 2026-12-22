@@ -38,6 +38,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.SVG {
 
     public static let tagName = "svg"
-
-    public static let isSelfClosing = false
 }

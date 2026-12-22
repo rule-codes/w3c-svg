@@ -26,6 +26,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Flood {
 
     public static let tagName = "feFlood"
-
-    public static let isSelfClosing = false
 }

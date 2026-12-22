@@ -29,6 +29,4 @@ extension W3C.SVG.`2`.Shapes {
 extension W3C.SVG.`2`.Shapes.Polyline {
 
     public static let tagName = "polyline"
-
-    public static let isSelfClosing = false
 }

@@ -65,6 +65,7 @@ extension W3C.SVG.`2`.Parse.Number: Parsing {
         if input.startIndex < input.endIndex {
             let byte = input[input.startIndex]
             if byte == 0x65 || byte == 0x45 {
+                let beforeExponent = input
                 input = input[input.index(after: input.startIndex)...]
 
                 var expNegative = false
@@ -79,11 +80,17 @@ extension W3C.SVG.`2`.Parse.Number: Parsing {
                 }
 
                 var exp = 0
+                var hasExponentDigits = false
                 while input.startIndex < input.endIndex {
                     let d = input[input.startIndex]
                     guard d >= 0x30 && d <= 0x39 else { break }
                     if exp < 400 { exp = exp * 10 + Int(d &- 0x30) }
                     input = input[input.index(after: input.startIndex)...]
+                    hasExponentDigits = true
+                }
+                guard hasExponentDigits else {
+                    input = beforeExponent
+                    return negative ? -value : value
                 }
 
                 if expNegative {

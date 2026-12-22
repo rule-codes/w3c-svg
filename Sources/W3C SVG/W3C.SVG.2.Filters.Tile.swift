@@ -22,6 +22,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Tile {
 
     public static let tagName = "feTile"
-
-    public static let isSelfClosing = false
 }

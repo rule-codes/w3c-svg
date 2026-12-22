@@ -31,6 +31,4 @@ extension W3C.SVG.`2`.Scripting {
 extension W3C.SVG.`2`.Scripting.Script {
 
     public static let tagName = "script"
-
-    public static let isSelfClosing = false
 }

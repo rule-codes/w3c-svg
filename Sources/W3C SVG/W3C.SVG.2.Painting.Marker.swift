@@ -50,6 +50,4 @@ extension W3C.SVG.`2`.Painting {
 extension W3C.SVG.`2`.Painting.Marker {
 
     public static let tagName = "marker"
-
-    public static let isSelfClosing = false
 }

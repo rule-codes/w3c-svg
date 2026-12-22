@@ -39,6 +39,4 @@ extension W3C.SVG.`2`.Embedded {
 extension W3C.SVG.`2`.Embedded.Image {
 
     public static let tagName = "image"
-
-    public static let isSelfClosing = false
 }

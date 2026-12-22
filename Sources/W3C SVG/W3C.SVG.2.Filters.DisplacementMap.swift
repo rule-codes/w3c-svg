@@ -38,6 +38,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.DisplacementMap {
 
     public static let tagName = "feDisplacementMap"
-
-    public static let isSelfClosing = false
 }

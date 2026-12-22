@@ -49,6 +49,4 @@ extension W3C.SVG.`2`.Animation {
 extension W3C.SVG.`2`.Animation.Set {
 
     public static let tagName = "set"
-
-    public static let isSelfClosing = false
 }

@@ -50,6 +50,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Symbol {
 
     public static let tagName = "symbol"
-
-    public static let isSelfClosing = false
 }

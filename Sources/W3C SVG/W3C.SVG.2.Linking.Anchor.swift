@@ -47,6 +47,4 @@ extension W3C.SVG.`2`.Linking {
 extension W3C.SVG.`2`.Linking.Anchor {
 
     public static let tagName = "a"
-
-    public static let isSelfClosing = false
 }

@@ -55,6 +55,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.ConvolveMatrix {
 
     public static let tagName = "feConvolveMatrix"
-
-    public static let isSelfClosing = false
 }

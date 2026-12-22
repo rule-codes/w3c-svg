@@ -56,5 +56,26 @@ extension `W3C.SVG.2.Types.Color.Parse Tests` {
             }
             #expect(low == 0)
         }
+
+        @Test
+        func `currentColor and none are keywords in any case, and any other name is a named colour`() throws {
+            for text in ["currentColor", "CURRENTCOLOR"] {
+                guard case .currentColor = try Self.parse(text) else {
+                    Issue.record("expected currentColor for \(text)")
+                    continue
+                }
+            }
+            guard case .none = try Self.parse("None") else {
+                Issue.record("expected none")
+                return
+            }
+            for text in ["teal", "nonesuch", "no"] {
+                guard case .named(let name) = try Self.parse(text) else {
+                    Issue.record("expected a named colour for \(text)")
+                    continue
+                }
+                #expect(name.end - name.start == text.utf8.count)
+            }
+        }
     }
 }

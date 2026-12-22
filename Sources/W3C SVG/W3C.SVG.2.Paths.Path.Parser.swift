@@ -9,7 +9,6 @@ extension W3C.SVG.`2`.Paths.Path {
         private var index: String.Index
         private var currentPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))
         private var startPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))
-        private var lastControlPoint: W3C.SVG.`2`.SVGGeometry.Point<2>?
 
         private init(_ input: String) {
             self.input = input
@@ -50,7 +49,8 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         currentSegments.reserveCapacity(commands.count)
         var currentPoint: W3C.SVG.`2`.SVGGeometry.Point<2> = .init(x: .quantized(0), y: .quantized(0))
         var subpathStart: W3C.SVG.`2`.SVGGeometry.Point<2> = currentPoint
-        var lastControlPoint: W3C.SVG.`2`.SVGGeometry.Point<2>?
+        var cubicControlPoint: W3C.SVG.`2`.SVGGeometry.Point<2>?
+        var quadraticControlPoint: W3C.SVG.`2`.SVGGeometry.Point<2>?
 
         func finishSubpath(closed: Bool) {
             guard !currentSegments.isEmpty || closed else { return }
@@ -65,43 +65,44 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         }
 
         for command in commands {
+            let previousCubicControlPoint = cubicControlPoint
+            let previousQuadraticControlPoint = quadraticControlPoint
+            cubicControlPoint = nil
+            quadraticControlPoint = nil
+
             switch command {
             case .moveTo(let point):
 
                 finishSubpath(closed: false)
                 currentPoint = point
                 subpathStart = point
-                lastControlPoint = nil
 
             case .lineTo(let point):
                 currentSegments.append(.line(.init(start: currentPoint, end: point)))
                 currentPoint = point
-                lastControlPoint = nil
 
             case .horizontalLineTo(let x):
                 let point = W3C.SVG.`2`.SVGGeometry.Point<2>(x: x, y: currentPoint.y)
                 currentSegments.append(.line(.init(start: currentPoint, end: point)))
                 currentPoint = point
-                lastControlPoint = nil
 
             case .verticalLineTo(let y):
                 let point = W3C.SVG.`2`.SVGGeometry.Point<2>(x: currentPoint.x, y: y)
                 currentSegments.append(.line(.init(start: currentPoint, end: point)))
                 currentPoint = point
-                lastControlPoint = nil
 
             case .cubicBezier(let bezier):
                 currentSegments.append(.bezier(bezier))
                 currentPoint = bezier.end
 
                 if bezier.controlPoints.count >= 3 {
-                    lastControlPoint = bezier.controlPoints[bezier.controlPoints.count - 2]
+                    cubicControlPoint = bezier.controlPoints[bezier.controlPoints.count - 2]
                 }
 
             case .smoothCubicBezier(let control2, let end):
 
                 let control1: W3C.SVG.`2`.SVGGeometry.Point<2>
-                if let last = lastControlPoint {
+                if let last = previousCubicControlPoint {
                     let displacement = W3C.SVG.`2`.SVGGeometry.Point<2>.cartesian.displacement(from: last, to: currentPoint)
                     control1 = currentPoint.translated(by: displacement, using: W3C.SVG.`2`.SVGGeometry.Point<2>.cartesian)
                 } else {
@@ -114,7 +115,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                     to: end
                 )
                 currentSegments.append(.bezier(bezier))
-                lastControlPoint = control2
+                cubicControlPoint = control2
                 currentPoint = end
 
             case .quadraticBezier(let control, let end):
@@ -124,13 +125,13 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                     to: end
                 )
                 currentSegments.append(.bezier(bezier))
-                lastControlPoint = control
+                quadraticControlPoint = control
                 currentPoint = end
 
             case .smoothQuadraticBezier(let end):
 
                 let control: W3C.SVG.`2`.SVGGeometry.Point<2>
-                if let last = lastControlPoint {
+                if let last = previousQuadraticControlPoint {
                     let displacement = W3C.SVG.`2`.SVGGeometry.Point<2>.cartesian.displacement(from: last, to: currentPoint)
                     control = currentPoint.translated(by: displacement, using: W3C.SVG.`2`.SVGGeometry.Point<2>.cartesian)
                 } else {
@@ -142,19 +143,17 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                     to: end
                 )
                 currentSegments.append(.bezier(bezier))
-                lastControlPoint = control
+                quadraticControlPoint = control
                 currentPoint = end
 
             case .arc(let arcCmd):
 
                 currentSegments.append(W3C.SVG.`2`.SVGGeometry.Path.Segment(svgArc: arcCmd, from: currentPoint))
                 currentPoint = arcCmd.end
-                lastControlPoint = nil
 
             case .closePath:
                 finishSubpath(closed: true)
                 currentPoint = subpathStart
-                lastControlPoint = nil
             }
         }
 
@@ -238,7 +237,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
             case "Z", "z":
                 commands.append(.closePath)
                 currentPoint = startPoint
-                lastControlPoint = nil
                 groups = 1
 
             default:
@@ -270,7 +268,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 commands.append(.lineTo(point))
             }
             currentPoint = point
-            lastControlPoint = nil
             groups += 1
         }
         return groups
@@ -289,7 +286,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
             }
             commands.append(.lineTo(point))
             currentPoint = point
-            lastControlPoint = nil
             groups += 1
         }
         return groups
@@ -307,7 +303,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 : W3C.SVG.`2`.SVGGeometry.X.quantized(x)
             commands.append(.horizontalLineTo(x: newX))
             currentPoint = W3C.SVG.`2`.SVGGeometry.Point<2>(x: newX, y: currentPoint.y)
-            lastControlPoint = nil
             groups += 1
         }
         return groups
@@ -325,7 +320,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 : W3C.SVG.`2`.SVGGeometry.Y.quantized(y)
             commands.append(.verticalLineTo(y: newY))
             currentPoint = W3C.SVG.`2`.SVGGeometry.Point<2>(x: currentPoint.x, y: newY)
-            lastControlPoint = nil
             groups += 1
         }
         return groups
@@ -352,7 +346,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 to: end
             )
             commands.append(.cubicBezier(bezier))
-            lastControlPoint = control2
             currentPoint = end
             groups += 1
         }
@@ -373,7 +366,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 break
             }
             commands.append(.smoothCubicBezier(control2: control2, end: end))
-            lastControlPoint = control2
             currentPoint = end
             groups += 1
         }
@@ -394,7 +386,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 break
             }
             commands.append(.quadraticBezier(control: control, end: end))
-            lastControlPoint = control
             currentPoint = end
             groups += 1
         }
@@ -413,14 +404,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
                 break
             }
             commands.append(.smoothQuadraticBezier(end: end))
-
-            if let last = lastControlPoint {
-                let newX = currentPoint.x + (currentPoint.x - last.x)
-                let newY = currentPoint.y + (currentPoint.y - last.y)
-                lastControlPoint = W3C.SVG.`2`.SVGGeometry.Point<2>(x: newX, y: newY)
-            } else {
-                lastControlPoint = currentPoint
-            }
             currentPoint = end
             groups += 1
         }
@@ -454,7 +437,6 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
             )
             commands.append(.arc(arcCmd))
             currentPoint = end
-            lastControlPoint = nil
             groups += 1
         }
         return groups

@@ -35,6 +35,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Use {
 
     public static let tagName = "use"
-
-    public static let isSelfClosing = false
 }

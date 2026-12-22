@@ -18,6 +18,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Metadata {
 
     public static let tagName = "metadata"
-
-    public static let isSelfClosing = false
 }

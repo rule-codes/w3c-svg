@@ -18,6 +18,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.MergeNode {
 
     public static let tagName = "feMergeNode"
-
-    public static let isSelfClosing = false
 }

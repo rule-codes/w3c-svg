@@ -12,6 +12,4 @@ extension W3C.SVG.`2`.Scripting {
 extension W3C.SVG.`2`.Scripting.Switch {
 
     public static let tagName = "switch"
-
-    public static let isSelfClosing = false
 }

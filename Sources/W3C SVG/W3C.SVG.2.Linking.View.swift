@@ -26,6 +26,4 @@ extension W3C.SVG.`2`.Linking {
 extension W3C.SVG.`2`.Linking.View {
 
     public static let tagName = "view"
-
-    public static let isSelfClosing = false
 }

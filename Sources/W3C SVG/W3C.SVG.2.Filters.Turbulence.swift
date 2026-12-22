@@ -39,6 +39,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Turbulence {
 
     public static let tagName = "feTurbulence"
-
-    public static let isSelfClosing = false
 }

@@ -16,6 +16,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Description {
 
     public static let tagName = "desc"
-
-    public static let isSelfClosing = false
 }

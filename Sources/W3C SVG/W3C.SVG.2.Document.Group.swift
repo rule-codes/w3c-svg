@@ -18,6 +18,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Group {
 
     public static let tagName = "g"
-
-    public static let isSelfClosing = false
 }

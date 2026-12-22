@@ -59,6 +59,4 @@ extension W3C.SVG.`2`.Paint.Gradient {
 extension W3C.SVG.`2`.Paint.Gradient.Radial {
 
     public static let tagName = "radialGradient"
-
-    public static let isSelfClosing = false
 }

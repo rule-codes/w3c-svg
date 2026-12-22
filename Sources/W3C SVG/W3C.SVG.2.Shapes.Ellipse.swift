@@ -42,6 +42,4 @@ extension W3C.SVG.`2`.SVGGeometry.Ellipse {
 extension W3C.SVG.`2`.SVGGeometry.Ellipse: W3C.SVG.Element {
 
     public static let tagName = "ellipse"
-
-    public static let isSelfClosing = false
 }

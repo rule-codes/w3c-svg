@@ -16,6 +16,4 @@ extension W3C.SVG.`2`.Document {
 extension W3C.SVG.`2`.Document.Title {
 
     public static let tagName = "title"
-
-    public static let isSelfClosing = false
 }

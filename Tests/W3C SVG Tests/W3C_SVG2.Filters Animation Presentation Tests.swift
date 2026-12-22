@@ -11,6 +11,8 @@ struct `W3C.SVG.2.Filters Tests` {
         #expect(W3C.SVG.`2`.Filters.GaussianBlur.tagName == "feGaussianBlur")
         #expect(W3C.SVG.`2`.Filters.DropShadow.tagName == "feDropShadow")
         #expect(W3C.SVG.`2`.Filters.FuncR.tagName == "feFuncR")
+        #expect(W3C.SVG.`2`.Filters.FuncG.tagName == "feFuncG")
+        #expect(W3C.SVG.`2`.Filters.FuncB.tagName == "feFuncB")
         #expect(W3C.SVG.`2`.Filters.FuncA.tagName == "feFuncA")
         #expect(W3C.SVG.`2`.Filters.MergeNode.tagName == "feMergeNode")
     }

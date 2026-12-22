@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Blend {
 
     public static let tagName = "feBlend"
-
-    public static let isSelfClosing = false
 }

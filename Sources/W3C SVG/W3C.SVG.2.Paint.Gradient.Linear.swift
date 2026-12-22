@@ -51,6 +51,4 @@ extension W3C.SVG.`2`.Paint.Gradient {
 extension W3C.SVG.`2`.Paint.Gradient.Linear {
 
     public static let tagName = "linearGradient"
-
-    public static let isSelfClosing = false
 }

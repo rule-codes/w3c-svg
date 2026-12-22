@@ -46,6 +46,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.SpotLight {
 
     public static let tagName = "feSpotLight"
-
-    public static let isSelfClosing = false
 }

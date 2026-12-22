@@ -27,6 +27,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Image {
 
     public static let tagName = "feImage"
-
-    public static let isSelfClosing = false
 }

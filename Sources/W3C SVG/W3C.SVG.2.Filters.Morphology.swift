@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.Morphology {
 
     public static let tagName = "feMorphology"
-
-    public static let isSelfClosing = false
 }

@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Filters.Color {
 extension W3C.SVG.`2`.Filters.Color.Matrix {
 
     public static let tagName = "feColorMatrix"
-
-    public static let isSelfClosing = false
 }

@@ -76,6 +76,4 @@ extension W3C.SVG.`2`.Animation {
 extension W3C.SVG.`2`.Animation.Motion {
 
     public static let tagName = "animateMotion"
-
-    public static let isSelfClosing = false
 }

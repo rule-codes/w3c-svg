@@ -51,5 +51,23 @@ extension `SVG.Context Tests` {
             let expected = try W3C.SVG.`2`.SVGGeometry.Polygon(coordinates: [(0, 0), (10, 0), (0, 10)])
             #expect(element.points == expected.points)
         }
+
+        @Test
+        func `a line segment becomes a line element`() {
+            let segment = W3C.SVG.`2`.SVGGeometry.LineSegment(start: .init(x: 1, y: 2), end: .init(x: 3, y: 4))
+            let element = segment.svg.element
+            #expect(element.x1 == 1)
+            #expect(element.y1 == 2)
+            #expect(element.x2 == 3)
+            #expect(element.y2 == 4)
+        }
+
+        @Test
+        func `a path becomes a path element that writes its geometry`() throws {
+            let path = try W3C.SVG.`2`.Paths.Path.Parser.parse("M 0 0 L 10 10 Z")
+            let element = path.svg.element
+            #expect(element.geometry == path)
+            #expect(element.d == "M0,0 L10,10 Z")
+        }
     }
 }

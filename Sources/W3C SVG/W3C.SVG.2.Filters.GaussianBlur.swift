@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.GaussianBlur {
 
     public static let tagName = "feGaussianBlur"
-
-    public static let isSelfClosing = false
 }

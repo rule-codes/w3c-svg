@@ -22,6 +22,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.ComponentTransfer {
 
     public static let tagName = "feComponentTransfer"
-
-    public static let isSelfClosing = false
 }

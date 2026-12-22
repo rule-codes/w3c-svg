@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Styling {
 extension W3C.SVG.`2`.Styling.Style {
 
     public static let tagName = "style"
-
-    public static let isSelfClosing = false
 }

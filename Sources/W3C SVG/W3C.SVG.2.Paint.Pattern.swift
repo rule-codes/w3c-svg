@@ -59,6 +59,4 @@ extension W3C.SVG.`2`.Paint {
 extension W3C.SVG.`2`.Paint.Pattern {
 
     public static let tagName = "pattern"
-
-    public static let isSelfClosing = false
 }

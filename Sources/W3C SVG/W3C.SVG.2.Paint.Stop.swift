@@ -26,6 +26,4 @@ extension W3C.SVG.`2`.Paint {
 extension W3C.SVG.`2`.Paint.Stop {
 
     public static let tagName = "stop"
-
-    public static let isSelfClosing = false
 }

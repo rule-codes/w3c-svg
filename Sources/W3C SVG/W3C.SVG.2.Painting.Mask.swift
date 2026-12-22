@@ -42,6 +42,4 @@ extension W3C.SVG.`2`.Painting {
 extension W3C.SVG.`2`.Painting.Mask {
 
     public static let tagName = "mask"
-
-    public static let isSelfClosing = false
 }

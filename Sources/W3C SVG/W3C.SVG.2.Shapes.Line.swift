@@ -39,6 +39,4 @@ extension W3C.SVG.`2`.Shapes.Line {
 extension W3C.SVG.`2`.Shapes.Line: W3C.SVG.Element {
 
     public static let tagName = "line"
-
-    public static let isSelfClosing = false
 }

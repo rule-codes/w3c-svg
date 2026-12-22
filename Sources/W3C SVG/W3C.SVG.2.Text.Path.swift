@@ -39,6 +39,4 @@ extension W3C.SVG.`2`.Text {
 extension W3C.SVG.`2`.Text.Path {
 
     public static let tagName = "textPath"
-
-    public static let isSelfClosing = false
 }

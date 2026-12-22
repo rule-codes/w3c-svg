@@ -37,6 +37,4 @@ extension W3C.SVG.`2`.SVGGeometry.Polygon {
 extension W3C.SVG.`2`.SVGGeometry.Polygon: W3C.SVG.Element {
 
     public static let tagName = "polygon"
-
-    public static let isSelfClosing = false
 }

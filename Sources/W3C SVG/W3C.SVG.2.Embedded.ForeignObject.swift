@@ -30,6 +30,4 @@ extension W3C.SVG.`2`.Embedded {
 extension W3C.SVG.`2`.Embedded.ForeignObject {
 
     public static let tagName = "foreignObject"
-
-    public static let isSelfClosing = false
 }

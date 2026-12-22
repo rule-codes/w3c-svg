@@ -34,6 +34,4 @@ extension W3C.SVG.`2`.Filters {
 extension W3C.SVG.`2`.Filters.SpecularLighting {
 
     public static let tagName = "feSpecularLighting"
-
-    public static let isSelfClosing = false
 }
