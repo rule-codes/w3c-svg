@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.Color.Matrix {
 
     public static let tagName = "feColorMatrix"
 }
+
+extension W3C.SVG.`2`.Filters.Color.Matrix: Swift.Hashable {}

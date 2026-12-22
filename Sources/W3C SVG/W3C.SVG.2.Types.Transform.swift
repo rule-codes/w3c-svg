@@ -53,3 +53,5 @@ extension W3C.SVG.`2`.Types.Transform {
         }
     }
 }
+
+extension W3C.SVG.`2`.Types.Transform: Swift.Hashable {}

@@ -535,3 +535,7 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         }
     }
 }
+
+extension W3C.SVG.`2`.Paths.Path.Parser: Swift.Sendable {}
+extension W3C.SVG.`2`.Paths.Path.Parser: Swift.Equatable {}
+extension W3C.SVG.`2`.Paths.Path.Parser: Swift.Hashable {}

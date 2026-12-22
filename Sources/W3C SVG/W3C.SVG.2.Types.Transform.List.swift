@@ -29,3 +29,5 @@ extension W3C.SVG.`2`.Types.Transform.List: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension W3C.SVG.`2`.Types.Transform.List: Swift.Hashable {}

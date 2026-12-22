@@ -43,3 +43,5 @@ extension W3C.SVG.`2`.Painting.Mask {
 
     public static let tagName = "mask"
 }
+
+extension W3C.SVG.`2`.Painting.Mask: Swift.Hashable {}

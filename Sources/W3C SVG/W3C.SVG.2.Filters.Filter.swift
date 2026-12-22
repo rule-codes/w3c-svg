@@ -43,3 +43,5 @@ extension W3C.SVG.`2`.Filters.Filter {
 
     public static let tagName = "filter"
 }
+
+extension W3C.SVG.`2`.Filters.Filter: Swift.Hashable {}

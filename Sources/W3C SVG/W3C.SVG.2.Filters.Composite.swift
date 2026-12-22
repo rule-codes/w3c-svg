@@ -47,3 +47,5 @@ extension W3C.SVG.`2`.Filters.Composite {
 
     public static let tagName = "feComposite"
 }
+
+extension W3C.SVG.`2`.Filters.Composite: Swift.Hashable {}

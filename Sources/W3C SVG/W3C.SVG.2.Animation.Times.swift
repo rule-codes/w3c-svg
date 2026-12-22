@@ -29,3 +29,5 @@ extension W3C.SVG.`2`.Animation.Times: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension W3C.SVG.`2`.Animation.Times: Swift.Hashable {}

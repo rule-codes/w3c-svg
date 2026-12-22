@@ -34,3 +34,5 @@ extension W3C.SVG.`2`.Filters.NumberOptionalNumber: ExpressibleByFloatLiteral {
         self.init(value)
     }
 }
+
+extension W3C.SVG.`2`.Filters.NumberOptionalNumber: Swift.Hashable {}

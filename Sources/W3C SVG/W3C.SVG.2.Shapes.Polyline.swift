@@ -30,3 +30,5 @@ extension W3C.SVG.`2`.Shapes.Polyline {
 
     public static let tagName = "polyline"
 }
+
+extension W3C.SVG.`2`.Shapes.Polyline: Swift.Hashable {}

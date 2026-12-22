@@ -51,3 +51,5 @@ extension W3C.SVG.`2`.Painting.Marker {
 
     public static let tagName = "marker"
 }
+
+extension W3C.SVG.`2`.Painting.Marker: Swift.Hashable {}

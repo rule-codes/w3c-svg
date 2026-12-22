@@ -19,3 +19,5 @@ extension W3C.SVG.`2`.Filters.MergeNode {
 
     public static let tagName = "feMergeNode"
 }
+
+extension W3C.SVG.`2`.Filters.MergeNode: Swift.Hashable {}

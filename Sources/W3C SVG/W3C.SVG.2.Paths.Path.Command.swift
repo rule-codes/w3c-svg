@@ -32,3 +32,5 @@ extension W3C.SVG.`2`.Paths.Path {
         case closePath
     }
 }
+
+extension W3C.SVG.`2`.Paths.Path.Command: Swift.Hashable {}

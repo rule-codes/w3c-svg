@@ -52,3 +52,5 @@ extension W3C.SVG.`2`.Paint.Gradient.Linear {
 
     public static let tagName = "linearGradient"
 }
+
+extension W3C.SVG.`2`.Paint.Gradient.Linear: Swift.Hashable {}

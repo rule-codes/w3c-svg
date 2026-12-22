@@ -23,3 +23,5 @@ extension W3C.SVG.`2`.Painting.Clip {
 
     public static let tagName = "clipPath"
 }
+
+extension W3C.SVG.`2`.Painting.Clip: Swift.Hashable {}

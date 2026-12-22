@@ -77,3 +77,5 @@ extension W3C.SVG.`2`.Animation.Motion {
 
     public static let tagName = "animateMotion"
 }
+
+extension W3C.SVG.`2`.Animation.Motion: Swift.Hashable {}

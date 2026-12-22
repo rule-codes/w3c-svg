@@ -33,3 +33,5 @@ extension W3C.SVG.`2`.Painting.Line.Dashes: ExpressibleByArrayLiteral {
         self = .lengths(elements)
     }
 }
+
+extension W3C.SVG.`2`.Painting.Line.Dashes: Swift.Hashable {}

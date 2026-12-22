@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.DiffuseLighting {
 
     public static let tagName = "feDiffuseLighting"
 }
+
+extension W3C.SVG.`2`.Filters.DiffuseLighting: Swift.Hashable {}

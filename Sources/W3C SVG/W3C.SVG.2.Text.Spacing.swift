@@ -33,3 +33,5 @@ extension W3C.SVG.`2`.Text.Spacing: ExpressibleByFloatLiteral {
         self = .length(.number(value))
     }
 }
+
+extension W3C.SVG.`2`.Text.Spacing: Swift.Hashable {}

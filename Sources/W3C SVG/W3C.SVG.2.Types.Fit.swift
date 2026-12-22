@@ -27,3 +27,5 @@ extension W3C.SVG.`2`.Types.Fit {
         return align.rawValue + " " + meetOrSlice.rawValue
     }
 }
+
+extension W3C.SVG.`2`.Types.Fit: Swift.Hashable {}

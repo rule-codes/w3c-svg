@@ -19,3 +19,5 @@ extension W3C.SVG.`2`.Document.Group {
 
     public static let tagName = "g"
 }
+
+extension W3C.SVG.`2`.Document.Group: Swift.Hashable {}

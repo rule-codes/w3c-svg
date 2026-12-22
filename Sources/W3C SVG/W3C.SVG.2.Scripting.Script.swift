@@ -32,3 +32,5 @@ extension W3C.SVG.`2`.Scripting.Script {
 
     public static let tagName = "script"
 }
+
+extension W3C.SVG.`2`.Scripting.Script: Swift.Hashable {}

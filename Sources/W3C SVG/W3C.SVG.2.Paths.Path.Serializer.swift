@@ -117,3 +117,7 @@ extension W3C.SVG.`2`.Paths.Path.Serializer {
         }
     }
 }
+
+extension W3C.SVG.`2`.Paths.Path.Serializer: Swift.Sendable {}
+extension W3C.SVG.`2`.Paths.Path.Serializer: Swift.Equatable {}
+extension W3C.SVG.`2`.Paths.Path.Serializer: Swift.Hashable {}

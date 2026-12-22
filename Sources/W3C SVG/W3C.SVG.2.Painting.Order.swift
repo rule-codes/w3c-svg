@@ -29,3 +29,5 @@ extension W3C.SVG.`2`.Painting.Order {
         return value
     }
 }
+
+extension W3C.SVG.`2`.Painting.Order: Swift.Hashable {}

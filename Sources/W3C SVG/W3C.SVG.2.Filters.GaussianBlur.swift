@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.GaussianBlur {
 
     public static let tagName = "feGaussianBlur"
 }
+
+extension W3C.SVG.`2`.Filters.GaussianBlur: Swift.Hashable {}

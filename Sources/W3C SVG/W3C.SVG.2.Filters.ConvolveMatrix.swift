@@ -56,3 +56,5 @@ extension W3C.SVG.`2`.Filters.ConvolveMatrix {
 
     public static let tagName = "feConvolveMatrix"
 }
+
+extension W3C.SVG.`2`.Filters.ConvolveMatrix: Swift.Hashable {}

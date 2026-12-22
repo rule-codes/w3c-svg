@@ -59,3 +59,5 @@ extension W3C.SVG.`2`.Text.Font.Size: ExpressibleByFloatLiteral {
         self = .length(.number(value))
     }
 }
+
+extension W3C.SVG.`2`.Text.Font.Size: Swift.Hashable {}

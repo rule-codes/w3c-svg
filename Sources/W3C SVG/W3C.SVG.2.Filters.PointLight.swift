@@ -27,3 +27,5 @@ extension W3C.SVG.`2`.Filters.PointLight {
 
     public static let tagName = "fePointLight"
 }
+
+extension W3C.SVG.`2`.Filters.PointLight: Swift.Hashable {}

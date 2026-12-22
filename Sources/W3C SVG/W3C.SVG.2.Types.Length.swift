@@ -76,3 +76,5 @@ extension W3C.SVG.`2`.Types.Length: ExpressibleByFloatLiteral {
         self = .number(.init(value))
     }
 }
+
+extension W3C.SVG.`2`.Types.Length: Swift.Hashable {}

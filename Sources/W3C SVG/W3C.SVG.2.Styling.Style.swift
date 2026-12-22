@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Styling.Style {
 
     public static let tagName = "style"
 }
+
+extension W3C.SVG.`2`.Styling.Style: Swift.Hashable {}

@@ -32,3 +32,5 @@ extension W3C.SVG.`2`.Animation.Splines: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension W3C.SVG.`2`.Animation.Splines: Swift.Hashable {}

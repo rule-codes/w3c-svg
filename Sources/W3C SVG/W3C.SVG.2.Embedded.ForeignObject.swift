@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Embedded.ForeignObject {
 
     public static let tagName = "foreignObject"
 }
+
+extension W3C.SVG.`2`.Embedded.ForeignObject: Swift.Hashable {}

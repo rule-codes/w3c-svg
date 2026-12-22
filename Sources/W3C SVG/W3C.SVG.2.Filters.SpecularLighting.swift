@@ -35,3 +35,5 @@ extension W3C.SVG.`2`.Filters.SpecularLighting {
 
     public static let tagName = "feSpecularLighting"
 }
+
+extension W3C.SVG.`2`.Filters.SpecularLighting: Swift.Hashable {}

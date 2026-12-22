@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.Blend {
 
     public static let tagName = "feBlend"
 }
+
+extension W3C.SVG.`2`.Filters.Blend: Swift.Hashable {}

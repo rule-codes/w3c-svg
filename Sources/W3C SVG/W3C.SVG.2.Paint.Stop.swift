@@ -27,3 +27,5 @@ extension W3C.SVG.`2`.Paint.Stop {
 
     public static let tagName = "stop"
 }
+
+extension W3C.SVG.`2`.Paint.Stop: Swift.Hashable {}

@@ -51,3 +51,5 @@ extension W3C.SVG.`2`.Document.Symbol {
 
     public static let tagName = "symbol"
 }
+
+extension W3C.SVG.`2`.Document.Symbol: Swift.Hashable {}

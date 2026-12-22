@@ -47,3 +47,5 @@ extension W3C.SVG.`2`.Filters.SpotLight {
 
     public static let tagName = "feSpotLight"
 }
+
+extension W3C.SVG.`2`.Filters.SpotLight: Swift.Hashable {}

@@ -13,3 +13,5 @@ extension W3C.SVG.`2`.Scripting.Switch {
 
     public static let tagName = "switch"
 }
+
+extension W3C.SVG.`2`.Scripting.Switch: Swift.Hashable {}

@@ -60,3 +60,5 @@ extension W3C.SVG.`2`.Paint.Pattern {
 
     public static let tagName = "pattern"
 }
+
+extension W3C.SVG.`2`.Paint.Pattern: Swift.Hashable {}

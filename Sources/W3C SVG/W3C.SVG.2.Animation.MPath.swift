@@ -18,3 +18,5 @@ extension W3C.SVG.`2`.Animation.MPath {
 
     public static let tagName = "mpath"
 }
+
+extension W3C.SVG.`2`.Animation.MPath: Swift.Hashable {}

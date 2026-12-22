@@ -23,3 +23,5 @@ extension W3C.SVG.`2`.Filters.Tile {
 
     public static let tagName = "feTile"
 }
+
+extension W3C.SVG.`2`.Filters.Tile: Swift.Hashable {}

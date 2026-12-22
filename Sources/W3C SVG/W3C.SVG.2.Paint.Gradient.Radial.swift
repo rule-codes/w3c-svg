@@ -60,3 +60,5 @@ extension W3C.SVG.`2`.Paint.Gradient.Radial {
 
     public static let tagName = "radialGradient"
 }
+
+extension W3C.SVG.`2`.Paint.Gradient.Radial: Swift.Hashable {}

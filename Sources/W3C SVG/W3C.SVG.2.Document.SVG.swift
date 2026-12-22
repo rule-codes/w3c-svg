@@ -39,3 +39,5 @@ extension W3C.SVG.`2`.Document.SVG {
 
     public static let tagName = "svg"
 }
+
+extension W3C.SVG.`2`.Document.SVG: Swift.Hashable {}

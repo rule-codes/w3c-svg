@@ -17,3 +17,5 @@ extension W3C.SVG.`2`.Document.Description {
 
     public static let tagName = "desc"
 }
+
+extension W3C.SVG.`2`.Document.Description: Swift.Hashable {}

@@ -25,3 +25,5 @@ extension W3C.SVG.`2`.Animation.Duration {
         }
     }
 }
+
+extension W3C.SVG.`2`.Animation.Duration: Swift.Hashable {}

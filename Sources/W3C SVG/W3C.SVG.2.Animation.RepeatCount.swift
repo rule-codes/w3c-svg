@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Animation.RepeatCount: ExpressibleByFloatLiteral {
         self = .count(value)
     }
 }
+
+extension W3C.SVG.`2`.Animation.RepeatCount: Swift.Hashable {}

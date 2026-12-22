@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.Morphology {
 
     public static let tagName = "feMorphology"
 }
+
+extension W3C.SVG.`2`.Filters.Morphology: Swift.Hashable {}

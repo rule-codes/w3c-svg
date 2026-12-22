@@ -40,3 +40,5 @@ extension W3C.SVG.`2`.Embedded.Image {
 
     public static let tagName = "image"
 }
+
+extension W3C.SVG.`2`.Embedded.Image: Swift.Hashable {}

@@ -20,3 +20,5 @@ extension W3C.SVG.`2`.Animation.Splines {
         }
     }
 }
+
+extension W3C.SVG.`2`.Animation.Splines.Spline: Swift.Hashable {}

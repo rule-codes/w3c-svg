@@ -13,3 +13,6 @@ extension W3C.SVG.Context {
         }
     }
 }
+
+extension W3C.SVG.Context.Segment: Swift.Equatable {}
+extension W3C.SVG.Context.Segment: Swift.Hashable {}

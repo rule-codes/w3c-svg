@@ -72,3 +72,5 @@ extension W3C.SVG.`2`.Animation.Transform {
 
     public static let tagName = "animateTransform"
 }
+
+extension W3C.SVG.`2`.Animation.Transform: Swift.Hashable {}

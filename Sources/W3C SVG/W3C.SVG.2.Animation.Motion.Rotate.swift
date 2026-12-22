@@ -22,3 +22,5 @@ extension W3C.SVG.`2`.Animation.Motion.Rotate {
         }
     }
 }
+
+extension W3C.SVG.`2`.Animation.Motion.Rotate: Swift.Hashable {}

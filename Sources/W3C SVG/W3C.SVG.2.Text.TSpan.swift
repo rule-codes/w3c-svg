@@ -47,3 +47,5 @@ extension W3C.SVG.`2`.Text.TSpan {
 
     public static let tagName = "tspan"
 }
+
+extension W3C.SVG.`2`.Text.TSpan: Swift.Hashable {}

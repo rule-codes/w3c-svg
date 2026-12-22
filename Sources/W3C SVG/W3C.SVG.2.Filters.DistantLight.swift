@@ -23,3 +23,5 @@ extension W3C.SVG.`2`.Filters.DistantLight {
 
     public static let tagName = "feDistantLight"
 }
+
+extension W3C.SVG.`2`.Filters.DistantLight: Swift.Hashable {}

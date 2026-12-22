@@ -36,3 +36,5 @@ extension W3C.SVG.`2`.Text.Font.Weight: ExpressibleByIntegerLiteral {
         self = .number(Double(value))
     }
 }
+
+extension W3C.SVG.`2`.Text.Font.Weight: Swift.Hashable {}

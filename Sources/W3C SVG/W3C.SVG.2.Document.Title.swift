@@ -17,3 +17,5 @@ extension W3C.SVG.`2`.Document.Title {
 
     public static let tagName = "title"
 }
+
+extension W3C.SVG.`2`.Document.Title: Swift.Hashable {}

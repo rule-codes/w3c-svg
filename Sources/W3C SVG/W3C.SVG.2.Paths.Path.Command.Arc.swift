@@ -35,3 +35,5 @@ extension W3C.SVG.`2`.Paths.Path.Command {
 
     }
 }
+
+extension W3C.SVG.`2`.Paths.Path.Command.Arc: Swift.Hashable {}

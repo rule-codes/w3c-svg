@@ -47,3 +47,5 @@ extension W3C.SVG.`2`.Text.Text {
 
     public static let tagName = "text"
 }
+
+extension W3C.SVG.`2`.Text.Text: Swift.Hashable {}

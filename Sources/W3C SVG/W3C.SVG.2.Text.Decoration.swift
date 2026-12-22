@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Text.Decoration {
         return value
     }
 }
+
+extension W3C.SVG.`2`.Text.Decoration: Swift.Hashable {}

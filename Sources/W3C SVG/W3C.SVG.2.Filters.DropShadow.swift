@@ -43,3 +43,5 @@ extension W3C.SVG.`2`.Filters.DropShadow {
 
     public static let tagName = "feDropShadow"
 }
+
+extension W3C.SVG.`2`.Filters.DropShadow: Swift.Hashable {}

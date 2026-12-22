@@ -11,3 +11,6 @@ extension W3C.SVG.Context {
         }
     }
 }
+
+extension W3C.SVG.Context.Rectangle: Swift.Equatable {}
+extension W3C.SVG.Context.Rectangle: Swift.Hashable {}

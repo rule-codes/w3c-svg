@@ -31,3 +31,5 @@ extension W3C.SVG.`2`.Filters.Offset {
 
     public static let tagName = "feOffset"
 }
+
+extension W3C.SVG.`2`.Filters.Offset: Swift.Hashable {}

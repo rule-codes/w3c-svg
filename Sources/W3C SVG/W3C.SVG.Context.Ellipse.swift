@@ -11,3 +11,6 @@ extension W3C.SVG.Context {
         }
     }
 }
+
+extension W3C.SVG.Context.Ellipse: Swift.Equatable {}
+extension W3C.SVG.Context.Ellipse: Swift.Hashable {}

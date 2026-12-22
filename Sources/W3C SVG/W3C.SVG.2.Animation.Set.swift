@@ -50,3 +50,5 @@ extension W3C.SVG.`2`.Animation.Set {
 
     public static let tagName = "set"
 }
+
+extension W3C.SVG.`2`.Animation.Set: Swift.Hashable {}

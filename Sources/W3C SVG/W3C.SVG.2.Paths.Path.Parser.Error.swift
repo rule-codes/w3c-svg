@@ -6,3 +6,5 @@ extension W3C.SVG.`2`.Paths.Path.Parser {
         public let offset: Int
     }
 }
+
+extension W3C.SVG.`2`.Paths.Path.Parser.Error: Swift.Hashable {}

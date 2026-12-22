@@ -40,3 +40,5 @@ extension W3C.SVG.`2`.Text.Path {
 
     public static let tagName = "textPath"
 }
+
+extension W3C.SVG.`2`.Text.Path: Swift.Hashable {}

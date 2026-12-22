@@ -40,3 +40,5 @@ extension W3C.SVG.`2`.Filters.Input: ExpressibleByStringLiteral {
         self = .result(value)
     }
 }
+
+extension W3C.SVG.`2`.Filters.Input: Swift.Hashable {}

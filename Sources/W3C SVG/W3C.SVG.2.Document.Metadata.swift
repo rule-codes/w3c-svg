@@ -19,3 +19,5 @@ extension W3C.SVG.`2`.Document.Metadata {
 
     public static let tagName = "metadata"
 }
+
+extension W3C.SVG.`2`.Document.Metadata: Swift.Hashable {}

@@ -28,3 +28,5 @@ extension W3C.SVG.`2`.Filters.Image {
 
     public static let tagName = "feImage"
 }
+
+extension W3C.SVG.`2`.Filters.Image: Swift.Hashable {}

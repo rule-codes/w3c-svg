@@ -48,3 +48,5 @@ extension W3C.SVG.`2`.Linking.Anchor {
 
     public static let tagName = "a"
 }
+
+extension W3C.SVG.`2`.Linking.Anchor: Swift.Hashable {}

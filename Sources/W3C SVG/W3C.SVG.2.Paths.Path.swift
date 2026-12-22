@@ -51,3 +51,5 @@ extension W3C.SVG.`2`.Paths.Path {
 
     public static let tagName = "path"
 }
+
+extension W3C.SVG.`2`.Paths.Path: Swift.Hashable {}

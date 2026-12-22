@@ -23,3 +23,5 @@ extension W3C.SVG.`2`.Filters.ComponentTransfer {
 
     public static let tagName = "feComponentTransfer"
 }
+
+extension W3C.SVG.`2`.Filters.ComponentTransfer: Swift.Hashable {}

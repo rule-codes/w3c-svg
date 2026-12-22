@@ -33,3 +33,5 @@ extension W3C.SVG.`2`.Types.View.Box {
         "\(minX.formatted(Formatter.Number())) \(minY.formatted(Formatter.Number())) \(width.formatted(Formatter.Number())) \(height.formatted(Formatter.Number()))"
     }
 }
+
+extension W3C.SVG.`2`.Types.View.Box: Swift.Hashable {}

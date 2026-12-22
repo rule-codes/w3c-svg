@@ -39,3 +39,5 @@ extension W3C.SVG.`2`.Filters.DisplacementMap {
 
     public static let tagName = "feDisplacementMap"
 }
+
+extension W3C.SVG.`2`.Filters.DisplacementMap: Swift.Hashable {}
