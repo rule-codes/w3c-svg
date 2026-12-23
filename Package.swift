@@ -45,11 +45,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
             name: "W3C SVG",
             dependencies: [
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "Segment", package: "segment"),
                 .product(name: "Direction", package: "direction"),
