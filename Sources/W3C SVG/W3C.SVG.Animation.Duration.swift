@@ -1,0 +1,29 @@
+import Formatter
+public import W3C
+
+extension W3C.SVG.Animation {
+    @frozen public enum Duration: Sendable, Equatable, CustomStringConvertible {
+
+        case seconds(Double)
+
+        case milliseconds(Double)
+
+        case media
+
+        case indefinite
+    }
+}
+
+extension W3C.SVG.Animation.Duration {
+
+    public var description: String {
+        switch self {
+        case .seconds(let value): return value.formatted(Formatter.Number()) + "s"
+        case .milliseconds(let value): return value.formatted(Formatter.Number()) + "ms"
+        case .media: return "media"
+        case .indefinite: return "indefinite"
+        }
+    }
+}
+
+extension W3C.SVG.Animation.Duration: Swift.Hashable {}

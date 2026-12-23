@@ -1,0 +1,15 @@
+public import W3C
+
+extension W3C.SVG.Filters.Color.Matrix {
+    // UNFROZEN: a list of keywords; SVG and CSS add keywords
+    public enum Kind: String, Sendable, Equatable, W3C.SVG.Keyword {
+
+        case matrix
+
+        case saturate
+
+        case hueRotate
+
+        case luminanceToAlpha
+    }
+}

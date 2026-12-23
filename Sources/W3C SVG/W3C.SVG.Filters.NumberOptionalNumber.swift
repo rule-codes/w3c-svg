@@ -1,0 +1,38 @@
+import Formatter
+public import W3C
+
+extension W3C.SVG.Filters {
+    @frozen public struct NumberOptionalNumber: Sendable, Equatable, CustomStringConvertible {
+
+        public let x: Double
+
+        public let y: Double?
+
+        public init(_ x: Double, _ y: Double? = nil) {
+            self.x = x
+            self.y = y
+        }
+    }
+}
+
+extension W3C.SVG.Filters.NumberOptionalNumber {
+
+    public var description: String {
+        guard let y else { return x.formatted(Formatter.Number()) }
+        return x.formatted(Formatter.Number()) + " " + y.formatted(Formatter.Number())
+    }
+}
+
+extension W3C.SVG.Filters.NumberOptionalNumber: ExpressibleByIntegerLiteral {
+    public init(integerLiteral value: Int) {
+        self.init(Double(value))
+    }
+}
+
+extension W3C.SVG.Filters.NumberOptionalNumber: ExpressibleByFloatLiteral {
+    public init(floatLiteral value: Double) {
+        self.init(value)
+    }
+}
+
+extension W3C.SVG.Filters.NumberOptionalNumber: Swift.Hashable {}

@@ -1,6 +1,0 @@
-import Parser
-
-// UNFROZEN: an error; cases and details will be added
-public enum __W3CSVG2ParseNumberError: Swift::Error, Sendable, Equatable {
-    case expectedDigit
-}

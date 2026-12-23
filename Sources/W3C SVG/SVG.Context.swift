@@ -10,7 +10,7 @@ extension Geometry<Double, W3C.SVG.Space>.Circle {
 
 extension W3C.SVG.Context.Circle {
 
-    public var element: W3C.SVG.`2`.SVGGeometry.Circle? {
+    public var element: W3C.SVG.SVGGeometry.Circle? {
         circle
     }
 }
@@ -22,11 +22,11 @@ extension Geometry.Orthotope where N == 2, Scalar == Double, Space == W3C.SVG.Sp
 
 extension W3C.SVG.Context.Rectangle {
 
-    public var element: W3C.SVG.`2`.SVGGeometry.Rectangle? {
+    public var element: W3C.SVG.SVGGeometry.Rectangle? {
         guard rectangle.width.underlying >= 0, rectangle.height.underlying >= 0 else {
             return nil
         }
-        return W3C.SVG.`2`.SVGGeometry.Rectangle(
+        return W3C.SVG.SVGGeometry.Rectangle(
             x: rectangle.llx,
             y: rectangle.lly,
             width: rectangle.width,
@@ -42,7 +42,7 @@ extension Geometry<Double, W3C.SVG.Space>.Ellipse {
 
 extension W3C.SVG.Context.Ellipse {
 
-    public var element: W3C.SVG.`2`.SVGGeometry.Ellipse? {
+    public var element: W3C.SVG.SVGGeometry.Ellipse? {
         guard ellipse.orientation.angle.underlying == 0 else { return nil }
         return ellipse
     }
@@ -54,8 +54,8 @@ extension Segment::Segment where Point == Geometry<Double, W3C.SVG.Space>.Point<
 
 extension W3C.SVG.Context.Segment {
 
-    public var element: W3C.SVG.`2`.Shapes.Line {
-        W3C.SVG.`2`.Shapes.Line(
+    public var element: W3C.SVG.Shapes.Line {
+        W3C.SVG.Shapes.Line(
             x1: segment.start.x,
             y1: segment.start.y,
             x2: segment.end.x,
@@ -71,7 +71,7 @@ extension Geometry<Double, W3C.SVG.Space>.Polygon {
 
 extension W3C.SVG.Context.Polygon {
 
-    public var element: W3C.SVG.`2`.SVGGeometry.Polygon {
+    public var element: W3C.SVG.SVGGeometry.Polygon {
         polygon
     }
 }
@@ -83,7 +83,7 @@ extension Geometry.Path where Scalar == Double, Space == W3C.SVG.Space {
 
 extension W3C.SVG.Context.Path {
 
-    public var element: W3C.SVG.`2`.Paths.Path {
-        W3C.SVG.`2`.Paths.Path(geometry: path)
+    public var element: W3C.SVG.Paths.Path {
+        W3C.SVG.Paths.Path(geometry: path)
     }
 }
