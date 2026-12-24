@@ -28,7 +28,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### W3C_SVG
 
 - `W3C.SVG` (enum)
-- `W3C.SVG.2` (typealias)
 - `W3C.SVG.Accessibility` (enum)
 - `W3C.SVG.Accessibility.Role` (struct)
 - `W3C.SVG.Animation` (enum)
