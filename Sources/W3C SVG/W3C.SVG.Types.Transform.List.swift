@@ -16,9 +16,10 @@ extension W3C.SVG.Types.Transform.List {
 
     public var description: String {
         var value = ""
+        value.reserveCapacity(functions.count * W3C.SVG.Types.Transform.capacity)
         for (index, function) in functions.enumerated() {
             if index > 0 { value += " " }
-            value += function.description
+            function.write(into: &value)
         }
         return value
     }

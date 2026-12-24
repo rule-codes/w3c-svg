@@ -23,34 +23,63 @@ extension W3C.SVG.Types {
 extension W3C.SVG.Types.Transform {
 
     public var description: String {
+        var value = ""
+        value.reserveCapacity(Self.capacity)
+        write(into: &value)
+        return value
+    }
+
+    static var capacity: Int { 64 }
+
+    func write(into value: inout String) {
         switch self {
         case .translate(let x, let y):
-            return
-                "translate(\(x.formatted(Formatter.Number())) \(y.formatted(Formatter.Number())))"
+            value += "translate("
+            value += x.formatted(Formatter.Number())
+            value += " "
+            value += y.formatted(Formatter.Number())
 
         case .rotate(let angle, let cx, let cy):
-            guard let cx, let cy else {
-                return "rotate(\(angle.formatted(Formatter.Number())))"
+            value += "rotate("
+            value += angle.formatted(Formatter.Number())
+            if let cx, let cy {
+                value += " "
+                value += cx.formatted(Formatter.Number())
+                value += " "
+                value += cy.formatted(Formatter.Number())
             }
-            return
-                "rotate(\(angle.formatted(Formatter.Number())) \(cx.formatted(Formatter.Number())) \(cy.formatted(Formatter.Number())))"
 
         case .scale(let x, let y):
-            guard let y else {
-                return "scale(\(x.formatted(Formatter.Number())))"
+            value += "scale("
+            value += x.formatted(Formatter.Number())
+            if let y {
+                value += " "
+                value += y.formatted(Formatter.Number())
             }
-            return "scale(\(x.formatted(Formatter.Number())) \(y.formatted(Formatter.Number())))"
 
         case .skewX(let angle):
-            return "skewX(\(angle.formatted(Formatter.Number())))"
+            value += "skewX("
+            value += angle.formatted(Formatter.Number())
 
         case .skewY(let angle):
-            return "skewY(\(angle.formatted(Formatter.Number())))"
+            value += "skewY("
+            value += angle.formatted(Formatter.Number())
 
         case .matrix(let a, let b, let c, let d, let e, let f):
-            return
-                "matrix(\(a.formatted(Formatter.Number())) \(b.formatted(Formatter.Number())) \(c.formatted(Formatter.Number())) \(d.formatted(Formatter.Number())) \(e.formatted(Formatter.Number())) \(f.formatted(Formatter.Number())))"
+            value += "matrix("
+            value += a.formatted(Formatter.Number())
+            value += " "
+            value += b.formatted(Formatter.Number())
+            value += " "
+            value += c.formatted(Formatter.Number())
+            value += " "
+            value += d.formatted(Formatter.Number())
+            value += " "
+            value += e.formatted(Formatter.Number())
+            value += " "
+            value += f.formatted(Formatter.Number())
         }
+        value += ")"
     }
 }
 
