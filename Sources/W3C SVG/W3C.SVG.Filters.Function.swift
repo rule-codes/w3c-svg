@@ -1,41 +1,25 @@
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Function<Channel: TransferChannel>: W3C.SVG.Element, Sendable, Equatable {
 
-        public let type: Kind?
+        @Default(nil) public let type: Kind?
 
-        public let tableValues: W3C.SVG.Types.NumberList?
+        @Default(nil) public let tableValues: W3C.SVG.Types.NumberList?
 
-        public let slope: Double?
+        @Default(nil) public let slope: Double?
 
-        public let intercept: Double?
+        @Default(nil) public let intercept: Double?
 
-        public let amplitude: Double?
+        @Default(nil) public let amplitude: Double?
 
-        public let exponent: Double?
+        @Default(nil) public let exponent: Double?
 
-        public let offset: Double?
-
-        public init(
-            type: Kind? = nil,
-            tableValues: W3C.SVG.Types.NumberList? = nil,
-            slope: Double? = nil,
-            intercept: Double? = nil,
-            amplitude: Double? = nil,
-            exponent: Double? = nil,
-            offset: Double? = nil
-        ) {
-            self.type = type
-            self.tableValues = tableValues
-            self.slope = slope
-            self.intercept = intercept
-            self.amplitude = amplitude
-            self.exponent = exponent
-            self.offset = offset
-        }
+        @Default(nil) public let offset: Double?
     }
 
     public typealias FuncR = Function<Red>

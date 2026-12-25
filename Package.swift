@@ -36,6 +36,7 @@ let package = Package(
             branch: "main",
             traits: ["Collection"]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -59,6 +60,7 @@ let package = Package(
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Numeric", package: "numeric"),
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),

@@ -1,38 +1,24 @@
 public import Cardinal
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Turbulence: W3C.SVG.Element, Sendable, Equatable {
 
-        public let baseFrequency: NumberOptionalNumber?
+        @Default(nil) public let baseFrequency: NumberOptionalNumber?
 
-        public let numOctaves: Cardinal?
+        @Default(nil) public let numOctaves: Cardinal?
 
-        public let seed: Double?
+        @Default(nil) public let seed: Double?
 
-        public let stitchTiles: StitchTiles?
+        @Default(nil) public let stitchTiles: StitchTiles?
 
-        public let type: Kind?
+        @Default(nil) public let type: Kind?
 
-        public let result: String?
-
-        public init(
-            baseFrequency: NumberOptionalNumber? = nil,
-            numOctaves: Cardinal? = nil,
-            seed: Double? = nil,
-            stitchTiles: StitchTiles? = nil,
-            type: Kind? = nil,
-            result: String? = nil
-        ) {
-            self.baseFrequency = baseFrequency
-            self.numOctaves = numOctaves
-            self.seed = seed
-            self.stitchTiles = stitchTiles
-            self.type = type
-            self.result = result
-        }
+        @Default(nil) public let result: String?
     }
 }
 

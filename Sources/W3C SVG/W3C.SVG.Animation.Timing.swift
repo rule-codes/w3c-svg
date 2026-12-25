@@ -1,48 +1,28 @@
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Animation {
     // UNFROZEN: a record of attributes; more attributes will join
+    @Memberwise
     public struct Timing: Sendable, Equatable {
 
-        public let begin: String?
+        @Default(nil) public let begin: String?
 
-        public let dur: Duration?
+        @Default(nil) public let dur: Duration?
 
-        public let end: String?
+        @Default(nil) public let end: String?
 
-        public let min: Duration?
+        @Default(nil) public let min: Duration?
 
-        public let max: Duration?
+        @Default(nil) public let max: Duration?
 
-        public let restart: Restart?
+        @Default(nil) public let restart: Restart?
 
-        public let repeatCount: RepeatCount?
+        @Default(nil) public let repeatCount: RepeatCount?
 
-        public let repeatDur: Duration?
+        @Default(nil) public let repeatDur: Duration?
 
-        public let fill: Fill?
-
-        public init(
-            begin: String? = nil,
-            dur: Duration? = nil,
-            end: String? = nil,
-            min: Duration? = nil,
-            max: Duration? = nil,
-            restart: Restart? = nil,
-            repeatCount: RepeatCount? = nil,
-            repeatDur: Duration? = nil,
-            fill: Fill? = nil
-        ) {
-            self.begin = begin
-            self.dur = dur
-            self.end = end
-            self.min = min
-            self.max = max
-            self.restart = restart
-            self.repeatCount = repeatCount
-            self.repeatDur = repeatDur
-            self.fill = fill
-        }
+        @Default(nil) public let fill: Fill?
     }
 }
 

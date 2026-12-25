@@ -1,41 +1,25 @@
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Filter: W3C.SVG.Element, Sendable, Equatable {
 
-        public let id: String?
+        @Default(nil) public let id: String?
 
-        public let x: W3C.SVG.Types.Length?
+        @Default(nil) public let x: W3C.SVG.Types.Length?
 
-        public let y: W3C.SVG.Types.Length?
+        @Default(nil) public let y: W3C.SVG.Types.Length?
 
-        public let width: W3C.SVG.Types.Length?
+        @Default(nil) public let width: W3C.SVG.Types.Length?
 
-        public let height: W3C.SVG.Types.Length?
+        @Default(nil) public let height: W3C.SVG.Types.Length?
 
-        public let filterUnits: Units?
+        @Default(nil) public let filterUnits: Units?
 
-        public let primitiveUnits: Units?
-
-        public init(
-            id: String? = nil,
-            x: W3C.SVG.Types.Length? = nil,
-            y: W3C.SVG.Types.Length? = nil,
-            width: W3C.SVG.Types.Length? = nil,
-            height: W3C.SVG.Types.Length? = nil,
-            filterUnits: Units? = nil,
-            primitiveUnits: Units? = nil
-        ) {
-            self.id = id
-            self.x = x
-            self.y = y
-            self.width = width
-            self.height = height
-            self.filterUnits = filterUnits
-            self.primitiveUnits = primitiveUnits
-        }
+        @Default(nil) public let primitiveUnits: Units?
     }
 }
 

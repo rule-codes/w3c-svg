@@ -1,45 +1,27 @@
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct SpotLight: W3C.SVG.Element, Sendable, Equatable {
 
-        public let x: Double?
+        @Default(nil) public let x: Double?
 
-        public let y: Double?
+        @Default(nil) public let y: Double?
 
-        public let z: Double?
+        @Default(nil) public let z: Double?
 
-        public let pointsAtX: Double?
+        @Default(nil) public let pointsAtX: Double?
 
-        public let pointsAtY: Double?
+        @Default(nil) public let pointsAtY: Double?
 
-        public let pointsAtZ: Double?
+        @Default(nil) public let pointsAtZ: Double?
 
-        public let specularExponent: Double?
+        @Default(nil) public let specularExponent: Double?
 
-        public let limitingConeAngle: Double?
-
-        public init(
-            x: Double? = nil,
-            y: Double? = nil,
-            z: Double? = nil,
-            pointsAtX: Double? = nil,
-            pointsAtY: Double? = nil,
-            pointsAtZ: Double? = nil,
-            specularExponent: Double? = nil,
-            limitingConeAngle: Double? = nil
-        ) {
-            self.x = x
-            self.y = y
-            self.z = z
-            self.pointsAtX = pointsAtX
-            self.pointsAtY = pointsAtY
-            self.pointsAtZ = pointsAtZ
-            self.specularExponent = specularExponent
-            self.limitingConeAngle = limitingConeAngle
-        }
+        @Default(nil) public let limitingConeAngle: Double?
     }
 }
 

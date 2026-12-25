@@ -1,46 +1,28 @@
 public import IETF_RFC_3987
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Linking {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Anchor: W3C.SVG.Element, Sendable, Equatable {
 
-        public let href: IETF.RFC.`3987`.IRI.Reference?
+        @Default(nil) public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        public let target: String?
+        @Default(nil) public let target: String?
 
-        public let download: String?
+        @Default(nil) public let download: String?
 
-        public let ping: String?
+        @Default(nil) public let ping: String?
 
-        public let rel: String?
+        @Default(nil) public let rel: String?
 
-        public let hreflang: String?
+        @Default(nil) public let hreflang: String?
 
-        public let type: String?
+        @Default(nil) public let type: String?
 
-        public let referrerpolicy: String?
-
-        public init(
-            href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            target: String? = nil,
-            download: String? = nil,
-            ping: String? = nil,
-            rel: String? = nil,
-            hreflang: String? = nil,
-            type: String? = nil,
-            referrerpolicy: String? = nil
-        ) {
-            self.href = href
-            self.target = target
-            self.download = download
-            self.ping = ping
-            self.rel = rel
-            self.hreflang = hreflang
-            self.type = type
-            self.referrerpolicy = referrerpolicy
-        }
+        @Default(nil) public let referrerpolicy: String?
     }
 }
 

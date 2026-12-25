@@ -1,58 +1,34 @@
 public import IETF_RFC_3987
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Paint.Gradient {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Radial: W3C.SVG.Element, Sendable, Equatable {
 
-        public let id: String?
+        @Default(nil) public let id: String?
 
-        public let cx: W3C.SVG.Types.Length?
+        @Default(nil) public let cx: W3C.SVG.Types.Length?
 
-        public let cy: W3C.SVG.Types.Length?
+        @Default(nil) public let cy: W3C.SVG.Types.Length?
 
-        public let r: W3C.SVG.Types.Length?
+        @Default(nil) public let r: W3C.SVG.Types.Length?
 
-        public let fx: W3C.SVG.Types.Length?
+        @Default(nil) public let fx: W3C.SVG.Types.Length?
 
-        public let fy: W3C.SVG.Types.Length?
+        @Default(nil) public let fy: W3C.SVG.Types.Length?
 
-        public let fr: W3C.SVG.Types.Length?
+        @Default(nil) public let fr: W3C.SVG.Types.Length?
 
-        public let href: IETF.RFC.`3987`.IRI.Reference?
+        @Default(nil) public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        public let gradientUnits: Units?
+        @Default(nil) public let gradientUnits: Units?
 
-        public let gradientTransform: W3C.SVG.Types.Transform.List?
+        @Default(nil) public let gradientTransform: W3C.SVG.Types.Transform.List?
 
-        public let spreadMethod: Spread?
-
-        public init(
-            id: String? = nil,
-            cx: W3C.SVG.Types.Length? = nil,
-            cy: W3C.SVG.Types.Length? = nil,
-            r: W3C.SVG.Types.Length? = nil,
-            fx: W3C.SVG.Types.Length? = nil,
-            fy: W3C.SVG.Types.Length? = nil,
-            fr: W3C.SVG.Types.Length? = nil,
-            href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            gradientUnits: Units? = nil,
-            gradientTransform: W3C.SVG.Types.Transform.List? = nil,
-            spreadMethod: Spread? = nil
-        ) {
-            self.id = id
-            self.cx = cx
-            self.cy = cy
-            self.r = r
-            self.fx = fx
-            self.fy = fy
-            self.fr = fr
-            self.href = href
-            self.gradientUnits = gradientUnits
-            self.gradientTransform = gradientTransform
-            self.spreadMethod = spreadMethod
-        }
+        @Default(nil) public let spreadMethod: Spread?
     }
 }
 

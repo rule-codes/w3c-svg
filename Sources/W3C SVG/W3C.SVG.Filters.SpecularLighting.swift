@@ -1,33 +1,21 @@
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct SpecularLighting: W3C.SVG.Element, Sendable, Equatable {
 
-        public let `in`: Input?
+        @Default(nil) public let `in`: Input?
 
-        public let surfaceScale: Double?
+        @Default(nil) public let surfaceScale: Double?
 
-        public let specularConstant: Double?
+        @Default(nil) public let specularConstant: Double?
 
-        public let specularExponent: Double?
+        @Default(nil) public let specularExponent: Double?
 
-        public let result: String?
-
-        public init(
-            `in`: Input? = nil,
-            surfaceScale: Double? = nil,
-            specularConstant: Double? = nil,
-            specularExponent: Double? = nil,
-            result: String? = nil
-        ) {
-            self.in = `in`
-            self.surfaceScale = surfaceScale
-            self.specularConstant = specularConstant
-            self.specularExponent = specularExponent
-            self.result = result
-        }
+        @Default(nil) public let result: String?
     }
 }
 

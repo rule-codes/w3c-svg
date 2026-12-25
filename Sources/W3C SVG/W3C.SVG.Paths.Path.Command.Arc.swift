@@ -1,8 +1,10 @@
 import Formatter
 public import Geometry
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Paths.Path.Command {
+    @Memberwise
     @frozen public struct Arc: Sendable, Equatable {
 
         public var rx: Double
@@ -16,23 +18,6 @@ extension W3C.SVG.Paths.Path.Command {
         public var sweepFlag: Bool
 
         public var end: W3C.SVG.SVGGeometry.Point<2>
-
-        public init(
-            rx: Double,
-            ry: Double,
-            xAxisRotation: Angle.Degree.Value<Double>,
-            largeArcFlag: Bool,
-            sweepFlag: Bool,
-            end: W3C.SVG.SVGGeometry.Point<2>
-        ) {
-            self.rx = rx
-            self.ry = ry
-            self.xAxisRotation = xAxisRotation
-            self.largeArcFlag = largeArcFlag
-            self.sweepFlag = sweepFlag
-            self.end = end
-        }
-
     }
 }
 

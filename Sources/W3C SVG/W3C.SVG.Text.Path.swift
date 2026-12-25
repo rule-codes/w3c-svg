@@ -1,38 +1,24 @@
 public import IETF_RFC_3987
+import Product_Macro
 public import W3C
 
 extension W3C.SVG.Text {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Path: W3C.SVG.Element, Sendable, Equatable {
 
-        public let href: IETF.RFC.`3987`.IRI.Reference?
+        @Default(nil) public let href: IETF.RFC.`3987`.IRI.Reference?
 
-        public let startOffset: W3C.SVG.Types.Length?
+        @Default(nil) public let startOffset: W3C.SVG.Types.Length?
 
-        public let method: Method?
+        @Default(nil) public let method: Method?
 
-        public let spacing: Spacing?
+        @Default(nil) public let spacing: Spacing?
 
-        public let side: Side?
+        @Default(nil) public let side: Side?
 
-        public let content: String?
-
-        public init(
-            href: IETF.RFC.`3987`.IRI.Reference? = nil,
-            startOffset: W3C.SVG.Types.Length? = nil,
-            method: Method? = nil,
-            spacing: Spacing? = nil,
-            side: Side? = nil,
-            content: String? = nil
-        ) {
-            self.href = href
-            self.startOffset = startOffset
-            self.method = method
-            self.spacing = spacing
-            self.side = side
-            self.content = content
-        }
+        @Default(nil) public let content: String?
     }
 }
 
