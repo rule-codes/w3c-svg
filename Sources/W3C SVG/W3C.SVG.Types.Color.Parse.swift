@@ -117,7 +117,7 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
             input = input[input.index(after: input.startIndex)...]
         }
 
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
 
         guard input.startIndex < input.endIndex,
             input[input.startIndex] == 0x28
@@ -126,21 +126,21 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
         }
         input = input[input.index(after: input.startIndex)...]
 
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         let r = try Self._parseInt(&input)
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         try Self._expectComma(&input)
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         let g = try Self._parseInt(&input)
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         try Self._expectComma(&input)
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         let b = try Self._parseInt(&input)
 
         if isRGBA {
-            Self._skipWS(&input)
+            W3C.SVG.Whitespace.skip(&input)
             try Self._expectComma(&input)
-            Self._skipWS(&input)
+            W3C.SVG.Whitespace.skip(&input)
 
             let alpha: Double
             do throws(W3C.SVG.Parse.Number<Input>.Failure) {
@@ -150,7 +150,7 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
             }
             let a = Swift.min(Swift.max(alpha, 0), 1)
 
-            Self._skipWS(&input)
+            W3C.SVG.Whitespace.skip(&input)
             guard input.startIndex < input.endIndex,
                 input[input.startIndex] == 0x29
             else {
@@ -161,7 +161,7 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
             return .rgba(r: r, g: g, b: b, a: a)
         }
 
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         guard input.startIndex < input.endIndex,
             input[input.startIndex] == 0x29
         else {
@@ -199,12 +199,4 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
         input = input[input.index(after: input.startIndex)...]
     }
 
-    @inlinable
-    package static func _skipWS(_ input: inout Input) {
-        while input.startIndex < input.endIndex {
-            let byte = input[input.startIndex]
-            guard byte == 0x20 || byte == 0x09 else { break }
-            input = input[input.index(after: input.startIndex)...]
-        }
-    }
 }

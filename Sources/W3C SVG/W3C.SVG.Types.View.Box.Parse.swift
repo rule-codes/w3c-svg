@@ -22,7 +22,7 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
 
     @inlinable
     public func parse(_ input: inout Input) throws(Failure) -> Output {
-        Self._skipWhitespaceAndComma(&input)
+        W3C.SVG.Whitespace.skip(commaIn: &input)
 
         guard input.startIndex < input.endIndex else { throw .expectedFourNumbers }
         let minX: Double
@@ -31,7 +31,7 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
         } catch {
             throw .numberError(error)
         }
-        Self._skipWhitespaceAndComma(&input)
+        W3C.SVG.Whitespace.skip(commaIn: &input)
 
         guard input.startIndex < input.endIndex else { throw .expectedFourNumbers }
         let minY: Double
@@ -40,7 +40,7 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
         } catch {
             throw .numberError(error)
         }
-        Self._skipWhitespaceAndComma(&input)
+        W3C.SVG.Whitespace.skip(commaIn: &input)
 
         guard input.startIndex < input.endIndex else { throw .expectedFourNumbers }
         let width: Double
@@ -49,7 +49,7 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
         } catch {
             throw .numberError(error)
         }
-        Self._skipWhitespaceAndComma(&input)
+        W3C.SVG.Whitespace.skip(commaIn: &input)
 
         guard input.startIndex < input.endIndex else { throw .expectedFourNumbers }
         let height: Double
@@ -64,23 +64,4 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
         return Output(minX: minX, minY: minY, width: width, height: height)
     }
 
-    @inlinable
-    package static func _skipWhitespaceAndComma(_ input: inout Input) {
-
-        while input.startIndex < input.endIndex {
-            let byte = input[input.startIndex]
-            guard byte == 0x20 || byte == 0x09 || byte == 0x0D || byte == 0x0A else { break }
-            input = input[input.index(after: input.startIndex)...]
-        }
-
-        if input.startIndex < input.endIndex && input[input.startIndex] == 0x2C {
-            input = input[input.index(after: input.startIndex)...]
-        }
-
-        while input.startIndex < input.endIndex {
-            let byte = input[input.startIndex]
-            guard byte == 0x20 || byte == 0x09 || byte == 0x0D || byte == 0x0A else { break }
-            input = input[input.index(after: input.startIndex)...]
-        }
-    }
 }

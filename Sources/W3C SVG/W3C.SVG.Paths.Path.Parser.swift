@@ -519,11 +519,9 @@ extension W3C.SVG.Paths.Path.Parser {
 
     private mutating func skipWhitespaceAndCommas() {
         while index < input.endIndex {
-            let char = input[index]
-            guard char == " " || char == "\t" || char == "\n" || char == "\r" || char == "," else {
-                break
-            }
-            index = input.index(after: index)
+            let byte = input.utf8[index]
+            guard W3C.SVG.Whitespace.contains(byte) || byte == 0x2C else { break }
+            index = input.utf8.index(after: index)
         }
     }
 }

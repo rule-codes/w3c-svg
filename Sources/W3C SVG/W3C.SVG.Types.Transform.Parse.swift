@@ -28,7 +28,7 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
         functions.reserveCapacity(Self._closeParenCount(in: input))
 
         while true {
-            Self._skipWS(&input)
+            W3C.SVG.Whitespace.skip(&input)
             guard input.startIndex < input.endIndex else { break }
 
             let byte = input[input.startIndex]
@@ -39,7 +39,7 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
             let fn = try Self._parseFunction(&input)
             functions.append(fn)
 
-            Self._skipWS(&input)
+            W3C.SVG.Whitespace.skip(&input)
             if input.startIndex < input.endIndex && input[input.startIndex] == 0x2C {
                 input = input[input.index(after: input.startIndex)...]
             }
@@ -66,7 +66,7 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
             || name.elementsEqual("skewx".utf8) || name.elementsEqual("skewy".utf8)
         guard isKnown else { throw .expectedFunction }
 
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
 
         guard input.startIndex < input.endIndex,
             input[input.startIndex] == 0x28
@@ -103,7 +103,7 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
             )
         }
 
-        Self._skipWS(&input)
+        W3C.SVG.Whitespace.skip(&input)
         guard input.startIndex < input.endIndex,
             input[input.startIndex] == 0x29
         else {
@@ -124,7 +124,7 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
 
     @inlinable
     package static func _parseOptionalArgument(_ input: inout Input) throws(Failure) -> Double? {
-        Self._skipWSAndComma(&input)
+        W3C.SVG.Whitespace.skip(commaIn: &input)
         guard input.startIndex < input.endIndex else { return nil }
         let byte = input[input.startIndex]
         let isStart =
@@ -149,21 +149,4 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
         return count
     }
 
-    @inlinable
-    package static func _skipWS(_ input: inout Input) {
-        while input.startIndex < input.endIndex {
-            let byte = input[input.startIndex]
-            guard byte == 0x20 || byte == 0x09 || byte == 0x0D || byte == 0x0A else { break }
-            input = input[input.index(after: input.startIndex)...]
-        }
-    }
-
-    @inlinable
-    package static func _skipWSAndComma(_ input: inout Input) {
-        Self._skipWS(&input)
-        if input.startIndex < input.endIndex && input[input.startIndex] == 0x2C {
-            input = input[input.index(after: input.startIndex)...]
-        }
-        Self._skipWS(&input)
-    }
 }
