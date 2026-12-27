@@ -69,7 +69,7 @@ extension W3C.SVG.Paths.Path.Serializer {
         let rotationDegrees = arc.orientation.angle.underlying * 180 / .pi
 
         let sweepRaw = arc.sweep.underlying
-        let largeArcFlag = abs(sweepRaw) > .pi
+        let largeArcFlag = sweepRaw.magnitude > .pi
         let sweepFlag = sweepRaw > 0
 
         let rx = arc.semiaxes.major.value.formatted(Formatter.Number())

@@ -165,3 +165,99 @@ extension `W3C.SVG.Paths.Path.Parser Tests` {
         }
     }
 }
+
+extension `W3C.SVG.Paths.Path.Parser Tests` {
+    @Suite
+    struct `Lines, numbers and what is written` {
+        private typealias Geometry = W3C.SVG.SVGGeometry
+
+        private static func written(_ pathData: String) throws -> String {
+            W3C.SVG.Paths.Path.Serializer.serialize(try W3C.SVG.Paths.Path.Parser.parse(pathData))
+        }
+
+        private static func written(_ segment: Geometry.Path.Segment) -> String {
+            W3C.SVG.Paths.Path.Serializer.serialize(
+                Geometry.Path(subpaths: [.init(start: .init(x: 1, y: 0), segments: [segment], isClosed: false)])
+            )
+        }
+
+        @Test
+        func `horizontal and vertical lines keep the other coordinate`() throws {
+            #expect(try Self.written("M 1 2 H 5 V 6") == "M1,2 L5,2 L5,6")
+            #expect(try Self.written("M 1 2 h 5 v 6") == "M1,2 L6,2 L6,8")
+        }
+
+        @Test
+        func `more pairs after a moveto are lines`() throws {
+            #expect(try Self.written("M 1 2 3 4 5 6") == "M1,2 L3,4 L5,6")
+            #expect(try Self.written("m 1 2 3 4") == "M1,2 L4,6")
+        }
+
+        @Test
+        func `a closed subpath is followed by the next one, from its start`() throws {
+            #expect(try Self.written("M 1 2 L 3 4 Z l 1 1 M 7 8 L 9 9") == "M1,2 L3,4 Z M1,2 L2,3 M7,8 L9,9")
+        }
+
+        @Test
+        func `numbers may touch and may leave out a digit before or after the point`() throws {
+            #expect(try Self.written("M.5.25L-1-2+3,4.") == "M0.5,0.25 L-1,-2 L3,4")
+        }
+
+        @Test
+        func `an exponent sign without digits is not part of the number`() {
+            #expect(throws: W3C.SVG.Paths.Path.Parser.Error(offset: 5)) {
+                try W3C.SVG.Paths.Path.Parser.parseToCommands("M 0 1e-")
+            }
+        }
+
+        @Test
+        func `path data that ends before an arc flag is refused`() {
+            #expect(throws: W3C.SVG.Paths.Path.Parser.Error(offset: 8)) {
+                try W3C.SVG.Paths.Path.Parser.parseToCommands("M 0 0 A 1 1 0")
+            }
+        }
+
+        @Test
+        func `an arc of more than half a turn is written with the large flag, against the clock without the sweep flag`() throws {
+            let large = try #require(try W3C.SVG.Paths.Path.Parser.parseToCommands(try Self.written("M 0 0 A 10 10 0 1 0 10 10")).last)
+            guard case .arc(let arc) = large else {
+                Issue.record("expected an arc, got \(large)")
+                return
+            }
+            #expect(arc.largeArcFlag)
+            #expect(arc.sweepFlag == false)
+        }
+
+        @Test
+        func `numbers too large for the geometry do not stop the program`() throws {
+            for value in ["1e999", "-1e999", "1e308", "1e-320"] {
+                let path = try W3C.SVG.Paths.Path.Parser.parse("M0 0A\(value) \(value) \(value) 1 0 \(value) 1L\(value) \(value)")
+                #expect(W3C.SVG.Paths.Path.Serializer.serialize(path).hasPrefix("M0,0 "))
+            }
+        }
+
+        @Test
+        func `a curve of each degree is written with its own letter, and a single point with none`() {
+            #expect(Self.written(.bezier(.init(point: .init(x: 1, y: 0)))) == "M1,0 ")
+            #expect(Self.written(.bezier(.init(start: .init(x: 1, y: 0), end: .init(x: 2, y: 3)))) == "M1,0 L2,3")
+        }
+
+        @Test
+        func `a circular arc is written as one curve for each quarter turn`() throws {
+            let arc = try #require(Geometry.Arc(center: .init(x: 0, y: 0), radius: 1, start: .init(_unchecked: 0), end: .init(_unchecked: .pi)))
+            let commands = try W3C.SVG.Paths.Path.Parser.parseToCommands(Self.written(.arc(arc)))
+            #expect(commands.count == 3)
+            guard case .cubicBezier(let first) = commands[1], case .cubicBezier(let second) = commands[2] else {
+                Issue.record("expected two cubic curves, got \(commands)")
+                return
+            }
+            #expect(abs(first.end.x.underlying) < 1e-9 && abs(first.end.y.underlying - 1) < 1e-9)
+            #expect(abs(second.end.x.underlying + 1) < 1e-9 && abs(second.end.y.underlying) < 1e-9)
+        }
+
+        @Test
+        func `a path without data or geometry has no path data`() {
+            #expect(W3C.SVG.Paths.Path().d == nil)
+        }
+    }
+}

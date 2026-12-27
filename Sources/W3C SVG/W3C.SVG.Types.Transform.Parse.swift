@@ -78,36 +78,29 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
         let result: Function
 
         if name.elementsEqual("translate".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 1, maximum: 2)
-            result = .translate(tx: args[0], ty: args.count > 1 ? args[1] : 0)
+            let tx = try Self._parseArgument(&input)
+            result = .translate(tx: tx, ty: try Self._parseOptionalArgument(&input) ?? 0)
         } else if name.elementsEqual("rotate".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 1, maximum: 3)
-            result = .rotate(
-                angle: args[0],
-                cx: args.count > 1 ? args[1] : 0,
-                cy: args.count > 2 ? args[2] : 0
-            )
+            let angle = try Self._parseArgument(&input)
+            let cx = try Self._parseOptionalArgument(&input)
+            let cy = cx == nil ? nil : try Self._parseOptionalArgument(&input)
+            result = .rotate(angle: angle, cx: cx ?? 0, cy: cy ?? 0)
         } else if name.elementsEqual("scale".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 1, maximum: 2)
-            result = .scale(sx: args[0], sy: args.count > 1 ? args[1] : args[0])
+            let sx = try Self._parseArgument(&input)
+            result = .scale(sx: sx, sy: try Self._parseOptionalArgument(&input) ?? sx)
         } else if name.elementsEqual("skewx".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 1, maximum: 1)
-            result = .skewX(angle: args[0])
+            result = .skewX(angle: try Self._parseArgument(&input))
         } else if name.elementsEqual("skewy".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 1, maximum: 1)
-            result = .skewY(angle: args[0])
-        } else if name.elementsEqual("matrix".utf8) {
-            let args = try Self._parseArgs(&input, minimum: 6, maximum: 6)
-            result = .matrix(
-                a: args[0],
-                b: args[1],
-                c: args[2],
-                d: args[3],
-                e: args[4],
-                f: args[5]
-            )
+            result = .skewY(angle: try Self._parseArgument(&input))
         } else {
-            throw .expectedFunction
+            result = .matrix(
+                a: try Self._parseArgument(&input),
+                b: try Self._parseArgument(&input),
+                c: try Self._parseArgument(&input),
+                d: try Self._parseArgument(&input),
+                e: try Self._parseArgument(&input),
+                f: try Self._parseArgument(&input)
+            )
         }
 
         Self._skipWS(&input)
@@ -122,37 +115,27 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
     }
 
     @inlinable
-    package static func _parseArgs(
-        _ input: inout Input,
-        minimum: Int,
-        maximum: Int
-    ) throws(Failure) -> [Double] {
-        var args: [Double] = []
-        args.reserveCapacity(maximum)
-
-        for i in 0..<maximum {
-            Self._skipWSAndComma(&input)
-
-            guard input.startIndex < input.endIndex else { break }
-            let byte = input[input.startIndex]
-            let isStart =
-                (byte >= 0x30 && byte <= 0x39)
-                || byte == 0x2D || byte == 0x2B || byte == 0x2E
-            guard isStart else {
-                if i >= minimum { break }
-                throw .numberError(.expectedDigit)
-            }
-
-            let value: Double
-            do throws(W3C.SVG.Parse.Number<Input>.Failure) {
-                value = try W3C.SVG.Parse.Number<Input>().parse(&input)
-            } catch {
-                throw .numberError(error)
-            }
-            args.append(value)
+    package static func _parseArgument(_ input: inout Input) throws(Failure) -> Double {
+        guard let value = try Self._parseOptionalArgument(&input) else {
+            throw .numberError(.expectedDigit)
         }
+        return value
+    }
 
-        return args
+    @inlinable
+    package static func _parseOptionalArgument(_ input: inout Input) throws(Failure) -> Double? {
+        Self._skipWSAndComma(&input)
+        guard input.startIndex < input.endIndex else { return nil }
+        let byte = input[input.startIndex]
+        let isStart =
+            (byte >= 0x30 && byte <= 0x39)
+            || byte == 0x2D || byte == 0x2B || byte == 0x2E
+        guard isStart else { return nil }
+        do throws(W3C.SVG.Parse.Number<Input>.Failure) {
+            return try W3C.SVG.Parse.Number<Input>().parse(&input)
+        } catch {
+            throw .numberError(error)
+        }
     }
 
     @inlinable

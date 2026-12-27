@@ -24,6 +24,13 @@ extension `SVG.Context Tests` {
         }
 
         @Test
+        func `a rectangle of negative size has no rect element, and one without size has`() {
+            #expect(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: -30, height: 40).svg.element == nil)
+            #expect(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: 30, height: -40).svg.element == nil)
+            #expect(W3C.SVG.SVGGeometry.Rectangle(x: 1, y: 2, width: 0, height: 0).svg.element != nil)
+        }
+
+        @Test
         func `an unrotated ellipse maps the semi-major axis to rx`() {
             let ellipse = W3C.SVG.SVGGeometry.Ellipse(cx: 100, cy: 50, rx: 80, ry: 40)
             let element = ellipse.svg.element

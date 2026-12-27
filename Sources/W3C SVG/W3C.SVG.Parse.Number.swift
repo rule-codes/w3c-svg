@@ -79,12 +79,12 @@ extension W3C.SVG.Parse.Number: Parsing {
                     }
                 }
 
-                var exp = 0
+                var exp: UInt = 0
                 var hasExponentDigits = false
                 while input.startIndex < input.endIndex {
                     let d = input[input.startIndex]
                     guard d >= 0x30 && d <= 0x39 else { break }
-                    if exp < 400 { exp = exp * 10 + Int(d &- 0x30) }
+                    if exp < 400 { exp = exp &* 10 &+ UInt(d &- 0x30) }
                     input = input[input.index(after: input.startIndex)...]
                     hasExponentDigits = true
                 }
@@ -97,7 +97,7 @@ extension W3C.SVG.Parse.Number: Parsing {
                     var divisor: Double = 1
                     for _ in 0..<exp { divisor *= 10 }
                     value /= divisor
-                } else {
+                } else if value > 0 {
                     var multiplier: Double = 1
                     for _ in 0..<exp { multiplier *= 10 }
                     value *= multiplier

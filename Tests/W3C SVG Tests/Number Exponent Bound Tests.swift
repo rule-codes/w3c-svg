@@ -81,9 +81,33 @@ extension `Number Exponent Bound Tests` {
         }
 
         @Test
+        func `the largest exponent that is read in full is not wrapped`() throws {
+            #expect(try Self.number("1e3999") == .infinity)
+            #expect(try Self.number("1e-3999") == 0)
+        }
+
+        @Test
+        func `zero stays zero whatever its exponent`() throws {
+            #expect(try Self.number("0e400") == 0)
+            #expect(try Self.number("0e-400") == 0)
+        }
+
+        @Test
+        func `a number may have a sign and leaves an exponent marker without digits unread`() throws {
+            #expect(try Self.number("+1.25") == 1.25)
+            #expect(try Self.number("1e+2") == 100)
+            for (text, value) in [("2em", 2.0), ("-2e", -2), ("-2e-", -2)] {
+                var input = ByteSlice(text)
+                #expect(try W3C.SVG.Parse.Number<ByteSlice>().parse(&input) == value)
+                #expect(input.start == text.utf8.count - (text.hasSuffix("-") ? 2 : text.hasSuffix("m") ? 2 : 1))
+            }
+        }
+
+        @Test
         func `an ordinary exponent is exact`() throws {
             #expect(try Self.number("1.5e3") == 1500)
             #expect(try Self.number("25e-2") == 0.25)
+            #expect(try Self.number("1.0625e10") == 10_625_000_000)
         }
 
         @Test

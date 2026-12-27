@@ -79,3 +79,31 @@ extension `W3C.SVG.Types.Color.Parse Tests` {
         }
     }
 }
+
+extension `W3C.SVG.Types.Color.Parse Tests` {
+    @Suite
+    struct `Refused and partly read colors` {
+        private typealias Failure = W3C.SVG.Types.Color.Parse<ByteSlice>.Failure
+
+        @Test(arguments: [
+            ("", Failure.empty), ("12", .empty), ("r", .expectedOpenParen), ("red", .expectedOpenParen), ("rgb", .expectedOpenParen),
+            ("rgb 1", .expectedOpenParen), ("rgb(", .expectedNumber), ("rgb(x", .expectedNumber), ("rgb(1", .expectedComma),
+            ("rgb(1 2", .expectedComma), ("rgb(1,2,3", .expectedCloseParen), ("rgb(1,2,3 4", .expectedCloseParen),
+            ("rgba(1,2,3)", .expectedComma), ("rgba(1,2,3,", .expectedNumber), ("rgba(1,2,3,4", .expectedCloseParen),
+            ("rgba(1,2,3,4 5", .expectedCloseParen),
+        ])
+        private func `a color that breaks off or goes wrong says what was expected`(text: String, error: Failure) {
+            #expect(throws: error) {
+                var input = ByteSlice(text)
+                _ = try W3C.SVG.Types.Color.Parse<ByteSlice>().parse(&input)
+            }
+        }
+
+        @Test(arguments: [("#abc;", 4), ("rgb (1,2,3);", 11), ("teal;", 4), ("RGB( 1 ,\t2 , 3 );", 16), ("rgba(1 , 2 , 3 , 0.5 );", 22)])
+        func `reading stops right after the color`(text: String, end: Int) throws {
+            var input = ByteSlice(text)
+            _ = try W3C.SVG.Types.Color.Parse<ByteSlice>().parse(&input)
+            #expect(input.start == end)
+        }
+    }
+}

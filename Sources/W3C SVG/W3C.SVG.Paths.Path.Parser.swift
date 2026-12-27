@@ -443,7 +443,6 @@ extension W3C.SVG.Paths.Path.Parser {
     }
 
     private mutating func parsePoint(isRelative: Bool) -> W3C.SVG.SVGGeometry.Point<2>? {
-        skipWhitespaceAndCommas()
         guard let x = parseNumber(), let y = parseNumber() else { return nil }
         guard isRelative else {
             return W3C.SVG.SVGGeometry.Point<2>(
@@ -465,50 +464,43 @@ extension W3C.SVG.Paths.Path.Parser {
 
     private mutating func skipDigits() -> Bool {
         let digitsStart = index
-        while index < input.endIndex && Self.isDigit(input[index]) {
+        while index < input.endIndex {
+            guard Self.isDigit(input[index]) else { break }
             index = input.index(after: index)
         }
         return index > digitsStart
+    }
+
+    private mutating func skip(_ first: Character, or second: Character? = nil) -> Bool {
+        guard index < input.endIndex else { return false }
+        let character = input[index]
+        guard character == first || character == second else { return false }
+        index = input.index(after: index)
+        return true
     }
 
     private mutating func parseNumber() -> Double? {
         skipWhitespaceAndCommas()
         let startIdx = index
 
-        if index < input.endIndex && (input[index] == "-" || input[index] == "+") {
-            index = input.index(after: index)
-        }
+        _ = skip("-", or: "+")
 
         var hasDigits = skipDigits()
 
-        if index < input.endIndex && input[index] == "." {
-            index = input.index(after: index)
-            if skipDigits() { hasDigits = true }
-        }
+        if skip("."), skipDigits() { hasDigits = true }
 
         guard hasDigits else {
             index = startIdx
             return nil
         }
 
-        if index < input.endIndex && (input[index] == "e" || input[index] == "E") {
-            let exponentStart = index
-            index = input.index(after: index)
-
-            if index < input.endIndex && (input[index] == "-" || input[index] == "+") {
-                index = input.index(after: index)
-            }
-
-            if skipDigits() == false {
-                index = exponentStart
-            }
+        let exponentStart = index
+        if skip("e", or: "E") {
+            _ = skip("-", or: "+")
+            if skipDigits() == false { index = exponentStart }
         }
 
-        guard let value = Double(String(input[startIdx..<index])) else {
-            index = startIdx
-            return nil
-        }
-        return value
+        return Double(String(input[startIdx..<index]))
     }
 
     private mutating func parseFlag() -> Bool? {

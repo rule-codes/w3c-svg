@@ -26,6 +26,13 @@ struct `W3C.SVG.Types.Length.Parse Tests` {
     }
 
     @Test
+    func `one letter after the number is no unit`() throws {
+        var input = ByteSlice("10p")
+        #expect(try Parse().parse(&input) == .number(10))
+        #expect(input.start == 2)
+    }
+
+    @Test
     func `a length without digits is refused`() {
         #expect(throws: Parse.Error.numberError(.expectedDigit)) {
             var input = ByteSlice("px")
