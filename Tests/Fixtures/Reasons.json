@@ -1,0 +1,58 @@
+[
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift failure index",
+    "digest": "b88495a6d6ca43ef-9a0034cfeea05bc8",
+    "claim": "safe",
+    "reason": "`index` starts as `input.startIndex` in `init` and is only set to `input.index(after:)` behind `index < input.endIndex` or back to an earlier value of itself; `input` is never written after `init`. So both indices are positions of this text, its end at most.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift parseNumber index",
+    "digest": "15f0126e19fa0a0d-b75d41dd1c805bab",
+    "claim": "safe",
+    "reason": "`startIdx` is a copy of `index`, and after it `index` is only moved on by `skip` and `skipDigits`, both behind `index < input.endIndex`, or set back to `exponentStart`, which is read later than `startIdx`. Both ends are positions of `input`.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift parseNumber range",
+    "digest": "2dbfcb66222e7225-b75d41dd1c805bab",
+    "claim": "safe",
+    "reason": "`startIdx` is a copy of `index`, and after it `skip` and `skipDigits` only move `index` on; the one step back is to `exponentStart`, which is read later than `startIdx`. So the lower end is never past the upper.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Text.Font.Family.swift description unseen",
+    "digest": "c88d472b4b6e0958-171328a283c81ee2",
+    "claim": "safe",
+    "reason": "The standard library's replacing takes every text: it is handed the name of the case `named`, any String, and two constants, of which the one searched for, a single quote, is not empty.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Types.Color.Parse.swift parse range",
+    "digest": "e363bbfeb50d37d3-b08efa9dddd78f3e",
+    "claim": "safe",
+    "reason": "`hexStart` is `input.startIndex` after the number sign, and the loop below it only sets `input` to its own part from `input.index(after: input.startIndex)` on, so the start never moves back.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Types.Transform.Parse.swift W3C.SVG.Types.Transform.Parse._closeParenCount condition",
+    "digest": "0939c083290dcc44",
+    "claim": "unnoticeable",
+    "reason": "The count is only handed to `reserveCapacity` in `parse`: another count makes the list of functions grow once more or hold more room, and the functions read stay the same.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Types.Transform.Parse.swift W3C.SVG.Types.Transform.Parse._closeParenCount comparison",
+    "digest": "586c7f59e9f8cfcb",
+    "claim": "unnoticeable",
+    "reason": "The count is only handed to `reserveCapacity` in `parse`: another count makes the list of functions grow once more or hold more room, and the functions read stay the same.",
+    "writer": 9665
+  },
+  {
+    "place": "Sources/W3C SVG/W3C.SVG.Types.Transform.Parse.swift W3C.SVG.Types.Transform.Parse._closeParenCount result",
+    "digest": "9928340afa80e602",
+    "claim": "unnoticeable",
+    "reason": "The count is only handed to `reserveCapacity` in `parse`: another count makes the list of functions grow once more or hold more room, and the functions read stay the same.",
+    "writer": 9665
+  }
+]
