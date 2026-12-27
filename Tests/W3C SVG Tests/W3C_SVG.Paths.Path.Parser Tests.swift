@@ -57,6 +57,9 @@ extension `W3C.SVG.Paths.Path.Parser Tests` {
             #expect(throws: W3C.SVG.Paths.Path.Parser.Error(offset: 2)) {
                 try W3C.SVG.Paths.Path.Parser.parseToCommands("M ٣ 0")
             }
+            #expect(throws: W3C.SVG.Paths.Path.Parser.Error(offset: 9)) {
+                try W3C.SVG.Paths.Path.Parser.parseToCommands("M 0 0 H 1٣")
+            }
         }
 
         @Test
@@ -245,7 +248,10 @@ extension `W3C.SVG.Paths.Path.Parser Tests` {
         @Test
         func `a circular arc is written as one curve for each quarter turn`() throws {
             let arc = try #require(Geometry.Arc(center: .init(x: 0, y: 0), radius: 1, start: .init(_unchecked: 0), end: .init(_unchecked: .pi)))
-            let commands = try W3C.SVG.Paths.Path.Parser.parseToCommands(Self.written(.arc(arc)))
+            let written = Self.written(.arc(arc))
+            #expect(written.split(separator: "C", omittingEmptySubsequences: false).map { $0.last == " " } == [true, true, false])
+            #expect(written.contains("  ") == false)
+            let commands = try W3C.SVG.Paths.Path.Parser.parseToCommands(written)
             #expect(commands.count == 3)
             guard case .cubicBezier(let first) = commands[1], case .cubicBezier(let second) = commands[2] else {
                 Issue.record("expected two cubic curves, got \(commands)")
