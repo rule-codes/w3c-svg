@@ -28,7 +28,7 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
 
         if first == 0x23 {
             input = input[input.index(after: input.startIndex)...]
-            let hexStart = input.startIndex
+            let digits = input
             var count = 0
             while input.startIndex < input.endIndex {
                 let byte = input[input.startIndex]
@@ -41,14 +41,10 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
                 count += 1
             }
             guard count == 3 || count == 4 || count == 6 || count == 8 else { throw .invalidHex }
-            return .hex(input[hexStart..<input.startIndex])
+            return .hex(digits[digits.startIndex..<input.startIndex])
         }
 
-        if (first | 0x20) == 0x72 {
-            return try Self._parseRGBFunction(&input)
-        }
-
-        let nameStart = input.startIndex
+        let word = input
         while input.startIndex < input.endIndex {
             let byte = input[input.startIndex]
             let isAlpha =
@@ -58,9 +54,15 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
             input = input[input.index(after: input.startIndex)...]
         }
 
-        guard nameStart < input.startIndex else { throw .empty }
-        let name = input[nameStart..<input.startIndex]
+        guard word.startIndex < input.startIndex else { throw .empty }
+        let name = word[word.startIndex..<input.startIndex]
 
+        if Self._isKeyword(name, 0x72, 0x67, 0x62) {
+            return try Self._parseRGBFunction(&input, requiresAlpha: false)
+        }
+        if Self._isKeyword(name, 0x72, 0x67, 0x62, 0x61) {
+            return try Self._parseRGBFunction(&input, requiresAlpha: true)
+        }
         if Self._isKeyword(
             name,
             0x63,
@@ -97,106 +99,71 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
     }
 
     @inlinable
-    package static func _parseRGBFunction(_ input: inout Input) throws(Failure) -> Output {
+    package static func _parseRGBFunction(_ input: inout Input, requiresAlpha: Bool) throws(Failure) -> Output {
+        W3C.SVG.Whitespace.skip(&input)
+        guard Self._skip(0x28, in: &input) else { throw .expectedOpenParen }
 
-        for expected: UInt8 in [0x72, 0x67, 0x62] {
-            guard input.startIndex < input.endIndex else {
-                throw .expectedOpenParen
-            }
-            guard (input[input.startIndex] | 0x20) == expected else {
-                throw .expectedOpenParen
-            }
-            input = input[input.index(after: input.startIndex)...]
+        W3C.SVG.Whitespace.skip(&input)
+        let r = try Self._parseChannel(&input)
+        W3C.SVG.Whitespace.skip(&input)
+        let isCommaSeparated = Self._skip(0x2C, in: &input)
+        let g = try Self._parseNextChannel(&input, afterComma: isCommaSeparated)
+        W3C.SVG.Whitespace.skip(&input)
+        if isCommaSeparated {
+            guard Self._skip(0x2C, in: &input) else { throw .expectedComma }
         }
-
-        var isRGBA = false
-        if input.startIndex < input.endIndex
-            && (input[input.startIndex] | 0x20) == 0x61
-        {
-            isRGBA = true
-            input = input[input.index(after: input.startIndex)...]
-        }
+        let b = try Self._parseNextChannel(&input, afterComma: isCommaSeparated)
 
         W3C.SVG.Whitespace.skip(&input)
-
-        guard input.startIndex < input.endIndex,
-            input[input.startIndex] == 0x28
-        else {
-            throw .expectedOpenParen
-        }
-        input = input[input.index(after: input.startIndex)...]
-
-        W3C.SVG.Whitespace.skip(&input)
-        let r = try Self._parseInt(&input)
-        W3C.SVG.Whitespace.skip(&input)
-        try Self._expectComma(&input)
-        W3C.SVG.Whitespace.skip(&input)
-        let g = try Self._parseInt(&input)
-        W3C.SVG.Whitespace.skip(&input)
-        try Self._expectComma(&input)
-        W3C.SVG.Whitespace.skip(&input)
-        let b = try Self._parseInt(&input)
-
-        if isRGBA {
+        var alpha: Double?
+        if Self._skip(isCommaSeparated ? 0x2C : 0x2F, in: &input) {
             W3C.SVG.Whitespace.skip(&input)
-            try Self._expectComma(&input)
+            alpha = Swift.min(Swift.max(try Self._parseComponent(&input, whole: 1), 0), 1)
             W3C.SVG.Whitespace.skip(&input)
-
-            let alpha: Double
-            do throws(W3C.SVG.Parse.Number<Input>.Failure) {
-                alpha = try W3C.SVG.Parse.Number<Input>().parse(&input)
-            } catch {
-                throw .expectedNumber
-            }
-            let a = Swift.min(Swift.max(alpha, 0), 1)
-
-            W3C.SVG.Whitespace.skip(&input)
-            guard input.startIndex < input.endIndex,
-                input[input.startIndex] == 0x29
-            else {
-                throw .expectedCloseParen
-            }
-            input = input[input.index(after: input.startIndex)...]
-
-            return .rgba(r: r, g: g, b: b, a: a)
-        }
-
-        W3C.SVG.Whitespace.skip(&input)
-        guard input.startIndex < input.endIndex,
-            input[input.startIndex] == 0x29
-        else {
-            throw .expectedCloseParen
-        }
-        input = input[input.index(after: input.startIndex)...]
-
-        return .rgb(r: r, g: g, b: b)
-    }
-
-    @inlinable
-    package static func _parseInt(_ input: inout Input) throws(Failure) -> Int {
-        var value = 0
-        var digits = 0
-        while input.startIndex < input.endIndex {
-            let byte = input[input.startIndex]
-            guard byte >= 0x30 && byte <= 0x39 else { break }
-            let shifted = value.multipliedReportingOverflow(by: 10)
-            let sum = shifted.partialValue.addingReportingOverflow(Int(byte &- 0x30))
-            value = shifted.overflow || sum.overflow ? Int.max : sum.partialValue
-            input = input[input.index(after: input.startIndex)...]
-            digits += 1
-        }
-        guard digits > 0 else { throw .expectedNumber }
-        return Swift.min(value, 255)
-    }
-
-    @inlinable
-    package static func _expectComma(_ input: inout Input) throws(Failure) {
-        guard input.startIndex < input.endIndex,
-            input[input.startIndex] == 0x2C
-        else {
+        } else if requiresAlpha {
             throw .expectedComma
         }
+
+        guard Self._skip(0x29, in: &input) else { throw .expectedCloseParen }
+
+        guard let alpha else { return .rgb(r: r, g: g, b: b) }
+        return .rgba(r: r, g: g, b: b, a: alpha)
+    }
+
+    @inlinable
+    package static func _skip(_ byte: UInt8, in input: inout Input) -> Bool {
+        guard input.startIndex < input.endIndex, input[input.startIndex] == byte else { return false }
         input = input[input.index(after: input.startIndex)...]
+        return true
+    }
+
+    @inlinable
+    package static func _parseNextChannel(_ input: inout Input, afterComma: Bool) throws(Failure) -> Int {
+        W3C.SVG.Whitespace.skip(&input)
+        if !afterComma {
+            guard input.startIndex < input.endIndex else { throw .expectedComma }
+            let byte = input[input.startIndex]
+            guard (byte >= 0x30 && byte <= 0x39) || byte == 0x2B || byte == 0x2D || byte == 0x2E else { throw .expectedComma }
+        }
+        return try Self._parseChannel(&input)
+    }
+
+    @inlinable
+    package static func _parseChannel(_ input: inout Input) throws(Failure) -> Int {
+        let value = try Self._parseComponent(&input, whole: 255)
+        return Int(Swift.min(Swift.max(value, 0), 255).rounded())
+    }
+
+    @inlinable
+    package static func _parseComponent(_ input: inout Input, whole: Double) throws(Failure) -> Double {
+        let value: Double
+        do throws(W3C.SVG.Parse.Number<Input>.Failure) {
+            value = try W3C.SVG.Parse.Number<Input>().parse(&input)
+        } catch {
+            throw .expectedNumber
+        }
+        guard Self._skip(0x25, in: &input) else { return value }
+        return value * whole / 100
     }
 
 }

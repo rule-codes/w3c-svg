@@ -47,6 +47,11 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Parser"]),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
+        .package(url: "https://github.com/rule-codes/process", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
         .target(
@@ -64,6 +69,8 @@ let package = Package(
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "ASCII Grammar", package: "ascii"),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(
@@ -77,6 +84,12 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Angle", package: "angle"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "File System Test Support", package: "file-system"),
+                .product(name: "Process", package: "process"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "W3C XML", package: "w3c-xml"),
             ]
         ),
     ],

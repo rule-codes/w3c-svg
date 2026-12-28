@@ -31,7 +31,7 @@
     "place": "Sources/W3C SVG/W3C.SVG.Types.Color.Parse.swift parse range",
     "digest": "e363bbfeb50d37d3-b08efa9dddd78f3e",
     "claim": "safe",
-    "reason": "`hexStart` is `input.startIndex` after the number sign, and the loop below it only sets `input` to its own part from `input.index(after: input.startIndex)` on, so the start never moves back.",
+    "reason": "`digits` is `input` as it stands after the number sign, and the loop below only sets `input` to its own part from `input.index(after: input.startIndex)` on, so both ends are positions of `digits`.",
     "writer": 9665
   },
   {
