@@ -1,15 +1,25 @@
 # w3c-svg
 
+An independent implementation of W3C SVG. Not affiliated with, endorsed by or certified by the W3C.
+
 Use this package when you need the SVG 2 element and attribute values as Swift types, or need to read SVG path data, lengths, colors, transforms and view boxes from text.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/w3c-svg", branch: "main")`
 - `.product(name: "W3C SVG", package: "w3c-svg")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
