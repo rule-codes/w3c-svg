@@ -5,7 +5,7 @@ extension W3C.SVG.Filters {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct DisplacementMap: W3C.SVG.Element, Sendable, Equatable {
+    public struct DisplacementMap: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let `in`: Input?
 

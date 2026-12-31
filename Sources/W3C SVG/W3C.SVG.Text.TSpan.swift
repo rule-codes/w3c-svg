@@ -5,7 +5,7 @@ extension W3C.SVG.Text {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct TSpan: W3C.SVG.Element, Sendable, Equatable {
+    public struct TSpan: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let x: W3C.SVG.SVGGeometry.X?
 

@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Animation {
-    @frozen public struct Splines: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Splines: Equatable, CustomStringConvertible {
 
         public let splines: [Spline]
 

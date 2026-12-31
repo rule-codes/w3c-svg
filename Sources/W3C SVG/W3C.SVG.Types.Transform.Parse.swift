@@ -150,3 +150,6 @@ extension W3C.SVG.Types.Transform.Parse: Parsing {
     }
 
 }
+
+extension W3C.SVG.Types.Transform.Parse: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Types.Transform.Parse: Swift.Hashable where Input: Swift.Hashable {}

@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.Embedded {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct ForeignObject: W3C.SVG.Element, Sendable, Equatable {
+    public struct ForeignObject: W3C.SVG.Element, Equatable {
 
         public let x: W3C.SVG.SVGGeometry.X?
 

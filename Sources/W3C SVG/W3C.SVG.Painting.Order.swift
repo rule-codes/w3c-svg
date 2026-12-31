@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.Painting {
-    @frozen public struct Order: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Order: Equatable, CustomStringConvertible {
 
         public let layers: [Layer]
 

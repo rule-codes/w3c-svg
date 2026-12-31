@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.Paint.Stop {
 
-    @frozen public struct Offset: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Offset: Hashable, CustomStringConvertible {
 
         public let value: Double
 

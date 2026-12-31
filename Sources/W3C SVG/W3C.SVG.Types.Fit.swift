@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.Types {
-    @frozen public struct Fit: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Fit: Equatable, CustomStringConvertible {
 
         public let align: Align
 

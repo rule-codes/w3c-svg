@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Animation.Motion {
-    @frozen public enum Rotate: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Rotate: Equatable, CustomStringConvertible {
 
         case auto
 

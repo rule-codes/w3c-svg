@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.SVG.Text {
-    @frozen public enum Spacing: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Spacing: Equatable, CustomStringConvertible {
 
         case normal
 

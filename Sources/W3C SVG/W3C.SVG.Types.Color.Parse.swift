@@ -167,3 +167,6 @@ extension W3C.SVG.Types.Color.Parse: Parsing {
     }
 
 }
+
+extension W3C.SVG.Types.Color.Parse: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Types.Color.Parse: Swift.Hashable where Input: Swift.Hashable {}

@@ -12,3 +12,6 @@ extension W3C.SVG.Types.Color.Parse {
         case named(Input)
     }
 }
+
+extension W3C.SVG.Types.Color.Parse.Output: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Types.Color.Parse.Output: Swift.Hashable where Input: Swift.Hashable {}

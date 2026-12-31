@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.Painting.Line {
 
-    @frozen public enum Dashes: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Dashes: Equatable, CustomStringConvertible {
 
         case none
 

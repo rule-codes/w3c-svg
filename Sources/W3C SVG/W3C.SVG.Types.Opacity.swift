@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.Types {
 
-    @frozen public struct Opacity: Sendable, Hashable, CustomStringConvertible {
+    @frozen public struct Opacity: Hashable, CustomStringConvertible {
 
         public let value: Double
 

@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.Shapes {
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct Line: Sendable, Hashable {
+    public struct Line: Hashable {
 
         public let segment: W3C.SVG.SVGGeometry.LineSegment
 

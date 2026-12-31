@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Animation {
-    @frozen public enum RepeatCount: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum RepeatCount: Equatable, CustomStringConvertible {
 
         case count(Double)
 

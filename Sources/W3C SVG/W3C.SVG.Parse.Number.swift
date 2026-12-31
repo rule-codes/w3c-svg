@@ -101,3 +101,6 @@ extension W3C.SVG.Parse.Number: Parsing {
         }
     }
 }
+
+extension W3C.SVG.Parse.Number: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Parse.Number: Swift.Hashable where Input: Swift.Hashable {}

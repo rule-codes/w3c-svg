@@ -4,7 +4,7 @@ public import W3C
 extension W3C.SVG.Animation {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct MPath: W3C.SVG.Element, Sendable, Equatable {
+    public struct MPath: W3C.SVG.Element, Equatable {
 
         public let href: IETF.RFC.`3987`.IRI.Reference?
 

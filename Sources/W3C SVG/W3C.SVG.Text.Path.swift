@@ -6,7 +6,7 @@ extension W3C.SVG.Text {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct Path: W3C.SVG.Element, Sendable, Equatable {
+    public struct Path: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let href: IETF.RFC.`3987`.IRI.Reference?
 

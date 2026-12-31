@@ -12,3 +12,5 @@ extension W3C.SVG.Types.Transform.Parse {
         case matrix(a: Double, b: Double, c: Double, d: Double, e: Double, f: Double)
     }
 }
+
+extension W3C.SVG.Types.Transform.Parse.Function: Swift.Hashable where Input: Swift.Hashable {}

@@ -65,3 +65,6 @@ extension W3C.SVG.Types.Length.Parse: Parsing {
         return unit
     }
 }
+
+extension W3C.SVG.Types.Length.Parse: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Types.Length.Parse: Swift.Hashable where Input: Swift.Hashable {}

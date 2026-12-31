@@ -16,3 +16,5 @@ extension W3C.SVG.Types.Length.Parse {
         case `in`(Double)
     }
 }
+
+extension W3C.SVG.Types.Length.Parse.Output: Swift.Hashable where Input: Swift.Hashable {}

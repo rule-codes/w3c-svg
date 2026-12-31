@@ -65,3 +65,6 @@ extension W3C.SVG.Types.View.Box.Parse: Parsing {
     }
 
 }
+
+extension W3C.SVG.Types.View.Box.Parse: Swift.Equatable where Input: Swift.Equatable {}
+extension W3C.SVG.Types.View.Box.Parse: Swift.Hashable where Input: Swift.Hashable {}

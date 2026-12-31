@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.Styling {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct Style: W3C.SVG.Element, Sendable, Equatable {
+    public struct Style: W3C.SVG.Element, Equatable {
 
         public let content: String
 

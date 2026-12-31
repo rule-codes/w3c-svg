@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.Paths.Path {
 
-    @frozen public enum Command: Sendable, Equatable {
+    @frozen public enum Command: Equatable {
 
         case moveTo(W3C.SVG.SVGGeometry.Point<2>)
 

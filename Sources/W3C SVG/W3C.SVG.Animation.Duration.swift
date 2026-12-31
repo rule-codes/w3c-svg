@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Animation {
-    @frozen public enum Duration: Sendable, Equatable, CustomStringConvertible {
+    @frozen public enum Duration: Equatable, CustomStringConvertible {
 
         case seconds(Double)
 

@@ -2,7 +2,7 @@ import Parser
 public import W3C
 
 extension W3C.SVG.Types.View.Box.Parse {
-    @frozen public struct Output: Sendable, Equatable {
+    @frozen public struct Output: Equatable {
         public let minX: Double
         public let minY: Double
         public let width: Double
@@ -17,3 +17,5 @@ extension W3C.SVG.Types.View.Box.Parse {
         }
     }
 }
+
+extension W3C.SVG.Types.View.Box.Parse.Output: Swift.Hashable where Input: Swift.Hashable {}

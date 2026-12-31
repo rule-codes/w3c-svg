@@ -5,7 +5,7 @@ extension W3C.SVG.Document {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct Symbol: W3C.SVG.Element, Sendable, Equatable {
+    public struct Symbol: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let id: String?
 

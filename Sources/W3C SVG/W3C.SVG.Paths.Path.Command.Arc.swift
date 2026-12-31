@@ -5,7 +5,7 @@ public import W3C
 
 extension W3C.SVG.Paths.Path.Command {
     @Memberwise
-    @frozen public struct Arc: Sendable, Equatable {
+    @frozen public struct Arc: Equatable {
 
         public var rx: Double
 

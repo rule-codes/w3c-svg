@@ -6,7 +6,7 @@ extension W3C.SVG.Embedded {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct Image: W3C.SVG.Element, Sendable, Equatable {
+    public struct Image: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let x: W3C.SVG.SVGGeometry.X?
 

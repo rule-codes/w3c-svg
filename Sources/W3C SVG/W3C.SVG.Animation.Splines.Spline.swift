@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.Animation.Splines {
 
-    @frozen public struct Spline: Sendable, Equatable {
+    @frozen public struct Spline: Equatable {
 
         public let x1: Double
 

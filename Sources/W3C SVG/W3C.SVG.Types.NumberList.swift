@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Types {
-    @frozen public struct NumberList: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct NumberList: Equatable, CustomStringConvertible {
 
         public let values: [Double]
 

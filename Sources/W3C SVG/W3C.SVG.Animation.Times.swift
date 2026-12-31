@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Animation {
-    @frozen public struct Times: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Times: Equatable, CustomStringConvertible {
 
         public let times: [Double]
 

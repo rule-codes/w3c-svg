@@ -5,7 +5,7 @@ public import W3C
 extension W3C.SVG.Paths {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct Path: W3C.SVG.Element, Sendable, Equatable {
+    public struct Path: W3C.SVG.Element, Equatable {
 
         public var geometry: W3C.SVG.SVGGeometry.Path {
             didSet {

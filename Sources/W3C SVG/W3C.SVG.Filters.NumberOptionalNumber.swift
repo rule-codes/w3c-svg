@@ -2,7 +2,7 @@ import Formatter
 public import W3C
 
 extension W3C.SVG.Filters {
-    @frozen public struct NumberOptionalNumber: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct NumberOptionalNumber: Equatable, CustomStringConvertible {
 
         public let x: Double
 

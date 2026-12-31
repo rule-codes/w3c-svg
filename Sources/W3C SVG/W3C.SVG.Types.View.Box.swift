@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.SVG.Types.View {
 
-    @frozen public struct Box: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct Box: Equatable, CustomStringConvertible {
 
         public let minX: W3C.SVG.SVGGeometry.X
 
