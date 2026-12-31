@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/segment", branch: "main"),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
         .package(
@@ -58,7 +58,7 @@ let package = Package(
             name: "W3C SVG",
             dependencies: [
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(name: "Segment", package: "segment"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Formatter", package: "formatter"),
