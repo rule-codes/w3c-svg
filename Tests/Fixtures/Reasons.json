@@ -1,38 +1,31 @@
 [
   {
     "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift failure index",
-    "digest": "b88495a6d6ca43ef-9a0034cfeea05bc8",
+    "digest": "e53d344afebfc02d-d2ab5f5c4184ed96",
     "claim": "safe",
-    "reason": "`index` starts as `input.startIndex` in `init` and is only set to `input.index(after:)` behind `index < input.endIndex` or back to an earlier value of itself; `input` is never written after `init`. So both indices are positions of this text, its end at most.",
-    "writer": 9665
+    "reason": "`index` starts as `input.startIndex` in `init` and is only moved on by `input.index(after:)` or `input.utf8.index(after:)`, behind `index < input.endIndex`, or set back to an earlier value of itself; `input` is never written after `init`. So both indices are positions of this text, its end at most.",
+    "writer": 11715
   },
   {
     "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift parseNumber index",
-    "digest": "15f0126e19fa0a0d-b75d41dd1c805bab",
+    "digest": "74e7f43487b37b08-1dbd5661fd30cd6f",
     "claim": "safe",
     "reason": "`startIdx` is a copy of `index`, and after it `index` is only moved on by `skip` and `skipDigits`, both behind `index < input.endIndex`, or set back to `exponentStart`, which is read later than `startIdx`. Both ends are positions of `input`.",
-    "writer": 9665
+    "writer": 11715
   },
   {
     "place": "Sources/W3C SVG/W3C.SVG.Paths.Path.Parser.swift parseNumber range",
-    "digest": "2dbfcb66222e7225-b75d41dd1c805bab",
+    "digest": "ebacfaec8b42b7ea-1dbd5661fd30cd6f",
     "claim": "safe",
     "reason": "`startIdx` is a copy of `index`, and after it `skip` and `skipDigits` only move `index` on; the one step back is to `exponentStart`, which is read later than `startIdx`. So the lower end is never past the upper.",
-    "writer": 9665
-  },
-  {
-    "place": "Sources/W3C SVG/W3C.SVG.Text.Font.Family.swift description unseen",
-    "digest": "c88d472b4b6e0958-171328a283c81ee2",
-    "claim": "safe",
-    "reason": "The standard library's replacing takes every text: it is handed the name of the case `named`, any String, and two constants, of which the one searched for, a single quote, is not empty.",
-    "writer": 9665
+    "writer": 11715
   },
   {
     "place": "Sources/W3C SVG/W3C.SVG.Types.Color.Parse.swift parse range",
-    "digest": "e363bbfeb50d37d3-b08efa9dddd78f3e",
+    "digest": "fe1c858ac8a2d6a3-5dc682adedb91bf4",
     "claim": "safe",
     "reason": "`digits` is `input` as it stands after the number sign, and the loop below only sets `input` to its own part from `input.index(after: input.startIndex)` on, so both ends are positions of `digits`.",
-    "writer": 9665
+    "writer": 11715
   },
   {
     "place": "Sources/W3C SVG/W3C.SVG.Types.Transform.Parse.swift W3C.SVG.Types.Transform.Parse._closeParenCount condition",
