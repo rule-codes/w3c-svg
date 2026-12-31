@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.SVG.Types.Transform {
 
-    @frozen public struct List: Sendable, Equatable, CustomStringConvertible {
+    @frozen public struct List: Equatable, CustomStringConvertible {
 
         public let functions: [W3C.SVG.Types.Transform]
 

@@ -3,7 +3,7 @@ public import W3C
 extension W3C.SVG.Paint {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
-    public struct Stop: W3C.SVG.Element, Sendable, Equatable {
+    public struct Stop: W3C.SVG.Element, Equatable {
 
         public let offset: Offset?
 

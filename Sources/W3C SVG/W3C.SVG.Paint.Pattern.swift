@@ -6,7 +6,7 @@ extension W3C.SVG.Paint {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
-    public struct Pattern: W3C.SVG.Element, Sendable, Equatable {
+    public struct Pattern: W3C.SVG.Element, Equatable {
 
         @Default(nil) public let id: String?
 
