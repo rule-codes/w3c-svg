@@ -15,7 +15,11 @@ let package = Package(
         .library(
             name: "W3C SVG",
             targets: ["W3C SVG"]
-        )
+        ),
+        .library(
+            name: "W3C SVG Test Support",
+            targets: ["W3C SVG Test Support"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
@@ -73,10 +77,18 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
             ]
         ),
+        .target(
+            name: "W3C SVG Test Support",
+            dependencies: [
+                .target(name: "W3C SVG")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "W3C SVG Tests",
             dependencies: [
                 .target(name: "W3C SVG"),
+                .target(name: "W3C SVG Test Support"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "Collection", package: "collection"),
                 .product(name: "Index", package: "index"),
